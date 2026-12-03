@@ -2700,7 +2700,7 @@ function insights(){
   const l14 = past.slice(-14);
   if (l14.length >= 7){
     const miss = ITEMS.filter(i => i[0] !== "workout").map(i => [i, l14.filter(k => !peek(k).c.includes(i[0])).length]).sort((a, b) => b[1] - a[1])[0];
-    if (miss[1] >= 7) out.push({ic: miss[0][1], tone: "warn", t: `Чаще всего пропускаешь «${miss[0][2]}»`, d: `${miss[1]} из ${l14.length} последних дней`});
+    if (miss && miss[1] >= 7) out.push({ic: miss[0][1], tone: "warn", t: `Чаще всего пропускаешь «${miss[0][2]}»`, d: `${miss[1]} из ${l14.length} последних дней`});
   }
   // 10. подписки
   const yr = !secOn("fin") ? 0 : F.subs.reduce((s, x) => s + (x.per === "y" ? x.a : x.a * 12), 0);
@@ -5112,7 +5112,12 @@ document.addEventListener("input", e => {
   else if (b === "sb-n") SUB.n = v; else if (b === "sb-a") SUB.a = v; else if (b === "sb-day") SUB.day = v;
 });
 
-function renderAll(){ renderQuick(); renderBetaProg(); renderBHero(); renderToday(); renderWork(); renderTrain(); renderFin(); renderQFin(); renderProg(); renderExtras(); renderEat(); pushSnap(); }
+// каждый блок рисуется отдельно: ошибка в одном не ломает всё приложение
+function renderAll(){
+  [renderQuick, renderBetaProg, renderBHero, renderToday, renderWork, renderTrain, renderFin, renderQFin, renderProg, renderExtras, renderEat, pushSnap].forEach(f => {
+    try { f(); } catch(e){ console.error(e); if (!renderAll.rep) renderAll.rep = {}; if (!renderAll.rep[f.name]){ renderAll.rep[f.name] = 1; bootReport("render " + f.name + ": " + (e && (e.stack || e.message) || e)); } }
+  });
+}
 
 /* ================= ДЕЙСТВИЯ ================= */
 function act(a, el){
@@ -5570,7 +5575,7 @@ function initHomeScreen(){
 }
 
 /* ================= СТАРТ ================= */
-(async () => {
+(async () => { try {
   if (tg){ try { tg.BackButton.onClick(() => { if (isOn("sheet")) closeSheet(); else if (isOn("admv")) closeAdmin(); else if (isOn("histv")) closeHist(); else if (isOn("jarv")) closeJar(); else if (isOn("shelfv")) closeShelf(); else closeSheet(); }); } catch(e){} }
   if (tg){ try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor("#0A0C0F"); tg.setBackgroundColor && tg.setBackgroundColor("#0A0C0F"); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); } catch(e){} }
   const pre = apiOn() ? apiPost("/api/sync", {}).catch(() => null) : null;   // запрос к чату — сразу, параллельно с загрузкой
@@ -5585,7 +5590,8 @@ function initHomeScreen(){
     applyConfig(); C = null;
     openOnboarding(true); bkOffer();
   }
-  const l = $("loader"); l.style.opacity = 0; setTimeout(() => l.remove(), 300);
+  } catch(e){ bootReport("start: " + (e && (e.stack || e.message) || e)); }
+  finally { const l = $("loader"); if (l){ l.style.opacity = 0; setTimeout(() => l.remove(), 300); } } // заставка уходит всегда
 })();
 </script>
 </body>

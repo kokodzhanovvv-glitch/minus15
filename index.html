@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Solve</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+function bootReport(m){ try { var t = window.Telegram && Telegram.WebApp; fetch("https://solve-bot.solve-app.workers.dev/api/err", {method: "POST", headers: {"content-type": "application/json"}, keepalive: true,
+  body: JSON.stringify({msg: String(m).slice(0, 700), ua: navigator.userAgent.slice(0, 200), v: location.search + location.hash, plat: t ? t.platform + " " + t.version : "", initData: t ? t.initData : ""})}); } catch(e){} }
+window.addEventListener("error", function(e){ bootReport((e.message || "error") + " @" + (e.lineno || 0) + ":" + (e.colno || 0)); });
+window.addEventListener("unhandledrejection", function(e){ var r = e.reason; bootReport("rej: " + (r && (r.stack || r.message) || r)); });
+setTimeout(function(){ var l = document.getElementById("loader"); if (l && l.isConnected && l.style.opacity !== "0"){ bootReport("stuck-loader");
+  l.insertAdjacentHTML("beforeend", '<div style="position:fixed;bottom:70px;left:0;right:0;text-align:center;z-index:9999"><div style="color:#9aa;font:600 13px sans-serif;margin-bottom:10px">Долго загружается…</div><button onclick="location.reload()" style="padding:13px 22px;border:0;border-radius:14px;background:#C8F542;color:#0A0C0F;font:800 15px sans-serif">Перезагрузить</button></div>'); } }, 9000);
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1772,7 +1780,7 @@ const hasCloud = !!(tg && tg.initData && tg.isVersionAtLeast && tg.isVersionAtLe
 const cloud = {
   keys: () => new Promise(r => tg.CloudStorage.getKeys((e,v) => r(e ? [] : v))),
   get: ks => new Promise(r => tg.CloudStorage.getItems(ks, (e,v) => r(e ? {} : v))),
-  set: (k,v) => new Promise(r => tg.CloudStorage.setItem(k, v, () => r())),
+  set: (k,v) => new Promise(r => { try { tg.CloudStorage.setItem(k, v, e => r(!e)); } catch(e){ r(false); } }),
 };
 const LS = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
 let S = { start: TK, days: {} };
@@ -1834,7 +1842,8 @@ async function load(){
       }
     }
     for (const k in big){ BIGN[k] = big[k];
-      try { const v = JSON.parse((bigs[k] || []).join("")); if (k === "meta") Object.assign(S, v); else if (k === "cfg") C = v; else Object.assign(F, v); } catch(e){} }
+      try { const v = JSON.parse((bigs[k] || []).join("")); if (k === "meta") Object.assign(S, v); else if (k === "cfg") C = v; else Object.assign(F, v); } catch(e){ DAMAGED.push(k); } }
+    if (DAMAGED.length) bootReport("damaged keys: " + DAMAGED.join(","));
     for (const ym in chunks){
       FCOUNT[ym] = chunks[ym].length;
       try { JSON.parse(chunks[ym].join("")).forEach(r => F.tx.push(unpackTx(r, ym))); } catch(e){}
@@ -4113,16 +4122,16 @@ function evFlush(){ if (!EVQ.length || !apiOn()) return; const evs = EVQ.splice(
 setInterval(evFlush, 20000);
 
 // ---------- большие записи в облаке Telegram: режем на части (лимит 4096 символов на ключ) ----------
-const BIGK = /^(meta|fm|fg|cfg)~(\d+)$/, BIGN = {};
+const BIGK = /^(meta|fm|fg|cfg)_p(\d+)$/, BIGN = {}, DAMAGED = [];
 async function cloudSetBig(k, str){
   if (!BETA() || str.length <= 4000){
     await cloud.set(k, str);
-    if (BIGN[k]){ const rm = []; for (let n = 0; n < BIGN[k]; n++) rm.push(k + "~" + n); BIGN[k] = 0; await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
+    if (BIGN[k]){ const rm = []; for (let n = 0; n < BIGN[k]; n++) rm.push(k + "_p" + n); BIGN[k] = 0; await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
     return;
   }
   const parts = []; for (let p = 0; p < str.length; p += 3900) parts.push(str.slice(p, p + 3900));
-  for (let n = 0; n < parts.length; n++) await cloud.set(k + "~" + n, parts[n]);
-  const old = BIGN[k] || 0; if (old > parts.length){ const rm = []; for (let n = parts.length; n < old; n++) rm.push(k + "~" + n); await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
+  for (let n = 0; n < parts.length; n++) if (!(await cloud.set(k + "_p" + n, parts[n]))){ bootReport("cloudSetBig failed " + k + "_p" + n); return; } // не ставим метку, если часть не записалась
+  const old = BIGN[k] || 0; if (old > parts.length){ const rm = []; for (let n = parts.length; n < old; n++) rm.push(k + "_p" + n); await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
   BIGN[k] = parts.length; await cloud.set(k, "@c:" + parts.length);
 }
 

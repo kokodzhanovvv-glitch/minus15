@@ -816,6 +816,34 @@ body.beta .achi .ae{width:46px;height:46px;font-size:21px;border-radius:15px}
 html.lite #thbg{display:none!important}
 html.lite body{background:var(--bg)!important}
 html.lite .card,html.lite .chip,html.lite .sheet,html.lite .bcv-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.qchips{display:flex;gap:6px;overflow-x:auto;margin:-6px 0 14px;padding-bottom:2px;scrollbar-width:none}.qchips::-webkit-scrollbar{display:none}
+.qchips button{flex:none;padding:7px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:700;white-space:nowrap}
+.stcard{padding:14px 14px 8px;margin-bottom:14px;border:1px solid rgba(var(--lr),.35);background:linear-gradient(135deg,rgba(var(--lr),.10),transparent 60%),var(--card)}
+.sthead{display:flex;align-items:center;gap:8px}.sthead b{font-size:15px;font-weight:800;flex:1}.sthead span{color:var(--muted);font-size:12px;font-weight:800}
+.stx{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);color:var(--muted);font-size:17px;line-height:1}
+.stbar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin:10px 0 6px;overflow:hidden}.stbar i{display:block;height:100%;background:var(--lime);border-radius:3px;transition:width .4s}
+.strow{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 2px;border-top:1px solid var(--line)}.strow:first-of-type{border-top:0}
+.sti{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:16px;flex:none}
+.strow.ok .sti{background:var(--lime);color:var(--on);font-weight:900}.strow.ok .stt b{text-decoration:line-through;opacity:.55}
+.stt{flex:1;min-width:0}.stt b{display:block;font-size:13.5px;font-weight:800}.stt small{display:block;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:1px}.sta{color:var(--muted);font-size:20px}
+.gdc{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;margin-bottom:7px;border-radius:15px;background:var(--card)}
+.gdi{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(var(--lr),.14);font-size:17px;flex:none}
+.gdc b{display:block;font-size:13.5px;font-weight:800}.gdc small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px;line-height:1.35}
+.safe{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 16px;margin-top:10px;border:1px solid rgba(46,211,183,.3);background:linear-gradient(120deg,rgba(46,211,183,.12),transparent 70%),var(--card)}
+.safe.over{border-color:rgba(255,94,94,.35);background:linear-gradient(120deg,rgba(255,94,94,.12),transparent 70%),var(--card)}
+.sfi{font-size:20px}.sft{flex:1}.sft small{display:block;color:var(--muted);font-size:11.5px;font-weight:700}.sft b{display:block;font-family:Unbounded;font-size:19px;margin:2px 0}
+.blur{filter:blur(6px);user-select:none}
+.fplus{padding:14px 16px;margin-top:12px}.fplus.locked .fpb{filter:blur(5px);pointer-events:none}
+.fph{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}.fph b{font-size:14.5px;font-weight:800}.fph small{color:var(--muted);font-size:11.5px;font-weight:600;flex-basis:100%;order:3}.fph .plb{margin-left:auto}
+.fpb{margin-top:8px}.trr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:13px}.trr:first-child{border-top:0}
+.trr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.trr b{font-weight:800}.trr em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--muted);min-width:64px;text-align:right}
+.trr em.up{color:#FF7A7A}.trr em.dn{color:#4FD69C}
+.pltab{border-radius:16px;overflow:hidden;background:var(--card);margin:4px 0 14px}
+.plr{display:grid;grid-template-columns:1fr 70px 62px;align-items:center;gap:6px;padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px}.plr:first-child{border-top:0}
+.plr span{font-weight:700;line-height:1.3}.plr i,.plr b{font-style:normal;text-align:center;font-weight:800;font-size:12px}.plr i.ok{color:#4FD69C;font-size:15px}.plr i.no{color:var(--muted)}
+.plh{background:rgba(255,255,255,.03)}.plh b{color:var(--muted)}.plh b.plp{background:linear-gradient(100deg,#B48CFF,#FFD36E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plr i:last-child{background:rgba(180,140,255,.08);border-radius:8px;padding:3px 0}
+.plfaq{margin-top:14px;padding:12px 14px;border-radius:15px;background:var(--card)}.plfaq b{display:block;font-size:13px;font-weight:800;margin-top:8px}.plfaq b:first-child{margin-top:0}.plfaq small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
 .dev{text-align:center;padding:18px 4px 8px}
 .dava{width:92px;height:92px;border-radius:30px;margin:0 auto 14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:30px;color:var(--on);
   background:linear-gradient(145deg,#E4FF8A,var(--lime));box-shadow:0 14px 40px var(--lime-glow)}
@@ -1720,7 +1748,7 @@ const PRESETS = {
   none: {n: "Без тренировок", d: "Раздел тренировок будет скрыт", ic: "🚫", p: {REST}, s: ["REST","REST","REST","REST","REST","REST","REST"]},
 };
 const WCOLS = ["#C8F542", "#A78BFA", "#5B8CFF", "#FF9F43"];
-const hasProgram = () => C && C.prog !== "none" && secOf(C, "train");
+const hasProgram = () => !NO_TRAIN() && C && C.prog !== "none" && secOf(C, "train");
 const isRestDay = d => !!(PROGRAM[SCHED[wd(d)]] || REST).rest;
 // каталог привычек: у владельца его собственные формулировки идут первыми
 const habitBase = cfg => (cfg.owner ? OWNER_ITEMS.concat(HABIT_CAT.filter(h => !OWNER_ITEMS.some(o => o[0] === h[0]))) : HABIT_CAT)
@@ -1743,7 +1771,7 @@ function applyConfig(){
   WEEKS = C.weeks || 0; GOAL = C.wl || 0;
   // вкладки: прячем выключенные разделы
   const tab = k => document.querySelector(`.tabs [data-act="tab:${k}"]`);
-  const show = {work: secOf(C, "work"), train: secOf(C, "train") || secOf(C, "food"), fin: secOf(C, "fin")};
+  const show = {work: secOf(C, "work"), train: NO_TRAIN() ? secOf(C, "food") : (secOf(C, "train") || secOf(C, "food")), fin: secOf(C, "fin")}; tabFoodIcon();
   Object.entries(show).forEach(([k, v]) => { const b = tab(k); if (b) b.style.display = v ? "" : "none"; });
   const tabTrain = tab("train");
   if (tabTrain) tabTrain.lastChild.textContent = hasProgram() ? "Тренировки" : "Питание";
@@ -4171,8 +4199,9 @@ const dtS = ts => new Date(ts).toLocaleString("ru-RU", {day: "numeric", month: "
 // ---------- быстрая запись одной строкой (как в чате с ботом) ----------
 function renderQuick(){
   let el = $("qadd");
-  if (!BETA()){ if (el) el.remove(); return; }
-  if (!el){ const top = document.querySelector("#s-today > .top"); if (!top) return; top.insertAdjacentHTML("afterend", `<div id="qadd" class="qadd"><input id="qa-in" maxlength="200" enterkeyhint="send" placeholder="Запиши: такси 300, вес 72, сделал тренировку…"><button data-act="qasend" aria-label="Записать">➤</button></div>`); }
+  if (!BETA()){ if (el){ el.remove(); const c = $("qchips"); if (c) c.remove(); const g = document.querySelector('#s-today [data-act="guide"]'); if (g) g.remove(); } return; }
+  if (!el){ const top = document.querySelector("#s-today > .top"); if (!top) return; top.insertAdjacentHTML("afterend", `<div id="qadd" class="qadd"><input id="qa-in" maxlength="200" enterkeyhint="send" placeholder="Напиши, что сделал или потратил…"><button data-act="qasend" aria-label="Записать">➤</button></div><div class="qchips" id="qchips">${QA_EX.map((x, i) => `<button data-act="qafill:${i}">${x}</button>`).join("")}</div>`);
+    const g = document.querySelector('#s-today .top [data-act="cfgopen:sec"]'); if (g && !document.querySelector('#s-today [data-act="guide"]')) g.insertAdjacentHTML("beforebegin", `<button class="fgear" data-act="guide" aria-label="Как пользоваться">❔</button>`); }
 }
 async function quickSend(){
   const inp = $("qa-in"), text = (inp && inp.value || "").trim(); if (!text) return;
@@ -4259,7 +4288,7 @@ function sheetPlus(){
     `<button class="lnk" data-act="terms" style="display:block;margin:12px auto 0">Условия и конфиденциальность</button>`;
 }
 const PW = {reason: ""};
-function openPaywall(reason){ PW.reason = reason || ""; ev("paywall", reason || ""); openSheet(sheetPlus); hap(); }
+function openPaywall(reason){ PW.reason = reason || ""; ev("paywall", reason || ""); openSheet(sheetPlus2); hap(); }
 async function plusBuy(){
   if (!apiOn() || !tg.openInvoice) return toast("Оплата работает только внутри Telegram");
   ev("plus:buy_click");
@@ -4305,7 +4334,7 @@ function obDataBody(){
 function obPlusBody(){
   refLoad();
   const on = plusOn();
-  return `<div class="plhero"><div class="plic">✨</div><b>solve+</b><small>${on ? "Включён — все возможности открыты" : "199 ⭐ в месяц · отмена в любой момент"}</small></div>
+  return `<div class="plhero"><div class="plic">✨</div><b>solve+</b><small>${on ? "Включён — все возможности открыты" : "7 дней бесплатно, потом 199 ⭐ в месяц"}</small></div>
     <button class="btn ${on ? "" : "main"}" data-act="plusopen">${on ? "Управлять подпиской" : "Что даёт solve+"}</button>
     <div class="card refcard"><div class="rfi">🎁</div><div style="flex:1"><b>Пригласи друга</b><small>Когда друг начнёт пользоваться — вам обоим по неделе solve+${REF.n ? " · приглашено: " + REF.n : ""}</small></div></div>
     <button class="btn" data-act="refshare">Отправить приглашение</button>`;
@@ -4314,7 +4343,7 @@ function obPlusBody(){
 const OB_PRESETS = {
   student: ["🎓", "Студент", {work: true, train: false, food: false, fin: true, habits: true}, [["📚", "Учёба", 2]], ["water", "sleep", "read", "noscreen", "steps"]],
   free: ["💻", "Фрилансер", {work: true, train: false, food: false, fin: true, habits: true}, [["💻", "Задачи по коду", 3], ["📞", "Звонки клиентам", 3]], ["water", "sleep", "steps"]],
-  sport: ["🏋️", "Спорт и форма", {work: false, train: true, food: true, fin: false, habits: true}, [], ["water", "protein", "kcal", "sleep", "steps"]],
+  sport: ["🍽", "Питание и форма", {work: false, train: false, food: true, fin: false, habits: true}, [], ["water", "protein", "kcal", "sleep", "steps"]],
   money: ["💸", "Только финансы", {work: false, train: false, food: false, fin: true, habits: false}, [], []],
 };
 function obPresetChips(){
@@ -4343,6 +4372,140 @@ function admAnHtml(){
   return `<div class="lbl" style="margin-top:6px">📈 Аналитика (бета)</div><div class="adgrid">${t(a.dau, "активны сегодня")}${t(a.wau, "за 7 дней")}${t(a.mau, "за 30 дней")}
       ${t(pc(a.d1), "вернулись на 2-й день")}${t(pc(a.d7), "через неделю")}${t(pc(a.d30), "через месяц")}${t(a.subs, "подписчиков solve+")}${t(a.stars30 + " ⭐", "оплаты за 30 дней")}${t(a.refs, "пришли по приглашению")}</div>
     ${(a.funnel || []).length ? `<div class="card" style="padding:4px 14px;margin-bottom:12px">${a.funnel.map(f => `<div class="adr"><span>${esc(f.ev)}</span><b>${f.c}</b></div>`).join("")}</div>` : ""}`;
+}
+
+/* ================= БЕТА 2: без тренировок, понятный интерфейс, сильнее solve+ ================= */
+const NO_TRAIN = () => BETA();   // тренировки убраны (пока только в бете)
+const FOOD_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 3c-2 1.5-3 4-3 7h3v11"/></svg>`;
+function tabFoodIcon(){ const b = document.querySelector('.tabs [data-act="tab:train"]'); if (!b || !NO_TRAIN() || b.dataset.food) return; b.dataset.food = "1"; const sv = b.querySelector("svg"); if (sv) sv.outerHTML = FOOD_SVG; }
+
+// ---------- примеры для быстрой записи ----------
+const QA_EX = ["☕ кофе 150", "🚕 такси 300", "💰 зарплата 30000", "⚖️ вес 72.5", "💧 выпил воду", "🍽 съел плов"];
+function qaFill(i){ const inp = $("qa-in"); if (!inp) return; inp.value = QA_EX[+i].replace(/^\S+\s/, ""); inp.focus(); hap(); }
+
+// ---------- «Первые шаги» для новичка ----------
+function startSteps(){
+  const habit = Object.values(S.days).some(d => (d.c || []).length), bot = (S.imp || []).length > 0;
+  return [
+    ["tx", "💸", "Запиши первую трату", "Напиши в строку выше «кофе 150»", F.tx.length > 0, "qafocus"],
+    ["hab", "✨", "Отметь привычку", "Внизу «Сегодня» — нажми на кружок", habit || !ITEMS.length, "scrollhab"],
+    ["goal", "🎯", "Поставь цель-копилку", "На что копишь? Например, ноутбук", F.goals.length > 0, "xgoalnew"],
+    ["bot", "🤖", "Напиши боту", "«такси 300» прямо в чате — запишется само", bot, "openbot"],
+    ["prog", "📈", "Загляни в «Прогресс»", "Там уровень, инсайты и итоги недели", LS.get("solve_seenprog") === "1", "tab:prog"],
+  ];
+}
+function renderStart(){
+  let el = $("q-start");
+  const steps = BETA() && C ? startSteps() : [], done = steps.filter(s => s[4]).length;
+  if (!steps.length || LS.get("solve_start_hide") === "1" || done === steps.length){ if (el) el.remove(); if (steps.length && done === steps.length) LS.set("solve_start_hide", "1"); return; }
+  if (!el){ const q = $("qchips") || $("qadd"); if (!q) return; q.insertAdjacentHTML("afterend", `<div id="q-start"></div>`); el = $("q-start"); }
+  el.innerHTML = `<div class="card stcard"><div class="sthead"><b>🚀 Первые шаги</b><span>${done} из ${steps.length}</span><button class="stx" data-act="starthide" aria-label="Скрыть">×</button></div>
+    <div class="stbar"><i style="width:${done / steps.length * 100}%"></i></div>
+    ${steps.map(s => `<button class="strow ${s[4] ? "ok" : ""}" data-act="${s[4] ? "noop" : s[5]}"><span class="sti">${s[4] ? "✓" : s[1]}</span><span class="stt"><b>${s[2]}</b><small>${s[3]}</small></span>${s[4] ? "" : "<span class='sta'>›</span>"}</button>`).join("")}</div>`;
+}
+async function openBot(){
+  await refLoad(); const m = REF.link.match(/t\.me\/([^?]+)/);
+  if (m){ try { tg.openTelegramLink("https://t.me/" + m[1]); } catch(e){} } else toast("Открой чат с ботом и напиши «такси 300»");
+}
+
+// ---------- справка «Как пользоваться» ----------
+function sheetGuide(){
+  const card = (ic, t, d) => `<div class="gdc"><div class="gdi">${ic}</div><div><b>${t}</b><small>${d}</small></div></div>`;
+  return sheetHead("❔ Как пользоваться") + `<p class="obp">solve. — дневник дел, денег и привычек. Самое быстрое — просто писать, что сделал или потратил.</p>` +
+    `<div class="lbl">Три способа записать</div>` +
+    card("➤", "Строка на «Сегодня»", "«кофе 150», «вес 72.5», «выпил воду» — разберу сам") +
+    card("🤖", "Сообщение боту", "То же самое прямо в чате, можно голосом или фото еды") +
+    card("＋", "Кнопки в разделах", "Расход, доход, привычка, дело — вручную") +
+    `<div class="lbl">Что где</div>` +
+    card("☀️", "Сегодня", "Всё на день: дела, деньги, привычки, еда. Начни отсюда") +
+    (secOn("work") ? card("💼", "Работа", "Ежедневные дела с целью, задачи дня и график") : "") +
+    (secOn("food") ? card("🍽", "Питание", "Калории по фото, норма и вес") : "") +
+    (secOn("fin") ? card("💳", "Финансы", "Счета, траты по категориям, бюджеты, цели-копилки и подписки") : "") +
+    card("📈", "Прогресс", "Уровень и опыт за каждое дело, инсайты, итоги недели и чек дня") +
+    `<div class="lbl">Полезно знать</div>` +
+    card("🔥", "Индекс дня", "От 0 до 100: сколько из плана на сегодня выполнено") +
+    card("⭐", "Опыт и уровни", "За каждую запись даётся опыт — уровень растёт, открываются достижения") +
+    card("⚙️", "Настройки", "Шестерёнка сверху: разделы, дела, привычки, уведомления, данные") +
+    card("✨", "solve+", "Премиум-темы, «сколько можно потратить», ИИ-разбор и другое — 7 дней бесплатно") +
+    `<button class="btn main" data-act="closesheet">Понятно</button>`;
+}
+
+// ---------- solve+: «сколько можно потратить сегодня» ----------
+function safeToSpend(){
+  const ym = TK.slice(0, 7), ml = monthTx(ym), spent = sumT(ml, "e"), inc = sumT(ml, "i"), todaySpent = sumT(ml.filter(t => t.d === TK), "e");
+  const dim = new Date(TODAY.getFullYear(), TODAY.getMonth() + 1, 0).getDate(), left = dim - TODAY.getDate() + 1;
+  const budTotal = Object.values(F.bud || {}).reduce((s, x) => s + (+x || 0), 0);
+  let pool, src;
+  if (budTotal > 0){ pool = budTotal - (spent - todaySpent); src = "по твоим бюджетам"; }
+  else if (inc > 0){ pool = inc - (spent - todaySpent); src = "из доходов этого месяца"; }
+  else { pool = F.acc.reduce((s, a) => s + bal(a.i), 0) + todaySpent; src = "из денег на счетах"; }
+  const perDay = Math.max(0, pool / left);
+  return {perDay, rest: perDay - todaySpent, left, src, todaySpent};
+}
+function renderSafe(){
+  let el = $("q-safe");
+  if (!BETA() || !secOn("fin") || !F.acc.length){ if (el) el.remove(); return; }
+  if (!el){ const q = $("q-fin"); if (!q) return; q.insertAdjacentHTML("afterend", `<div id="q-safe"></div>`); el = $("q-safe"); }
+  const s = safeToSpend(), lock = plusLocked(), over = s.rest < 0;
+  el.innerHTML = `<button class="card safe ${over ? "over" : ""}" data-act="${lock ? "plusopen" : "safeinfo"}"><div class="sfi">${over ? "🔴" : "🟢"}</div>
+    <div class="sft"><small>${over ? "Сегодня перерасход" : "Сегодня можно потратить"}</small><b class="${lock ? "blur" : ""}">${lock ? "≈ 1 234 сом" : "≈ " + money(Math.abs(Math.round(s.rest)))}</b>
+    <small>${lock ? "Посчитаю дневной лимит до конца месяца" : "лимит " + money(Math.round(s.perDay)) + " в день · " + s.left + " " + plural(s.left, "день", "дня", "дней") + " до конца месяца"}</small></div>${lock ? `<span class="plb">solve+</span>` : ""}</button>`;
+}
+
+// ---------- solve+: тренды по категориям и план по целям (в «Финансах») ----------
+function renderFinPlus(){
+  let el = $("f-plus");
+  if (!BETA()){ if (el) el.remove(); return; }
+  if (!el){ const a = $("f-goals"); if (!a) return; a.insertAdjacentHTML("afterend", `<div id="f-plus"></div>`); el = $("f-plus"); }
+  const lock = plusLocked();
+  const ym = TK.slice(0, 7), pd = new Date(TODAY.getFullYear(), TODAY.getMonth() - 1, 1), pym = pd.getFullYear() + "-" + String(pd.getMonth() + 1).padStart(2, "0");
+  const dayN = TODAY.getDate(), prevSame = catTotals(pym, "e"), cur = catTotals(ym, "e");
+  // за прошлый месяц берём ту же часть месяца — честное сравнение
+  const prevPart = {}; monthTx(pym).filter(t => t.t === "e" && +t.d.slice(8) <= dayN).forEach(t => prevPart[t.c] = (prevPart[t.c] || 0) + t.a);
+  const rows = Object.entries(cur).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([c, v]) => { const p = prevPart[c] || 0, d = p ? Math.round((v - p) / p * 100) : null;
+    return `<div class="trr"><span>${catOf(c).ic} ${esc(catOf(c).n)}</span><b>${money(Math.round(v))}</b><em class="${d == null ? "" : d > 0 ? "up" : "dn"}">${d == null ? "новое" : (d > 0 ? "▲ " : "▼ ") + Math.abs(d) + "%"}</em></div>`; });
+  const goals = F.goals.filter(g => goalProg(g) < g.t).map(g => { const need = g.t - goalProg(g);
+    if (!g.dl) return `<div class="trr"><span>${g.ic} ${esc(g.n)}</span><b>${money(Math.round(need))}</b><em>поставь срок</em></div>`;
+    const weeks = Math.max(1, Math.ceil((D(g.dl) - TODAY) / (7 * 864e5)));
+    return `<div class="trr"><span>${g.ic} ${esc(g.n)}</span><b>${money(Math.ceil(need / weeks))}</b><em>в неделю · ${weeks} нед.</em></div>`; });
+  el.innerHTML = `<div class="card fplus ${lock ? "locked" : ""}" ${lock ? `data-act="plusopen"` : ""}>
+    <div class="fph"><b>📊 Тренды трат</b><small>этот месяц против прошлого (за те же ${dayN} ${plural(dayN, "день", "дня", "дней")})</small>${lock ? `<span class="plb">solve+</span>` : ""}</div>
+    <div class="fpb">${rows.length ? rows.join("") : `<div class="empty" style="padding:8px 0">Пока нет трат в этом месяце</div>`}</div>
+    ${goals.length ? `<div class="fph" style="margin-top:12px"><b>🎯 План по целям</b><small>сколько откладывать, чтобы успеть</small></div><div class="fpb">${goals.join("")}</div>` : ""}
+  </div>`;
+}
+function sheetSafe(){
+  const s = safeToSpend();
+  return sheetHead("🟢 Сколько можно потратить") + `<div class="aibox">Считаю ${s.src}: что осталось на месяц делю на оставшиеся ${s.left} ${plural(s.left, "день", "дня", "дней")}.<br><br>
+    Дневной лимит: <b>${money(Math.round(s.perDay))}</b><br>Потрачено сегодня: <b>${money(Math.round(s.todaySpent))}</b><br>${s.rest >= 0 ? "Можно ещё: <b>" + money(Math.round(s.rest)) + "</b>" : "Перерасход: <b>" + money(Math.round(-s.rest)) + "</b> — завтрашний лимит станет чуть меньше"}<br><br>
+    Совет: задай бюджеты по категориям в «Финансах» — расчёт станет точнее.</div><button class="btn main" data-act="closesheet">Понятно</button>`;
+}
+
+// ---------- новый экран solve+: сравнение и пробный период ----------
+const PLUS_ROWS = [["Запись траты, дела, еды ботом и строкой", 1, 1], ["Привычки, дела, счета, итоги недели", 1, 1], ["Копилки-цели", "2", "∞"],
+  ["Фото еды → калории", "3 в день", "∞"], ["🟢 Сколько можно потратить сегодня", 0, 1], ["📊 Тренды трат и план по целям", 0, 1], ["🤖 ИИ-разбор месяца", 0, 1],
+  ["📊 Выгрузка в Excel", 0, 1], ["🎨 6 премиум-тем", 0, 1], ["👑 Золото VIP: монеты, +25% опыта", 0, 1]];
+function sheetPlus2(){
+  const why = {theme: "Эта тема входит в solve+", jar: `Бесплатно можно вести ${FREE_JARS} цели`, export: "Выгрузка входит в solve+", ai: "ИИ-разбор входит в solve+", safe: "Дневной лимит входит в solve+"}[PW.reason] || "";
+  const on = plusOn(), p = PLUS, cell = v => v === 1 ? `<i class="ok">✓</i>` : v === 0 ? `<i class="no">—</i>` : `<i>${v}</i>`;
+  const head = `<div class="plhero"><div class="plic">✨</div><b>solve+</b><small>${on ? (p.until ? (p.canceled ? "Действует до " : (p.src === "trial" ? "Пробный период до " : "Продлится ")) + new Date(p.until).toLocaleDateString("ru-RU", {day: "numeric", month: "long"}) : "Включён навсегда — спасибо!") : why || "Меньше думать о деньгах — больше успевать"}</small></div>`;
+  const table = `<div class="pltab"><div class="plr plh"><span></span><b>Бесплатно</b><b class="plp">solve+</b></div>${PLUS_ROWS.map(r => `<div class="plr"><span>${r[0]}</span>${cell(r[1])}${cell(r[2])}</div>`).join("")}</div>`;
+  const cta = on ? (p.rec ? `<button class="btn" data-act="plusmanage:${p.canceled ? "resume" : "cancel"}">${p.canceled ? "Возобновить продление" : "Отменить продление"}</button>` : p.src === "trial" ? `<button class="btn main" data-act="plusbuy">Продолжить за 199 ⭐ в месяц</button>` : "")
+    : (p.trial !== false ? `<button class="btn main" data-act="plustrial">Попробовать 7 дней бесплатно</button><button class="btn" data-act="plusbuy" style="margin-top:8px">Сразу оформить · 199 ⭐ в месяц</button>`
+      : `<button class="btn main" data-act="plusbuy">Оформить · 199 ⭐ в месяц</button>`);
+  return sheetHead("✨ solve+") + head + table + cta +
+    `<div class="plnote">≈ 6 ⭐ в день · оплата Telegram Stars · отмена в один тап — доступ останется до конца периода</div>
+    <div class="plfaq"><b>Что будет с данными, если отменю?</b><small>Ничего не пропадёт. Все записи и копилки останутся — просто премиум-функции выключатся.</small>
+    <b>Пробный период спишет деньги?</b><small>Нет. 7 дней бесплатно, без оплаты и без автопродления.</small></div>
+    <button class="lnk" data-act="terms" style="display:block;margin:12px auto 0">Условия и конфиденциальность</button>`;
+}
+async function plusTrial(){
+  if (!apiOn()) return toast("Работает только внутри Telegram");
+  ev("plus:trial_click");
+  try { const r = await apiPost("/api/plus", {op: "trial"});
+    if (r.plus){ setPlus(r.plus); toast("✨ solve+ включён на 7 дней — пользуйся!", 3500); hap("ok"); closeSheet(); renderAll(); }
+    else toast(r.error === "used" ? "Пробный период уже был" : "Не получилось — попробуй позже");
+  } catch(e){ toast("Нет связи"); }
 }
 
 /* ================= ВИЗИТКИ: CEO и отдел маркетинга ================= */
@@ -5114,7 +5277,7 @@ document.addEventListener("input", e => {
 
 // каждый блок рисуется отдельно: ошибка в одном не ломает всё приложение
 function renderAll(){
-  [renderQuick, renderBetaProg, renderBHero, renderToday, renderWork, renderTrain, renderFin, renderQFin, renderProg, renderExtras, renderEat, pushSnap].forEach(f => {
+  [renderQuick, renderStart, renderSafe, renderFinPlus, renderBetaProg, renderBHero, renderToday, renderWork, renderTrain, renderFin, renderQFin, renderProg, renderExtras, renderEat, pushSnap].forEach(f => {
     try { f(); } catch(e){ console.error(e); if (!renderAll.rep) renderAll.rep = {}; if (!renderAll.rep[f.name]){ renderAll.rep[f.name] = 1; bootReport("render " + f.name + ": " + (e && (e.stack || e.message) || e)); } }
   });
 }
@@ -5122,6 +5285,7 @@ function renderAll(){
 /* ================= ДЕЙСТВИЯ ================= */
 function act(a, el){
   const [cmd, p1, p2] = a.split(":");
+  if (cmd === "tab" && p1 === "prog" && LS.get("solve_seenprog") !== "1"){ LS.set("solve_seenprog", "1"); setTimeout(renderStart, 50); }
   if (cmd === "sclose"){ closeSheet(); hap(); return; }
   if (cmd === "coradoor"){ if (curTheme() === "coraline") coraPortal(); return; }
   if (cmd === "logotap"){ if (themeEgg()) return; if (curTheme() === "bat"){ const r = RIDDLES[Math.floor(Math.random() * RIDDLES.length)], k = r.lastIndexOf(" — ");
@@ -5135,6 +5299,15 @@ function act(a, el){
   if (cmd === "bmore"){ const t = $(p1); t.classList.toggle("ball"); el.textContent = t.classList.contains("ball") ? "Свернуть" : (p1 === "p-ins" ? "Показать все инсайты" : "Все достижения"); hap(); return; }
   if (cmd === "bcard"){ openBizCard(p1); return; }
   if (cmd === "qasend"){ quickSend(); return; }
+  if (cmd === "noop") return;
+  if (cmd === "qafill"){ qaFill(p1); return; }
+  if (cmd === "qafocus"){ act("tab:today"); setTimeout(() => { qaFill(0); }, 150); return; }
+  if (cmd === "scrollhab"){ const h = $("q-habsec"); if (h) h.scrollIntoView({behavior: "smooth", block: "center"}); hap(); return; }
+  if (cmd === "openbot"){ openBot(); return; }
+  if (cmd === "starthide"){ LS.set("solve_start_hide", "1"); renderStart(); hap(); return; }
+  if (cmd === "guide"){ openSheet(sheetGuide); hap(); ev("feat:guide"); return; }
+  if (cmd === "safeinfo"){ openSheet(sheetSafe); hap(); return; }
+  if (cmd === "plustrial"){ plusTrial(); return; }
   if (cmd === "aireview"){ aiReview(); return; }
   if (cmd === "plusbuy"){ plusBuy(); return; }
   if (cmd === "plusopen"){ openPaywall(""); return; }
@@ -5247,7 +5420,7 @@ function snapshot(){
   return {date: TK, hab: peek(TK).c.filter(c => ITEMS.some(i => i[0] === c)).length, habN: ITEMS.length,
     zloy: workRaw(TK, "zloy"), claude: workRaw(TK, "claude"), wo: !!peek(TK).wo,
     work: cw.map(w => ({id: w.id, ic: w.ic, n: w.n, g: w.g, v: workRaw(TK, w.id), kw: w.kw || workKw(w.n)})),
-    prog: hasProgram(), train: secOn("train"), sched: SCHED.map(t => { const P = PROGRAM[t] || REST; return P.rest ? "" : P.kind + " — " + P.title; }),
+    prog: hasProgram(), train: weightOn(), sched: SCHED.map(t => { const P = PROGRAM[t] || REST; return P.rest ? "" : P.kind + " — " + P.title; }),
     habits: ITEMS.map(i => [i[0], i[2]]), name: C.name || "",
     spent: sumT(td, "e"), earned: sumT(td, "i"), idx: dayIndex(TK), cur: F.cur,
     acc: F.acc.map(a => ({i: a.i, n: a.n, ic: a.ic, b: Math.round(bal(a.i) * 100) / 100})),
@@ -5372,13 +5545,13 @@ const SECTIONS = [
   ["fin", "💳", "Финансы", "Счета, траты, бюджеты и цели"],
   ["habits", "✨", "Привычки", "Ежедневные галочки: вода, сон, шаги…"],
 ];
-const weightOn = () => secOn("train");
+const weightOn = () => NO_TRAIN() ? secOn("food") : secOn("train");
 const secOf = (cfg, k) => !cfg || !cfg.sec || cfg.sec[k] !== false;
 const secOn = k => secOf(C, k);
 function obSteps(d){
   const on = k => secOf(d, k);
-  return OB.first ? ["start", "sec", on("work") && "work", on("train") && "weight", on("train") && "train", on("habits") && "habits", "done"].filter(Boolean)
-    : ["sec", on("work") && "work", on("train") && "weight", on("train") && "train", on("habits") && "habits", themeOn() && "theme", "notif", "lang", BETA() && "data", BETA() && "plus", "dev"].filter(Boolean);
+  return OB.first ? ["start", "sec", on("work") && "work", (NO_TRAIN() ? on("food") : on("train")) && "weight", !NO_TRAIN() && on("train") && "train", on("habits") && "habits", "done"].filter(Boolean)
+    : ["sec", on("work") && "work", (NO_TRAIN() ? on("food") : on("train")) && "weight", !NO_TRAIN() && on("train") && "train", on("habits") && "habits", themeOn() && "theme", "notif", "lang", BETA() && "data", BETA() && "plus", "dev"].filter(Boolean);
 }
 let OB = null;   // {step, first, d: черновик настроек}
 function openOnboarding(first, step){
@@ -5421,7 +5594,7 @@ function renderOb(){
   let body = "";
   if (OB.first && OB.evs !== s){ OB.evs = s; ev("ob:" + s); }
   if (s === "sec") body = `<h2 class="h obh">🧩 Что тебе нужно?</h2><p class="obp">Оставь только нужные разделы — остальное спрячем. «Сегодня» и «Прогресс» есть всегда. Поменять можно в любой момент в настройках.</p>${BETA() ? obPresetChips() : ""}
-      ${SECTIONS.map(([k, ic, n, desc]) => `<button class="pc sect ${secOf(d, k) ? "on" : ""}" data-act="obsec:${k}"><div class="pi">${ic}</div><div style="flex:1"><b>${n}</b><small>${desc}</small></div>
+      ${SECTIONS.filter(x => !(NO_TRAIN() && x[0] === "train")).map(([k, ic, n, desc]) => `<button class="pc sect ${secOf(d, k) ? "on" : ""}" data-act="obsec:${k}"><div class="pi">${ic}</div><div style="flex:1"><b>${n}</b><small>${desc}</small></div>
         <span class="tgl ${secOf(d, k) ? "on" : ""}"><i></i></span></button>`).join("")}`;
   else if (s === "data") body = obDataBody();
   else if (s === "plus") body = obPlusBody();

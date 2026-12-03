@@ -785,6 +785,29 @@ body.beta .achi .ae{width:46px;height:46px;font-size:21px;border-radius:15px}
 @keyframes bcvIn{from{transform:scale(.8) translateY(80px);opacity:0}}
 @keyframes bcvOut{to{transform:scale(.86) translateY(50px);opacity:0}}
 .bc-tip{text-align:center;color:var(--muted);font-size:12px;font-weight:700;margin:-2px 0 16px}
+.qadd{display:flex;gap:8px;margin:0 0 14px}
+.qadd input{flex:1;min-width:0;height:46px;border-radius:15px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:0 14px;font:600 14px/1 inherit;outline:none}
+.qadd input:focus{border-color:rgba(var(--lr),.55)}
+.qadd button{width:46px;height:46px;border-radius:15px;background:var(--lime);color:var(--on);font-size:18px;font-weight:900;flex:none}
+.aicard{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;margin-bottom:14px;background:linear-gradient(120deg,rgba(167,139,250,.16),transparent 70%),var(--card)}
+.aicard .aii,.bkcard .bki,.refcard .rfi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;background:rgba(167,139,250,.18);flex:none}
+.aicard b,.bkcard b,.refcard b{display:block;font-size:14.5px;font-weight:800}.aicard small,.bkcard small,.refcard small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.plb{font-size:10.5px;font-weight:900;padding:4px 8px;border-radius:8px;background:linear-gradient(135deg,#B48CFF,#FFD36E);color:#1A0B2E;flex:none;white-space:nowrap}
+.thc .plb2{background:linear-gradient(135deg,#B48CFF,#FFD36E);color:#1A0B2E}
+.aibox{font-size:14px;line-height:1.55;font-weight:500;color:var(--text);background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+.plhero{text-align:center;padding:6px 0 14px}.plhero .plic{font-size:40px;filter:drop-shadow(0 6px 16px rgba(180,140,255,.5))}
+.plhero b{display:block;font-family:Unbounded;font-size:20px;margin-top:4px;background:linear-gradient(100deg,#B48CFF,#FFD36E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plhero small{color:var(--muted);font-weight:600;font-size:12.5px}
+.plnote{text-align:center;color:var(--muted);font-size:11.5px;font-weight:600;margin-top:8px}
+.bkcard,.refcard{display:flex;gap:12px;align-items:center;padding:14px 16px;margin:0 0 10px}
+.refcard{margin-top:18px}.refcard .rfi{background:rgba(255,211,110,.18)}.bkcard .bki{background:rgba(91,140,255,.18)}
+.prgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prc{display:flex;align-items:center;gap:8px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:left}
+.prc span{font-size:20px}.prc b{font-size:13.5px;font-weight:800}
+.prc:active{transform:scale(.97)}
+html.lite #thbg{display:none!important}
+html.lite body{background:var(--bg)!important}
+html.lite .card,html.lite .chip,html.lite .sheet,html.lite .bcv-bg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .dev{text-align:center;padding:18px 4px 8px}
 .dava{width:92px;height:92px;border-radius:30px;margin:0 auto 14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:30px;color:var(--on);
   background:linear-gradient(145deg,#E4FF8A,var(--lime));box-shadow:0 14px 40px var(--lime-glow)}
@@ -1765,13 +1788,16 @@ const ymKey = d => d.slice(0,4) + d.slice(5,7);
 const finDirty = new Set(); let finTimer = null;
 function saveFin(...dates){
   dates.forEach(d => d && finDirty.add(ymKey(d)));
-  clearTimeout(finTimer);
-  finTimer = setTimeout(async () => {
+  clearTimeout(finTimer); bkSchedule();
+  finTimer = setTimeout(finFlush, 350);
+}
+async function finFlush(){
+  {
     const meta = { cur: F.cur, acc: F.acc, xc: F.xc, bud: F.bud, init: F.init };
     const extra = { goals: F.goals, subs: F.subs, paid: F.paid };
     if (!hasCloud){ LS.set("solve_fin", JSON.stringify(Object.assign({}, meta, extra, { tx: F.tx }))); finDirty.clear(); return; }
-    await cloud.set("fm", JSON.stringify(meta));
-    await cloud.set("fg", JSON.stringify(extra));
+    await cloudSetBig("fm", JSON.stringify(meta));
+    await cloudSetBig("fg", JSON.stringify(extra));
     for (const ym of [...finDirty]){
       finDirty.delete(ym);
       const list = F.tx.filter(t => ymKey(t.d) === ym).map(packTx);
@@ -1786,24 +1812,29 @@ function saveFin(...dates){
       }
       FCOUNT[ym] = parts.length;
     }
-  }, 350);
+  }
+  budCheck();
 }
 // day = {c:[привычки], w:вес, wo:тип тренировки, s:{подходы}, j:{работа}, t:[задачи]}
 
 async function load(){
   if (hasCloud){
     const keys = await cloud.keys();
-    const want = keys.filter(k => k === "meta" || k === "fm" || k === "fg" || k === "cfg" || k.startsWith("d") || FCHUNK.test(k));
-    const chunks = {};
+    const want = keys.filter(k => k === "meta" || k === "fm" || k === "fg" || k === "cfg" || k.startsWith("d") || FCHUNK.test(k) || BIGK.test(k));
+    const chunks = {}, bigs = {}, big = {};
     for (let i = 0; i < want.length; i += 50){
       const got = await cloud.get(want.slice(i, i+50));
       for (const k in got){
         if (!got[k]) continue;
         const m = k.match(FCHUNK);
         if (m){ (chunks[m[1]] = chunks[m[1]] || [])[+m[2]] = got[k]; continue; }
+        const mb = k.match(BIGK); if (mb){ (bigs[mb[1]] = bigs[mb[1]] || [])[+mb[2]] = got[k]; continue; }
+        if (/^@c:\d+$/.test(got[k])){ big[k] = +got[k].slice(3); continue; }
         try { const v = JSON.parse(got[k]); if (k === "meta") Object.assign(S, v); else if (k === "cfg") C = v; else if (k === "fm" || k === "fg") Object.assign(F, v); else S.days[k.slice(1)] = v; } catch(e){}
       }
     }
+    for (const k in big){ BIGN[k] = big[k];
+      try { const v = JSON.parse((bigs[k] || []).join("")); if (k === "meta") Object.assign(S, v); else if (k === "cfg") C = v; else Object.assign(F, v); } catch(e){} }
     for (const ym in chunks){
       FCOUNT[ym] = chunks[ym].length;
       try { JSON.parse(chunks[ym].join("")).forEach(r => F.tx.push(unpackTx(r, ym))); } catch(e){}
@@ -1823,15 +1854,17 @@ const timers = {};
 function saveDay(k){
   clearTimeout(timers[k]);
   timers[k] = setTimeout(() => {
+    bkSchedule();
     if (hasCloud) cloud.set("d"+k, JSON.stringify(S.days[k] || {}));
     else LS.set("solve", JSON.stringify(S));
   }, 300);
 }
 function saveCfg(){
-  if (hasCloud) cloud.set("cfg", JSON.stringify(C)); else LS.set("solve_cfg", JSON.stringify(C));
+  bkSchedule();
+  if (hasCloud) cloudSetBig("cfg", JSON.stringify(C)); else LS.set("solve_cfg", JSON.stringify(C));
 }
 function saveMeta(){
-  if (hasCloud) cloud.set("meta", JSON.stringify({start: S.start, ach: S.ach || null, timer: S.timer || null, wr: S.wr || null, imp: (S.imp || []).slice(-60)}));
+  if (hasCloud) cloudSetBig("meta", JSON.stringify({start: S.start, ach: S.ach || null, timer: S.timer || null, wr: S.wr || null, imp: (S.imp || []).slice(-60)}));
   else LS.set("solve", JSON.stringify(S));
 }
 const day = k => { const o = (S.days[k] = S.days[k] || {}); o.c = o.c || []; o.s = o.s || {}; o.j = o.j || {}; o.t = o.t || []; return o; };
@@ -3254,7 +3287,7 @@ function openAdmin(){
   if (!isAdmin()) return;
   let el = $("admv"); if (!el){ el = document.createElement("div"); el.id = "admv"; document.body.appendChild(el); }
   el.classList.add("on"); document.body.style.overflow = "hidden"; try { tg.BackButton.show(); } catch(e){}
-  admRender(); admLoad(); hap();
+  admRender(); admLoad(); admAnLoad(); hap();
 }
 function closeAdmin(){ const el = $("admv"); if (el){ el.classList.remove("on"); el.innerHTML = ""; } document.body.style.overflow = ""; try { tg.BackButton.hide(); } catch(e){} }
 function admRender(){
@@ -3271,7 +3304,7 @@ function admRender(){
     if (ADM.f === "ban") us = us.filter(u => u.st === "ban");
     if (q) us = us.filter(u => (u.name + " " + u.ln + " " + u.un + " " + u.id).toLowerCase().includes(q));
     const tile = (n, l, c) => `<div class="adt ${c || ""}"><b>${n}</b><small>${l}</small></div>`;
-    body = `<div class="adgrid">${tile(s.total, "всего пользователей", "big")}${tile(s.d1, "активны за сутки", "g")}${tile(s.d7, "за 7 дней")}${tile(s.new7, "новых за неделю")}
+    body = admAnHtml() + `<div class="adgrid">${tile(s.total, "всего пользователей", "big")}${tile(s.d1, "активны за сутки", "g")}${tile(s.d7, "за 7 дней")}${tile(s.new7, "новых за неделю")}
         ${tile(s.app, "открывали приложение")}${tile(s.recs, "записей ботом")}${tile(s.rem, "с уведомлениями")}${tile(s.vip + s.tester, "VIP и тестеры")}${tile(s.ban, "заблокировано", s.ban ? "r" : "")}</div>
       <input class="field adq" id="adm-q" placeholder="Поиск: имя, @юзернейм, id" value="${esc(ADM.q)}">
       <div class="hchips adf">${[["all", "Все"], ["act", "Активные"], ["vip", "VIP / тестеры"], ["ban", "Заблокированные"]].map(([k, n]) => `<button class="hc ${ADM.f === k ? "on" : ""}" data-act="admf:${k}">${n}</button>`).join("")}</div>
@@ -3911,7 +3944,7 @@ function tbgInit(){
 }
 function tbgLoop(now){
   TBG.raf = requestAnimationFrame(tbgLoop);
-  if (document.visibilityState !== "visible") return;
+  if (document.visibilityState !== "visible" || document.documentElement.classList.contains("lite")) return;
   const dt = Math.min(.05, (now - TBG.last) / 1000); if (dt < 1 / 40) return; TBG.last = now; TBG.t += dt;
   const c = TBG.cv.getContext("2d"), W = TBG.w, H = TBG.h, t = TBG.t;
   c.setTransform(TBG.dpr, 0, 0, TBG.dpr, 0, 0);
@@ -3991,7 +4024,7 @@ const THEMES = [
   {id: "space", n: "Космос", d: "Звёздный потолок: сотни мерцающих огоньков", bg: "#04050C", card: "#0C0E1C", acc: "#9B8CFF", acc2: "#FFE3B0"}
 ];
 const themeOn = () => true;
-const devTheme = t => (!t.dev || isAdmin() || window.__dev || (ST === "tester" && LS.get("solve_lab_early") === "1")) && (!t.vip || isVip());
+const devTheme = t => (!t.dev || isAdmin() || window.__dev || (ST === "tester" && LS.get("solve_lab_early") === "1")) && (!t.vip || isVip() || BETA());
 function curTheme(){ let t = (C && C.theme != null) ? C.theme : (LS.get("solve_theme") || ""); const th = THEMES.find(x => x.id === t); if (!th || !devTheme(th)) t = ""; return t; }
 const isLightTheme = () => ["ash", "matcha", "sakura", "stoic"].includes(document.documentElement.dataset.theme);
 function applyTheme(){
@@ -4060,7 +4093,247 @@ function themeCards(){
   const cur = curTheme(); ["pixel", "f1", "rick", "matrix"].forEach(themeFont);
   return `<div class="thgrid">${THEMES.filter(devTheme).map(t => `<button class="thc ${cur === t.id ? "on" : ""}" data-act="obtheme:${t.id || "solve"}">
     <div class="thp" style="background:${t.bg}">${(THEME_PREVIEW[t.id] || THEME_PREVIEW[""])()}</div>
-    <span class="ok">✓</span>${t.dev ? `<span class="dv">тест</span>` : ""}${t.vip ? `<span class="vipb">👑 VIP</span>` : ""}<b>${t.n}</b><small>${t.d}</small></button>`).join("")}</div>`;
+    <span class="ok">✓</span>${t.dev ? `<span class="dv">тест</span>` : ""}${t.vip && !BETA() ? `<span class="vipb">👑 VIP</span>` : ""}${plusLocked() && (PREM_THEMES.includes(t.id) || t.vip) ? `<span class="vipb plb2">✨ solve+</span>` : ""}<b>${t.n}</b><small>${t.d}</small></button>`).join("")}</div>`;
+}
+
+/* ================= БЕТА-ВЕРСИЯ (только тестеры, создатели и владелец) =================
+   резервная копия, аналитика, быстрая запись, лимиты бюджета, выгрузка, solve+ за Stars, ИИ-разбор, приглашения */
+const BETA = () => isTester();
+let PLUS = (() => { try { return JSON.parse(localStorage.getItem("solve_plus") || "null") || {on: false}; } catch(e){ return {on: false}; } })();
+const plusOn = () => PLUS.on || isAdmin() || ST === "vip";
+const plusLocked = () => BETA() && !plusOn();
+const PREM_THEMES = ["gold", "crown", "space", "sakura", "garg", "pixel"];
+const FREE_JARS = 2;
+function setPlus(p){ if (!p) return; const was = PLUS.on; PLUS = p; LS.set("solve_plus", JSON.stringify(p)); if (was !== p.on && C) renderAll(); }
+
+// ---------- аналитика: события копятся и уходят пачкой ----------
+const EVQ = [];
+function ev(name, meta){ if (!BETA() || !apiOn()) return; EVQ.push(meta == null ? [name] : [name, meta]); if (EVQ.length >= 25) evFlush(); }
+function evFlush(){ if (!EVQ.length || !apiOn()) return; const evs = EVQ.splice(0, 60); apiPost("/api/ev", {evs}).catch(() => {}); }
+setInterval(evFlush, 20000);
+
+// ---------- большие записи в облаке Telegram: режем на части (лимит 4096 символов на ключ) ----------
+const BIGK = /^(meta|fm|fg|cfg)~(\d+)$/, BIGN = {};
+async function cloudSetBig(k, str){
+  if (!BETA() || str.length <= 4000){
+    await cloud.set(k, str);
+    if (BIGN[k]){ const rm = []; for (let n = 0; n < BIGN[k]; n++) rm.push(k + "~" + n); BIGN[k] = 0; await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
+    return;
+  }
+  const parts = []; for (let p = 0; p < str.length; p += 3900) parts.push(str.slice(p, p + 3900));
+  for (let n = 0; n < parts.length; n++) await cloud.set(k + "~" + n, parts[n]);
+  const old = BIGN[k] || 0; if (old > parts.length){ const rm = []; for (let n = parts.length; n < old; n++) rm.push(k + "~" + n); await new Promise(r => tg.CloudStorage.removeItems(rm, () => r())); }
+  BIGN[k] = parts.length; await cloud.set(k, "@c:" + parts.length);
+}
+
+// ---------- резервная копия на сервере ----------
+const BK = {timer: 0, dirty: false, last: +(LS.get("solve_bk_t") || 0), busy: false};
+const bkData = () => JSON.stringify({v: 1, ts: Date.now(), S, F, C});
+function bkSchedule(){ if (!BETA() || !apiOn() || !C) return; BK.dirty = true; clearTimeout(BK.timer); BK.timer = setTimeout(() => bkPush(), 90000); }
+async function bkPush(manual){
+  if (!apiOn() || BK.busy || !C){ if (manual) toast("Работает только внутри Telegram"); return false; }
+  BK.busy = true;
+  try { const r = await apiPost("/api/backup", {op: "put", data: bkData()});
+    if (r.ok){ BK.last = r.ts; BK.dirty = false; LS.set("solve_bk_t", String(r.ts)); if (manual){ toast("☁️ Копия сохранена"); hap("ok"); } }
+    else if (manual) toast(r.error === "slow" ? "Копия только что сохранилась ✓" : "Не получилось сохранить");
+  } catch(e){ if (manual) toast("Нет связи"); }
+  BK.busy = false; if (manual && isOn("ob") && OB) renderOb(); return true;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden){ evFlush(); if (BK.dirty) bkPush(); } });
+async function bkRestore(){
+  if (!apiOn()) return toast("Работает только внутри Telegram");
+  toast("⏳ Восстанавливаю…", 6000);
+  try {
+    const r = await apiPost("/api/backup", {op: "get"}); if (!r.data){ toast("Копии нет"); return; }
+    const b = JSON.parse(r.data); if (!b || !b.S || !b.F) throw 0;
+    S = b.S; F = Object.assign(F, b.F); C = b.C || C;
+    for (const k in S.days) await cloud.set("d" + k, JSON.stringify(S.days[k] || {}));
+    F.tx.forEach(t => finDirty.add(ymKey(t.d))); await finFlush();
+    if (C) await cloudSetBig("cfg", JSON.stringify(C)); saveMeta();
+    ev("feat:restore"); toast("✅ Данные восстановлены — перезапускаю", 2500); setTimeout(() => location.reload(), 1600);
+  } catch(e){ toast("Не получилось восстановить"); }
+}
+async function bkOffer(){
+  if (!apiOn()) return;
+  try { const r = await apiPost("/api/backup", {op: "info"}); if (r.ts && OB){ OB.bk = r.ts; renderOb(); } } catch(e){}
+}
+const dtS = ts => new Date(ts).toLocaleString("ru-RU", {day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
+
+// ---------- быстрая запись одной строкой (как в чате с ботом) ----------
+function renderQuick(){
+  let el = $("qadd");
+  if (!BETA()){ if (el) el.remove(); return; }
+  if (!el){ const top = document.querySelector("#s-today > .top"); if (!top) return; top.insertAdjacentHTML("afterend", `<div id="qadd" class="qadd"><input id="qa-in" maxlength="200" enterkeyhint="send" placeholder="Запиши: такси 300, вес 72, сделал тренировку…"><button data-act="qasend" aria-label="Записать">➤</button></div>`); }
+}
+async function quickSend(){
+  const inp = $("qa-in"), text = (inp && inp.value || "").trim(); if (!text) return;
+  if (!apiOn()) return toast("Работает только внутри Telegram");
+  inp.disabled = true; ev("feat:quick");
+  try {
+    const r = await apiPost("/api/quick", {text});
+    const items = r.items || [];
+    if (!items.length){ toast("🤔 Не понял. Пример: «кофе 150», «вес 72.4», «сделал тренировку»", 3500); }
+    else { const ok = items.filter(it => applyItem(it)); renderAll(); hap("ok"); inp.value = "";
+      toast("✅ " + (r.lines || []).slice(0, 3).join(" · ") + (ok.length < items.length ? " (часть не подошла к твоим разделам)" : ""), 3500); }
+  } catch(e){ toast("Нет связи"); }
+  inp.disabled = false;
+}
+
+// ---------- лимиты бюджета: предупреждаем на 80% и 100% ----------
+function budCheck(){
+  if (!BETA() || !F.bud) return;
+  const ym = TK.slice(0, 7), m = catTotals(ym, "e");
+  let flags = {}; try { flags = JSON.parse(LS.get("solve_budf") || "{}"); } catch(e){}
+  if (flags.ym !== ym) flags = {ym};
+  for (const c in F.bud){ const lim = F.bud[c]; if (!(lim > 0)) continue; const p = (m[c] || 0) / lim, k = c + (p >= 1 ? ":100" : p >= .8 ? ":80" : "");
+    if (k.includes(":") && !flags[k]){ flags[k] = 1; const n = catOf(c).n;
+      toast(p >= 1 ? `🚨 Бюджет «${n}» превышен: ${money(m[c])} из ${money(lim)}` : `⚠️ «${n}»: потрачено ${Math.round(p * 100)}% бюджета — осталось ${money(lim - m[c])}`, 4200); hap("medium"); break; } }
+  LS.set("solve_budf", JSON.stringify(flags));
+}
+
+// ---------- выгрузка в Excel (CSV) — файл приходит в чат с ботом ----------
+function exportCsv(){
+  const q = v => { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = [["Дата", "Тип", "Сумма", "Валюта", "Категория", "Счёт", "Комментарий"]];
+  F.tx.slice().sort((a, b) => a.d < b.d ? -1 : 1).forEach(t => rows.push([t.d, t.t === "e" ? "Расход" : t.t === "i" ? "Доход" : "Перевод", String(t.a).replace(".", ","), F.cur,
+    t.t === "x" ? "" : catOf(t.c).n, (accOf(t.ac) || {}).n || "", t.n || ""]));
+  rows.push([], ["Дата", "Вес", "Тренировка", "Привычки", "Дела", "Ккал"]);
+  Object.keys(S.days).sort().forEach(k => { const o = S.days[k] || {}; rows.push([k, o.w ? String(o.w).replace(".", ",") : "", o.wo ? "да" : "", (o.c || []).length, Object.values(o.j || {}).reduce((s, x) => s + x, 0) || "", (o.fd || []).reduce((s, f) => s + (f.kcal || 0), 0) || ""]); });
+  return rows.map(r => r.map(q).join(";")).join("\r\n");
+}
+async function exportSend(){
+  if (plusLocked()) return openPaywall("export");
+  if (!apiOn()) return toast("Работает только внутри Telegram");
+  toast("📊 Готовлю файл…"); ev("feat:export");
+  try { const r = await apiPost("/api/export", {csv: exportCsv(), name: "solve-" + TK + ".csv"});
+    toast(r.ok ? "📊 Файл в чате с ботом — открой его в Excel" : r.error === "slow" ? "Подожди немного" : r.error === "plus" ? "Нужен solve+" : "Не получилось отправить", 3500); if (r.ok) hap("ok");
+  } catch(e){ toast("Нет связи"); }
+}
+
+// ---------- ИИ-разбор месяца ----------
+function monthStats(){
+  const ym = TK.slice(0, 7), pd = new Date(TODAY.getFullYear(), TODAY.getMonth() - 1, 1), pym = pd.getFullYear() + "-" + String(pd.getMonth() + 1).padStart(2, "0");
+  const ml = monthTx(ym), pl = monthTx(pym), ct = catTotals(ym, "e"), pct = catTotals(pym, "e");
+  const days = Object.keys(S.days).filter(k => k.startsWith(ym)), ws = weights().filter(w => w[0].startsWith(ym));
+  return {month: ym, currency: F.cur, spent: Math.round(sumT(ml, "e")), income: Math.round(sumT(ml, "i")), spentPrevMonth: Math.round(sumT(pl, "e")),
+    byCategory: Object.entries(ct).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([c, v]) => ({cat: catOf(c).n, sum: Math.round(v), prev: Math.round(pct[c] || 0), budget: F.bud[c] || null})),
+    habitsAvgPct: days.length && ITEMS.length ? Math.round(days.reduce((s, k) => s + habitPct(k), 0) / days.length * 100) : null,
+    workouts: days.filter(k => S.days[k].wo).length, daysTracked: days.length, dayOfMonth: TODAY.getDate(),
+    weightStart: ws[0] ? ws[0][1] : null, weightNow: ws.length ? ws[ws.length - 1][1] : null,
+    goals: F.goals.map(g => ({name: g.n, target: g.t, saved: Math.round(goalProg(g))}))};
+}
+async function aiReview(){
+  if (plusLocked()) return openPaywall("ai");
+  if (!apiOn()) return toast("Работает только внутри Telegram");
+  openSheet(() => sheetHead("🤖 Разбор месяца") + `<div class="empty" style="padding:30px 0">Думаю над твоим месяцем…</div>`); ev("feat:ai");
+  try { const r = await apiPost("/api/ai", {stats: monthStats(), lang: LANG});
+    const txt = r.text ? esc(r.text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>") : r.error === "limit" ? "На сегодня лимит разборов исчерпан — загляни завтра." : "Не получилось — попробуй позже.";
+    openSheet(() => sheetHead("🤖 Разбор месяца") + `<div class="aibox">${txt}</div><button class="btn main" data-act="closesheet">Понятно</button>`);
+  } catch(e){ toast("Нет связи"); closeSheet(); }
+}
+function renderBetaProg(){
+  let el = $("p-ai");
+  if (!BETA()){ if (el) el.remove(); return; }
+  if (!el){ const p = $("p-prof"); if (!p) return; p.insertAdjacentHTML("afterend", `<button class="card aicard" id="p-ai" data-act="aireview"><div class="aii">🤖</div><div style="flex:1"><b>ИИ-разбор месяца</b><small>Куда ушли деньги, что с привычками и 3 совета</small></div><span class="plb">solve+</span></button>`); }
+}
+
+// ---------- solve+ ----------
+const PLUS_PERKS = [["🎨", "Премиум-темы", "Люкс, Корона, Космос, Сакура, Чёрная дыра, 8-бит"], ["🫙", "Безлимитные копилки", "Бесплатно — 2 цели, с solve+ — сколько угодно"],
+  ["🤖", "ИИ-разбор месяца", "Куда ушли деньги и что изменить"], ["📊", "Выгрузка в Excel", "Все траты и дни одним файлом"], ["👑", "Золото VIP", "Золотые копилки, +25% опыта, корона в профиле"]];
+function sheetPlus(){
+  const why = {theme: "Эта тема входит в solve+", jar: `Бесплатно можно вести ${FREE_JARS} цели`, export: "Выгрузка входит в solve+", ai: "ИИ-разбор входит в solve+"}[PW.reason] || "";
+  const on = plusOn(), p = PLUS;
+  return sheetHead("✨ solve+") + `<div class="plhero"><div class="plic">✨</div><b>solve+</b><small>${on ? (p.until ? (p.canceled ? "Действует до " : "Продлится ") + new Date(p.until).toLocaleDateString("ru-RU", {day: "numeric", month: "long"}) : "Включён навсегда — спасибо!") : why || "Больше возможностей и поддержка разработки"}</small></div>` +
+    PLUS_PERKS.map(([ic, t, d]) => `<div class="vperk"><div class="vi">${ic}</div><div><b>${t}</b><small>${d}</small></div>${on ? `<span class="vok">✓</span>` : ""}</div>`).join("") +
+    (on ? (p.rec ? `<button class="btn" data-act="plusmanage:${p.canceled ? "resume" : "cancel"}" style="margin-top:6px">${p.canceled ? "Возобновить продление" : "Отменить продление"}</button>` : "")
+      : `<button class="btn main" data-act="plusbuy" style="margin-top:6px">Оформить за 199 ⭐ в месяц</button><div class="plnote">Оплата Telegram Stars · продление раз в 30 дней · отмена в любой момент</div>`) +
+    `<button class="lnk" data-act="terms" style="display:block;margin:12px auto 0">Условия и конфиденциальность</button>`;
+}
+const PW = {reason: ""};
+function openPaywall(reason){ PW.reason = reason || ""; ev("paywall", reason || ""); openSheet(sheetPlus); hap(); }
+async function plusBuy(){
+  if (!apiOn() || !tg.openInvoice) return toast("Оплата работает только внутри Telegram");
+  ev("plus:buy_click");
+  try { const r = await apiPost("/api/plus", {op: "invoice"}); if (!r.url) return toast("Не получилось создать счёт");
+    tg.openInvoice(r.url, st => { ev("plus:" + st);
+      if (st === "paid"){ toast("✨ solve+ включён! Спасибо", 3500); hap("ok"); closeSheet(); setPlus({on: true, until: Date.now() + 30 * 864e5, rec: true}); setTimeout(() => apiPost("/api/plus", {}).then(x => setPlus(x.plus)).catch(() => {}), 4000); }
+      else if (st === "failed") toast("Оплата не прошла"); });
+  } catch(e){ toast("Нет связи"); }
+}
+async function plusManage(op){
+  try { const r = await apiPost("/api/plus", {op}); if (r.ok){ PLUS.canceled = op === "cancel"; setPlus(PLUS); toast(op === "cancel" ? "Продление отменено — solve+ работает до конца периода" : "Продление возобновлено"); rerenderSheet(); } else toast("Не получилось: " + (r.err || r.error || "")); }
+  catch(e){ toast("Нет связи"); }
+}
+function sheetTerms(){
+  return sheetHead("📄 Условия") + `<div class="aibox">
+    <b>Что храним.</b> Твои записи хранятся в облаке Telegram и, если включена резервная копия, на сервере solve. (Cloudflare) — только чтобы ты не потерял данные. Мы не продаём и не передаём их третьим лицам.<br><br>
+    <b>Что видит бот.</b> Сообщения боту распознаются автоматически (в том числе ИИ Cloudflare) только для записи в дневник.<br><br>
+    <b>Удаление.</b> Напиши боту /paysupport — удалим все данные с сервера.<br><br>
+    <b>solve+.</b> Оплата Telegram Stars, продление каждые 30 дней. Отменить можно в любой момент — доступ сохранится до конца оплаченного периода. Возврат за неиспользованный период — через /paysupport.<br><br>
+    <b>Важно.</b> solve. — личный дневник, а не финансовый или медицинский советник.</div>`;
+}
+
+// ---------- приглашения ----------
+const REF = {link: "", n: 0};
+async function refLoad(){ if (!apiOn() || REF.link) return; try { const r = await apiPost("/api/ref", {}); REF.link = r.link || ""; REF.n = r.invited || 0; if (OB) renderOb(); } catch(e){} }
+function refShare(){
+  if (!REF.link) return toast("Ссылка ещё загружается…");
+  ev("feat:ref_share");
+  const txt = "Веду дела, привычки и деньги в solve. — пишешь боту «такси 300», и всё записано. Заходи по ссылке — нам обоим неделя solve+ 🎁";
+  try { tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(REF.link) + "&text=" + encodeURIComponent(txt)); } catch(e){ navigator.clipboard && navigator.clipboard.writeText(REF.link); toast("Ссылка скопирована"); }
+}
+
+// ---------- шаги настроек: «Данные» и «solve+» ----------
+function obDataBody(){
+  return `<h2 class="h obh">☁️ Твои данные</h2><p class="obp">Резервная копия на сервере сохраняется сама. Если сменишь телефон или что-то пропадёт — восстановишь в один тап.</p>
+    <div class="card bkcard"><div class="bki">☁️</div><div style="flex:1"><b>Резервная копия</b><small>${BK.last ? "Последняя: " + dtS(BK.last) : "Ещё не сохранялась"}</small></div></div>
+    <button class="btn main" data-act="bksave">Сохранить копию сейчас</button>
+    <button class="btn" data-act="bkask" style="margin-top:8px">Восстановить из копии</button>
+    <div class="lbl" style="margin-top:18px">Выгрузка</div>
+    <button class="pc" data-act="export"><div class="pi">📊</div><div style="flex:1"><b>Выгрузить в Excel</b><small>Все траты и дни — файл придёт в чат с ботом</small></div>${plusLocked() ? `<span class="plb">solve+</span>` : ""}</button>
+    <button class="lnk" data-act="terms" style="display:block;margin:16px auto 0">Условия и конфиденциальность</button>`;
+}
+function obPlusBody(){
+  refLoad();
+  const on = plusOn();
+  return `<div class="plhero"><div class="plic">✨</div><b>solve+</b><small>${on ? "Включён — все возможности открыты" : "199 ⭐ в месяц · отмена в любой момент"}</small></div>
+    <button class="btn ${on ? "" : "main"}" data-act="plusopen">${on ? "Управлять подпиской" : "Что даёт solve+"}</button>
+    <div class="card refcard"><div class="rfi">🎁</div><div style="flex:1"><b>Пригласи друга</b><small>Когда друг начнёт пользоваться — вам обоим по неделе solve+${REF.n ? " · приглашено: " + REF.n : ""}</small></div></div>
+    <button class="btn" data-act="refshare">Отправить приглашение</button>`;
+}
+// пресеты первой настройки: всё включается одним касанием
+const OB_PRESETS = {
+  student: ["🎓", "Студент", {work: true, train: false, food: false, fin: true, habits: true}, [["📚", "Учёба", 2]], ["water", "sleep", "read", "noscreen", "steps"]],
+  free: ["💻", "Фрилансер", {work: true, train: false, food: false, fin: true, habits: true}, [["💻", "Задачи по коду", 3], ["📞", "Звонки клиентам", 3]], ["water", "sleep", "steps"]],
+  sport: ["🏋️", "Спорт и форма", {work: false, train: true, food: true, fin: false, habits: true}, [], ["water", "protein", "kcal", "sleep", "steps"]],
+  money: ["💸", "Только финансы", {work: false, train: false, food: false, fin: true, habits: false}, [], []],
+};
+function obPresetChips(){
+  return `<div class="lbl">Быстрый старт</div><div class="prgrid">${Object.entries(OB_PRESETS).map(([k, p]) => `<button class="prc" data-act="obpreset:${k}"><span>${p[0]}</span><b>${p[1]}</b></button>`).join("")}</div><div class="lbl" style="margin-top:14px">Или выбери сам</div>`;
+}
+function obPreset(d, k){
+  const p = OB_PRESETS[k]; if (!p) return;
+  d.sec = Object.assign({}, p[2]);
+  if (!d.work.length) d.work = p[3].map(w => ({id: "w" + uid(), ic: w[0], n: w[1], g: w[2]}));
+  if (p[4].length) d.habits = p[4].slice();
+  ev("ob:preset", k); toast(p[0] + " " + p[1] + " — разделы настроены");
+  const steps = obSteps(d), i = steps.indexOf("sec"); OB.step = steps[i + 1] || OB.step;
+}
+
+// ---------- облегчённый режим для слабых телефонов ----------
+const lowEnd = () => (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+const liteOn = () => BETA() && LS.get("solve_lab_lite") === "1";
+function applyLite(){ document.documentElement.classList.toggle("lite", liteOn()); }
+
+// ---------- аналитика в админке ----------
+async function admAnLoad(){ try { ADM.an = await apiPost("/api/admin", {op: "an"}); } catch(e){ ADM.an = null; } if (isOn("admv")) admRender(); }
+function admAnHtml(){
+  const a = ADM.an; if (!a || a.error) return "";
+  const pc = r => r ? `${r.pct}%<small> из ${r.n}</small>` : "—";
+  const t = (n, l) => `<div class="adt"><b>${n}</b><small>${l}</small></div>`;
+  return `<div class="lbl" style="margin-top:6px">📈 Аналитика (бета)</div><div class="adgrid">${t(a.dau, "активны сегодня")}${t(a.wau, "за 7 дней")}${t(a.mau, "за 30 дней")}
+      ${t(pc(a.d1), "вернулись на 2-й день")}${t(pc(a.d7), "через неделю")}${t(pc(a.d30), "через месяц")}${t(a.subs, "подписчиков solve+")}${t(a.stars30 + " ⭐", "оплаты за 30 дней")}${t(a.refs, "пришли по приглашению")}</div>
+    ${(a.funnel || []).length ? `<div class="card" style="padding:4px 14px;margin-bottom:12px">${a.funnel.map(f => `<div class="adr"><span>${esc(f.ev)}</span><b>${f.c}</b></div>`).join("")}</div>` : ""}`;
 }
 
 /* ================= ВИЗИТКИ: CEO и отдел маркетинга ================= */
@@ -4285,7 +4558,7 @@ function closeBizCard(now){
 }
 /* ================= СТАТУСЫ: ТЕСТЕР (Лаборатория) и VIP (привилегии) ================= */
 const isTester = () => isAdmin() || ST === "tester" || window.__dev;
-const isVip = () => isAdmin() || ST === "vip" || window.__dev;
+const isVip = () => isAdmin() || ST === "vip" || window.__dev || (BETA() && PLUS.on);
 function setStatusBadge(st){
   ST = st || ""; LS.set("solve_st", ST);
   const el = $("t-st"); if (el)
@@ -4301,6 +4574,9 @@ function sheetLab(){
     `<p class="obp">Ты тестер solve. — здесь функции, которые ещё не вышли для всех. Включай, смотри и пиши, что думаешь.</p>` +
     row("devthemes", "🛠", "Тестовые настройки тем", "Ползунок цветения сакуры, Чолпон, двери Коралины — в «Оформлении»") +
     row("early", "🚀", "Ранний доступ к темам", "Темы, которые ещё в разработке") +
+    row("lite", "🪶", "Облегчённый режим", lowEnd() ? "Рекомендуем для твоего телефона: меньше анимаций и размытия" : "Меньше анимаций и размытия — быстрее на слабых телефонах") +
+    `<div class="lbl" style="margin-top:14px">Что сейчас в бете</div><div class="aibox" style="font-size:13px">➤ Быстрая запись строкой на «Сегодня»<br>☁️ Резервная копия и восстановление — Настройки → Данные<br>✨ solve+ и приглашения — Настройки → solve+<br>🤖 ИИ-разбор месяца — в «Прогрессе»<br>⚠️ Предупреждения о бюджете<br>🧾 Кнопка «Чек дня» в вечернем сообщении бота<br>🌐 Бот отвечает на языке приложения</div>
+    <button class="btn" data-act="labfirst">Пройти первую настройку заново</button>` +
     `<div class="lbl" style="margin-top:14px">🐞 Нашёл баг или есть идея?</div>
     <textarea class="field" id="lab-fb" rows="3" maxlength="1500" placeholder="Опиши, что случилось или что улучшить" style="height:auto;padding:12px"></textarea>
     <button class="btn main" data-act="labsend">Отправить разработчику</button>`;
@@ -4763,7 +5039,7 @@ function xAct(cmd, p1){
     case "shelfclose": closeShelf(); hap(); return true;
     case "sndtog": SND.on = !SND.on; LS.set("solve_snd", SND.on ? "1" : "0"); if ($("jv-snd")) $("jv-snd").textContent = SND.on ? "🔊" : "🔇"; sfx("chime", .6); toast(SND.on ? "🔊 Звуки включены" : "🔇 Звуки выключены"); return true;
     case "jvgo": jvGo(); return true;
-    case "xgoalnew": GO = {n: "", ic: "🎯", t: "", dl: "", ac: null}; openSheet(sheetGoal); hap(); return true;
+    case "xgoalnew": if (plusLocked() && F.goals.length >= FREE_JARS){ openPaywall("jar"); return true; } GO = {n: "", ic: "🎯", t: "", dl: "", ac: null}; openSheet(sheetGoal); hap(); return true;
     case "xgoal": { const g = F.goals.find(x => x.i === p1); GO = {edit: g.i, n: g.n, ic: g.ic, t: String(g.t), dl: g.dl || "", ac: g.ac || null, add: ""}; openSheet(sheetGoal); hap(); return true; }
     case "xgoic": GO.ic = p1; hap(); return true;
     case "xgoac": GO.ac = p1 || null; hap(); return true;
@@ -4827,7 +5103,7 @@ document.addEventListener("input", e => {
   else if (b === "sb-n") SUB.n = v; else if (b === "sb-a") SUB.a = v; else if (b === "sb-day") SUB.day = v;
 });
 
-function renderAll(){ renderBHero(); renderToday(); renderWork(); renderTrain(); renderFin(); renderQFin(); renderProg(); renderExtras(); renderEat(); pushSnap(); }
+function renderAll(){ renderQuick(); renderBetaProg(); renderBHero(); renderToday(); renderWork(); renderTrain(); renderFin(); renderQFin(); renderProg(); renderExtras(); renderEat(); pushSnap(); }
 
 /* ================= ДЕЙСТВИЯ ================= */
 function act(a, el){
@@ -4838,12 +5114,25 @@ function act(a, el){
       toast("❓ " + r.slice(0, k), 4000); setTimeout(() => toast("💡 " + r.slice(k + 3), 2500), 4300); hap("medium"); } else hap(); return; }
   if (cmd.startsWith("adm")){ if (isAdmin()) admAct(cmd, p1); return; }
   if (cmd === "lab"){ if (isTester()){ openSheet(sheetLab); hap(); } return; }
-  if (cmd === "labtog"){ LS.set("solve_lab_" + p1, labOn(p1) ? "0" : "1"); applyV2(); renderAll(); rerenderSheet(); hap(); toast(labOn(p1) ? "🧪 Включено" : "Выключено"); return; }
+  if (cmd === "labtog"){ LS.set("solve_lab_" + p1, labOn(p1) ? "0" : "1"); applyLite(); applyV2(); renderAll(); rerenderSheet(); hap(); toast(labOn(p1) ? "🧪 Включено" : "Выключено"); return; }
   if (cmd === "labsend"){ labSend(); return; }
   if (cmd === "vipinfo"){ openSheet(sheetVip); hap(); return; }
   if (cmd === "vipcrown"){ if (!isVip()) return; LS.set("solve_theme", "crown"); if (C){ C.theme = "crown"; saveCfg(); } applyTheme(); renderAll(); closeSheet(); toast("👑 Тема «Корона» включена"); hap("ok"); return; }
   if (cmd === "bmore"){ const t = $(p1); t.classList.toggle("ball"); el.textContent = t.classList.contains("ball") ? "Свернуть" : (p1 === "p-ins" ? "Показать все инсайты" : "Все достижения"); hap(); return; }
   if (cmd === "bcard"){ openBizCard(p1); return; }
+  if (cmd === "qasend"){ quickSend(); return; }
+  if (cmd === "aireview"){ aiReview(); return; }
+  if (cmd === "plusbuy"){ plusBuy(); return; }
+  if (cmd === "plusopen"){ openPaywall(""); return; }
+  if (cmd === "plusmanage"){ plusManage(p1); return; }
+  if (cmd === "terms"){ openSheet(sheetTerms); hap(); return; }
+  if (cmd === "bksave"){ bkPush(true); return; }
+  if (cmd === "bkask"){ openSheet(() => sheetHead("☁️ Восстановить?") + `<p class="obp">Данные на этом устройстве заменятся копией${BK.last ? " от " + dtS(BK.last) : ""}. Это нельзя отменить.</p><button class="btn main" data-act="bkrestore">Восстановить</button><button class="btn" data-act="closesheet" style="margin-top:8px">Отмена</button>`); return; }
+  if (cmd === "bkrestore"){ closeSheet(); bkRestore(); return; }
+  if (cmd === "export"){ exportSend(); return; }
+  if (cmd === "refshare"){ refShare(); return; }
+  if (cmd === "closesheet"){ closeSheet(); return; }
+  if (cmd === "labfirst"){ closeSheet(); openOnboarding(true); return; }
   if (cmd === "openig"){
     const url = "https://www.instagram.com/kokodzhanovv/?hl=ru"; hap("medium");
     try { if (tg && tg.openLink) tg.openLink(url); else window.open(url, "_blank"); } catch(e){ window.open(url, "_blank"); }
@@ -4923,6 +5212,7 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
   if (e.target.id === "t-in") act("tadd");
+  else if (e.target.id === "qa-in"){ e.target.blur(); quickSend(); }
   else if (e.target.id === "jv-a"){ e.target.blur(); act("jvgo"); }
   else if (e.target.id === "tx-a"){ e.target.blur(); act("fsave"); }
   else if (e.target.id === "w-in" || e.target.id === "wq-in") act("wsave:" + e.target.id);
@@ -5030,6 +5320,7 @@ async function serverSync(pre){
     const r = (pre && await pre) || await apiPost("/api/sync", {});
     const seen = Array.isArray(S.imp) ? S.imp : [];
     if (r.st !== undefined && r.st !== ST) setStatusBadge(r.st);
+    if (r.plus) setPlus(r.plus);
     if (r.nt && C && !notifPending){ const n = notifOf(), m = Object.assign({}, n, r.nt); if (["on", "am", "pm", "subs"].some(k => !!m[k] !== !!n[k])){ C.notif = m; saveCfg(); } }
     const items = r.items || [], ack = [], fresh = [];
     items.forEach(it => { ack.push(it.id); if (!seen.includes(it.id)){ applyItem(it); fresh.push(it); } });
@@ -5059,7 +5350,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* ================= НАСТРОЙКА / ОНБОРДИНГ ================= */
 const USER_ID = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : 0;
 const WORK_PRESETS = [["📚","Учёба",2],["🎬","Видео",1],["✍️","Посты",1],["💻","Задачи по коду",3],["📞","Звонки клиентам",5],["🎨","Дизайны",1],["📖","Страниц книги",20],["🏃","Подходы к делу",3]];
-const STEP_NAMES = {start: "Старт", sec: "Разделы", work: "Работа", weight: "Вес", train: "Тренировки", habits: "Привычки", done: "Готово", lang: "Язык", notif: "Уведомления", theme: "Оформление", dev: "Разработчик"};
+const STEP_NAMES = {start: "Старт", sec: "Разделы", work: "Работа", weight: "Вес", train: "Тренировки", habits: "Привычки", done: "Готово", lang: "Язык", notif: "Уведомления", theme: "Оформление", dev: "Разработчик", data: "Данные", plus: "solve+"};
 const SECTIONS = [
   ["work", "💼", "Работа", "Ежедневные дела, задачи дня и график"],
   ["train", "🏋️", "Тренировки", "Программа, где нагрузка растёт сама"],
@@ -5073,7 +5364,7 @@ const secOn = k => secOf(C, k);
 function obSteps(d){
   const on = k => secOf(d, k);
   return OB.first ? ["start", "sec", on("work") && "work", on("train") && "weight", on("train") && "train", on("habits") && "habits", "done"].filter(Boolean)
-    : ["sec", on("work") && "work", on("train") && "weight", on("train") && "train", on("habits") && "habits", themeOn() && "theme", "notif", "lang", "dev"].filter(Boolean);
+    : ["sec", on("work") && "work", on("train") && "weight", on("train") && "train", on("habits") && "habits", themeOn() && "theme", "notif", "lang", BETA() && "data", BETA() && "plus", "dev"].filter(Boolean);
 }
 let OB = null;   // {step, first, d: черновик настроек}
 function openOnboarding(first, step){
@@ -5114,9 +5405,12 @@ function renderOb(){
     : `<div class="obtop"><b class="h">⚙️ Настройки</b><button class="fgear" data-act="obclose">×</button></div>
        <div class="fchips" style="margin:0 0 16px;padding:0;flex-wrap:wrap;overflow:visible">${steps.map(k => `<button class="fchip ${s === k ? "on" : ""}" data-act="obgo:${k}">${STEP_NAMES[k]}</button>`).join("")}</div>`;
   let body = "";
-  if (s === "sec") body = `<h2 class="h obh">🧩 Что тебе нужно?</h2><p class="obp">Оставь только нужные разделы — остальное спрячем. «Сегодня» и «Прогресс» есть всегда. Поменять можно в любой момент в настройках.</p>
+  if (OB.first && OB.evs !== s){ OB.evs = s; ev("ob:" + s); }
+  if (s === "sec") body = `<h2 class="h obh">🧩 Что тебе нужно?</h2><p class="obp">Оставь только нужные разделы — остальное спрячем. «Сегодня» и «Прогресс» есть всегда. Поменять можно в любой момент в настройках.</p>${BETA() ? obPresetChips() : ""}
       ${SECTIONS.map(([k, ic, n, desc]) => `<button class="pc sect ${secOf(d, k) ? "on" : ""}" data-act="obsec:${k}"><div class="pi">${ic}</div><div style="flex:1"><b>${n}</b><small>${desc}</small></div>
         <span class="tgl ${secOf(d, k) ? "on" : ""}"><i></i></span></button>`).join("")}`;
+  else if (s === "data") body = obDataBody();
+  else if (s === "plus") body = obPlusBody();
   else if (s === "theme") body = `<h2 class="h obh">🎨 Оформление</h2><p class="obp">Выбери тему — применится сразу. У каждой своя фишка.</p>${themeCards()}${themeDev()}`;
   else if (s === "notif"){ const n = notifOf(), dis = n.on ? "" : "off";
     body = `<h2 class="h obh">🔔 Уведомления</h2><p class="obp">Сообщения, которые бот присылает сам. Если мешают — выключи. Записывать траты, еду и дела в чат можно в любом случае.</p>
@@ -5132,6 +5426,7 @@ function renderOb(){
       <div class="devfoot">Есть идея или нашёл баг? Напиши в Instagram 💬</div></div>`; }
   else if (s === "start") body = `<div class="obhero"><div class="logo" style="font-size:44px">solve<i>.</i></div>
       <h1 class="h">Твой цифровой дневник</h1><p>Работа, тренировки, привычки, финансы и прогресс — в одном месте. Настроим всё под тебя за минуту.</p></div>
+      ${OB.bk ? `<div class="card bkcard"><div class="bki">☁️</div><div style="flex:1"><b>Нашёл твою резервную копию</b><small>от ${dtS(OB.bk)}</small></div></div><button class="btn main" data-act="bkrestore" style="margin-bottom:14px">Восстановить данные</button>` : ""}
       <div class="lbl">Как тебя зовут?</div><input class="field" data-ob="name" maxlength="24" placeholder="Имя" value="${esc(d.name)}">`;
   else if (s === "work") body = `<h2 class="h obh">💼 Что ты делаешь каждый день?</h2><p class="obp">Дела с ежедневной целью: учёба, посты, звонки, видео… У каждого будет счётчик, график и статистика.</p>
       ${obWorkRows(d)}${d.work.length < 4 ? `<div class="lbl">Быстро добавить</div><div class="sgrid">${WORK_PRESETS.filter(p => !d.work.some(w => w.n === p[1])).map((p, i) =>
@@ -5199,6 +5494,7 @@ function obAct(cmd, p1, p2){
     case "obtheme": { if (p1 === "matrix"){ openSheet(() => sheetHead("Выбор") + `<p class="obp" style="text-align:center">Синяя — всё останется как было.<br>Красная — узнаешь, насколько глубока кроличья нора.</p>
         <div class="pills"><button class="pill2 blue" data-act="obpill:blue">💊 Синяя</button><button class="pill2 red" data-act="obpill:red">💊 Красная</button></div>`); hap(); return true; }
       if (p1 === "matrix!") p1 = "matrix";
+      if (plusLocked() && (PREM_THEMES.includes(p1) || p1 === "crown")){ openPaywall("theme"); return true; }
       const t = p1 === "solve" ? "" : p1; LS.set("solve_theme", t); d.theme = t; if (C){ C.theme = t; saveCfg(); } applyTheme(); if (C) renderAll(); hap("ok");
       toast(t === "rick" ? "🌀 Wubba lubba dub dub! Добро пожаловать в C-137" : t === "bat" ? "🦇 Я — месть." : t === "matrix" ? "🟢 Добро пожаловать в реальный мир." : t === "pixel" ? "🕹 PLAYER 1 READY" : t === "f1" ? "📻 Радио: машина готова, поехали!" : t === "coraline" ? "🗝 На «Сегодня» появилась маленькая дверь…" : "🎨 Тема «" + (THEMES.find(x => x.id === t) || THEMES[0]).n + "»"); break; }
     case "obnt": { const n = notifOf(); if (p1 === "on") n.on = !n.on; else { if (!n.on){ n.on = true; n.am = n.pm = n.subs = false; } n[p1] = !n[p1]; if (!n.am && !n.pm && !n.subs) n.on = false; }
@@ -5206,6 +5502,7 @@ function obAct(cmd, p1, p2){
     case "oblang": d.lang = p1; setLang(p1); if (!OB.first && C){ C.lang = p1; saveCfg(); renderAll(); } break;
     case "oblangnext": { const i = LANGS.findIndex(l => l[0] === LANG); setLang(LANGS[(i + 1) % LANGS.length][0]); d.lang = LANG; break; }
     case "obclose": closeOnboarding(); hap(); return true;
+    case "obpreset": obPreset(d, p1); break;
     case "obwadd": { const p = WORK_PRESETS[+p1]; if (d.work.length < 4) d.work.push({id: "w" + uid(), ic: p[0], n: p[1], g: p[2]}); break; }
     case "obwnew": if (d.work.length < 4) d.work.push({id: "w" + uid(), ic: "⭐", n: "", g: 1}); break;
     case "obwdel": d.work.splice(+p1, 1); break;
@@ -5232,7 +5529,7 @@ function obAct(cmd, p1, p2){
       const first = OB.first;
       C = d; saveCfg(); applyConfig(); closeOnboarding(); renderAll(); hap("ok");
       toast(first ? "🚀 Добро пожаловать в solve." : "✓ Настройки сохранены");
-      if (first){ initHomeScreen(); serverSync(); }
+      if (first){ initHomeScreen(); serverSync(); ev("ob:done"); }
       return true;
     }
     default: return false;
@@ -5272,12 +5569,12 @@ function initHomeScreen(){
   // владелец получает свои зашитые настройки; остальные — проходят онбординг
   if (!C && USER_ID === OWNER_ID){ C = ownerCfg(); saveCfg(); }
   if (C){
-    applyTheme(); applyV2(); applyBeta(); applyConfig(); renderAll(); if (LS.get("solve_thseen") === "1" && $("thdot")) $("thdot").style.display = "none"; initHomeScreen(); serverSync(pre); setStatusBadge(ST);
+    applyTheme(); applyLite(); applyV2(); applyBeta(); applyConfig(); renderAll(); if (/daycheck/.test(location.hash)) setTimeout(openDayCheck, 700); if (LS.get("solve_thseen") === "1" && $("thdot")) $("thdot").style.display = "none"; initHomeScreen(); serverSync(pre); setStatusBadge(ST);
     if (isAdmin() && /admin/.test(location.hash)) setTimeout(openAdmin, 300);
   } else {
     C = {owner: false, work: [], habits: [], prog: "none", wmode: "none", kcal: 2000, prot: 120, food: "generic", weeks: 0};
     applyConfig(); C = null;
-    openOnboarding(true);
+    openOnboarding(true); bkOffer();
   }
   const l = $("loader"); l.style.opacity = 0; setTimeout(() => l.remove(), 300);
 })();

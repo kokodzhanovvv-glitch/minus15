@@ -5179,65 +5179,101 @@ function demoJoints(p){
   const leg = (th, sh, ft) => { const a = v(th, 17), Kn = [H[0] + a[0], H[1] + a[1]], b = v(sh, 17), A = [Kn[0] + b[0], Kn[1] + b[1]], c = v(dv(ft, 90), 6.5); return [Kn, A, [A[0] + c[0], A[1] + c[1]]]; };
   return {H, Sh, Nk, Hd, aN: arm(p.ua, p.fa), aF: arm(dv(p.ua2, p.ua), dv(p.fa2, p.fa)), lN: leg(p.th, p.sh, p.ft), lF: leg(dv(p.th2, p.th), dv(p.sh2, p.sh), dv(p.ft2, p.ft)), tor: p.tor};
 }
-// ---------- техника упражнений 3.0: плоская иллюстрация — спортсмен в форме, красные зоны рабочих мышц ----------
-const ATH = {skin: ["#E7B48F", "#C68E6A"], shirt: ["#2D3646", "#212836"], shorts: ["#3C475B", "#2C3445"], shoe: ["#F3F5F8", "#C8CDD5"], sole: "#20252E", hair: "#2A1C13", line: "rgba(8,10,16,.38)"};
-// зоны мышц: сегмент, где по длине (0..1), сторона (+1 перед / −1 спина для конечностей; для корпуса наоборот), смещение, размеры
-const MZ = {
-  chest: [["tor", .8, -1, .45, .26, .55]], back: [["tor", .62, 1, .45, .42, .55]], core: [["tor", .32, -1, .45, .3, .5]],
-  shoulders: [["ua", .08, 0, 0, .3, .95]], biceps: [["ua", .52, 1, .35, .34, .7]], triceps: [["ua", .5, -1, .35, .36, .7]],
-  quads: [["th", .48, 1, .3, .38, .75]], hams: [["th", .52, -1, .3, .38, .72]], glutes: [["th", .08, -1, .45, .26, .9]], calves: [["sh", .3, -1, .35, .3, .7]],
-};
+// ---------- техника упражнений 4.0: цельные плавные силуэты, живой темп, точные мягкие зоны мышц ----------
+const ATH = {skin: "#E2AE88", skinF: "#B9835F", shirt: "#2A3343", shirtF: "#1E2532", shorts: "#3A4458", shortsF: "#2A3242", shoe: "#F2F4F7", shoeF: "#BFC5CE", sole: "#1D222B", hair: "#26190F"};
+// живой темп: пауза → опускание (медленнее) → пауза → подъём (быстрее)
+function poseAt2(D, t){
+  const n = D.f.length, dur = D.dur || 1300;
+  if (n !== 2){ return poseAt(D, t); }
+  const cyc = dur * 2.2, u = (t % cyc) / cyc, seg = [[0, .12, 0, 0], [.12, .58, 0, 1], [.58, .68, 1, 1], [.68, 1, 1, 0]];
+  const sgm = seg.find(s => u >= s[0] && u < s[1]) || seg[3], q = (u - sgm[0]) / (sgm[1] - sgm[0]), e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+  const k = sgm[2] + (sgm[3] - sgm[2]) * e, a = D.f[0], b = D.f[1], out = {};
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])){ const va = dv(a[key], dv(a[key.replace("2", "")], 0)), vb = dv(b[key], dv(b[key.replace("2", "")], 0)); out[key] = va + (vb - va) * k; }
+  out._k = k; out._down = sgm === seg[1]; out._u = u; return out;
+}
+// гладкая линия через суставы (Catmull-Rom) → контур с переменной шириной, без швов
+function limbPath(pts, wf, N){
+  N = N || 10; const C = [];
+  for (let i = 0; i < pts.length - 1; i++){ const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || pts[i + 1];
+    for (let s = 0; s < N; s++){ const t = s / N, t2 = t * t, t3 = t2 * t;
+      C.push([.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+              .5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)]); } }
+  C.push(pts[pts.length - 1]);
+  const L = [], R = [], m = C.length;
+  for (let i = 0; i < m; i++){ const a = C[Math.max(0, i - 1)], b = C[Math.min(m - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, w = wf(i / (m - 1));
+    L.push([C[i][0] - dy / l * w, C[i][1] + dx / l * w]); R.push([C[i][0] + dy / l * w, C[i][1] - dx / l * w]); }
+  const P = new Path2D(); P.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i < m; i++) P.lineTo(L[i][0], L[i][1]);
+  const e = C[m - 1], we = wf(1), ae = Math.atan2(C[m - 1][1] - C[m - 2][1], C[m - 1][0] - C[m - 2][0]); P.arc(e[0], e[1], we, ae - Math.PI / 2, ae + Math.PI / 2);
+  for (let i = m - 1; i >= 0; i--) P.lineTo(R[i][0], R[i][1]);
+  const s0 = C[0], w0 = wf(0), a0 = Math.atan2(C[1][1] - C[0][1], C[1][0] - C[0][0]); P.arc(s0[0], s0[1], w0, a0 + Math.PI / 2, a0 + Math.PI * 1.5);
+  P.closePath(); P._c = C; return P;
+}
+const bump = (u, c, w, h) => h * Math.exp(-Math.pow((u - c) / w, 2));
+const W_LEG = u => (u < .5 ? 5.1 - u * 2.6 : 3.4 - (u - .5) * 2.4) + bump(u, .2, .14, .6) + bump(u, .63, .08, .55);
+const W_ARM = u => (u < .5 ? 3.15 - u * 1 : 2.5 - (u - .5) * 1.3) + bump(u, .26, .12, .45) + bump(u, .6, .09, .25);
+const W_TOR = u => 5.9 - bump(u, .42, .2, .7) + bump(u, .8, .16, 1.15);
+// зоны мышц: часть тела, центр по длине, сторона (+ перед / − спина), протяжённость, толщина
+const MZ = {chest: [["tor", .8, -1, .17, .7]], back: [["tor", .64, 1, .28, .75]], core: [["tor", .34, -1, .2, .62]],
+  shoulders: [["arm", .05, 0, .12, 1.15]], biceps: [["arm", .27, 1, .17, .9]], triceps: [["arm", .27, -1, .18, .9]],
+  quads: [["leg", .24, 1, .21, .95]], hams: [["leg", .27, -1, .2, .92]], glutes: [["leg", .03, -1, .12, 1.15]], calves: [["leg", .64, -1, .13, .95]]};
 function demoDraw(cv, t){
   const big = cv.classList.contains("big"), dpr = Math.min(2.5, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = Math.round(cw * 108 / 120);
   if (cv.width !== Math.round(cw * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.height = ch + "px"; }
   const id = cv.dataset.demo, pat = EX_DEMO[id] || "squat", D = DEMOS[pat] || DEMOS.squat, ex = EXL[id] || {};
   const S0 = cv._s || (cv._s = {lk: 0, reps: 0});
-  const p = poseAt(D, t), dur = D.dur || 1300, n = D.f.length, ph = (t / dur) % (n === 2 ? 2 : n), i = Math.floor(ph);
-  const kRaw = ease(Math.min(1, (ph - i) * 1.25)), k = n === 2 ? (i === 0 ? kRaw : 1 - kRaw) : .5 + .5 * Math.sin(t / dur * Math.PI);
+  const p = poseAt2(D, t), k = p._k == null ? .5 + .5 * Math.sin(t / (D.dur || 1300) * Math.PI) : p._k;
   if (id === "goblet"){ p.ua = 28; p.fa = 168; p.ua2 = 28; p.fa2 = 168; }
+  // лёгкое живое покачивание корпуса
+  if (p.tor > 150 || p.tor < -150) p.tor += Math.sin(t / 900) * .9;
   const J = demoJoints(p), c = cv.getContext("2d"), sc = cw / 120, FY = 90;
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
   c.save(); c.translate(cw / 2, ch * .5); c.scale(sc, sc); c.translate(-60, -40);
-  // спокойный фон: мягкий круг и линия пола
-  c.fillStyle = "rgba(255,255,255,.035)"; c.beginPath(); c.arc(60, 52, 44, 0, Math.PI * 2); c.fill();
-  c.strokeStyle = "rgba(255,255,255,.14)"; c.lineWidth = .6; c.beginPath(); c.moveTo(2, FY); c.lineTo(118, FY); c.stroke();
-  const shx = (J.H[0] + J.Sh[0]) / 2; c.fillStyle = "rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(shx, FY + .6, 24, 2, 0, 0, Math.PI * 2); c.fill();
-  // плоская капсула сегмента с контуром
-  const seg = (a, b, r1, r2, fill) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, ang = Math.atan2(dy, dx);
-    c.beginPath(); c.moveTo(a[0] + nx * r1, a[1] + ny * r1); c.lineTo(b[0] + nx * r2, b[1] + ny * r2); c.arc(b[0], b[1], r2, ang + Math.PI / 2, ang - Math.PI / 2, true);
-    c.lineTo(a[0] - nx * r1, a[1] - ny * r1); c.arc(a[0], a[1], r1, ang - Math.PI / 2, ang + Math.PI / 2, true); c.closePath();
-    c.fillStyle = fill; c.fill(); c.strokeStyle = ATH.line; c.lineWidth = .45; c.stroke(); };
-  const lerp = (a, b, q) => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
+  c.fillStyle = "rgba(255,255,255,.03)"; c.beginPath(); c.arc(60, 54, 42, 0, Math.PI * 2); c.fill();
+  c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = .5; c.beginPath(); c.moveTo(6, FY); c.lineTo(114, FY); c.stroke();
+  const shx = (J.H[0] + J.Sh[0]) / 2, sg = c.createRadialGradient(shx, FY, 0, shx, FY, 24); sg.addColorStop(0, "rgba(0,0,0,.35)"); sg.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = sg; c.beginPath(); c.ellipse(shx, FY + .4, 25, 2.2, 0, 0, Math.PI * 2); c.fill();
   // снаряды позади
-  if (D.bench){ c.fillStyle = "#3A3F4B"; c.fillRect(J.H[0] - 28, 78, 2.6, 12); c.fillRect(J.H[0] + 8, 78, 2.6, 12); c.fillStyle = "#4E3B2E"; dRound(c, J.H[0] - 38, 73, 58, 5.5, 2.6); c.fill(); }
-  if (D.seat){ c.fillStyle = "#3A4250"; c.fillRect(J.H[0] - 1.5, J.H[1] + 7, 3, FY - J.H[1] - 7); dRound(c, J.H[0] - 13, J.H[1] + 3.5, 26, 4.5, 2.2); c.fill(); }
-  if (D.bar){ c.fillStyle = "#AEB6C2"; dRound(c, 24, D.bar - 1.2, 72, 2.4, 1.2); c.fill(); }
-  if (D.bars){ c.fillStyle = "#AEB6C2"; dRound(c, 46, D.bars - 1, 36, 2, 1); c.fill(); }
-  // конечность целиком: бедро (шорты сверху), голень, кроссовок; плечо, предплечье
-  const leg = (L2, far) => { const sk = ATH.skin[far ? 1 : 0];
-    seg(J.H, L2[0], 4.9, 3.7, sk); seg(L2[0], L2[1], 3.6, 2.5, sk);
-    seg(J.H, lerp(J.H, L2[0], .55), 5.4, 4.6, ATH.shorts[far ? 1 : 0]);
-    seg(L2[1], L2[2], 2.6, 2.1, ATH.shoe[far ? 1 : 0]);
-    c.strokeStyle = ATH.sole; c.lineWidth = 1.1; c.beginPath(); c.moveTo(L2[1][0], L2[1][1] + 1.8); c.lineTo(L2[2][0], L2[2][1] + 1.8); c.stroke(); };
-  const arm = (A2, far) => { const sk = ATH.skin[far ? 1 : 0]; seg(J.Sh, A2[0], 3.2, 2.6, sk); seg(A2[0], A2[1], 2.5, 1.9, sk);
-    c.fillStyle = sk; c.beginPath(); c.arc(A2[1][0], A2[1][1], 2.1, 0, Math.PI * 2); c.fill(); };
-  leg(J.lF, true); arm(J.aF, true);
-  // корпус: майка (талия уже груди), шея, голова с причёской
-  const mid = lerp(J.H, J.Sh, .45);
-  seg(J.H, mid, 6, 5.4, ATH.shirt[0]); seg(mid, J.Sh, 5.4, 6.9, ATH.shirt[0]);
-  seg(J.Sh, J.Nk, 2.4, 2.2, ATH.skin[0]);
-  const ta = Math.atan2(J.Sh[1] - J.H[1], J.Sh[0] - J.H[0]);
-  c.fillStyle = ATH.skin[0]; c.beginPath(); c.arc(J.Hd[0], J.Hd[1], 5.8, 0, Math.PI * 2); c.fill(); c.strokeStyle = ATH.line; c.lineWidth = .45; c.stroke();
-  c.fillStyle = ATH.hair; c.beginPath(); c.arc(J.Hd[0], J.Hd[1], 6, ta - Math.PI * .95, ta + Math.PI * .25); c.closePath(); c.fill();
-  c.fillStyle = ATH.skin[1]; c.beginPath(); c.arc(J.Hd[0] + Math.cos(ta + Math.PI * .5) * 1.2, J.Hd[1] + Math.sin(ta + Math.PI * .5) * 1.2, 1.1, 0, Math.PI * 2); c.fill();
-  leg(J.lN, false); arm(J.aN, false);
-  // красные зоны рабочих мышц (на ближней стороне), мягко пульсируют с усилием
-  const SEGS = {tor: [J.H, J.Sh, 6.4], ua: [J.Sh, J.aN[0], 3], th: [J.H, J.lN[0], 4.4], sh: [J.lN[0], J.lN[1], 3.1]};
-  const zone = (z, main) => { const [sg, at, side, off, lenF, widF] = z, [a, b, r] = SEGS[sg], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, px = dy / L, py = -dx / L;
-    const cx = a[0] + dx * at + px * side * r * off, cy = a[1] + dy * at + py * side * r * off, ang = Math.atan2(dy, dx), rx = Math.max(2.2, L * lenF), ry = Math.max(1.6, r * widF);
-    c.save(); c.translate(cx, cy); c.rotate(ang); c.scale(1, ry / rx);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); const a0 = (main ? .62 : .38) + (main ? .28 : .16) * k;
-    g.addColorStop(0, `rgba(255,48,48,${a0})`); g.addColorStop(.65, `rgba(255,48,48,${a0 * .55})`); g.addColorStop(1, "rgba(255,48,48,0)");
+  if (D.bench){ c.fillStyle = "#3A3F4B"; c.fillRect(J.H[0] - 28, 78, 2.4, 12); c.fillRect(J.H[0] + 8, 78, 2.4, 12); c.fillStyle = "#4A382C"; dRound(c, J.H[0] - 38, 73, 58, 5.4, 2.7); c.fill(); }
+  if (D.seat){ c.fillStyle = "#394150"; c.fillRect(J.H[0] - 1.4, J.H[1] + 7, 2.8, FY - J.H[1] - 7); dRound(c, J.H[0] - 13, J.H[1] + 3.5, 26, 4.4, 2.2); c.fill(); }
+  if (D.bar){ c.fillStyle = "#AAB2BE"; dRound(c, 24, D.bar - 1.15, 72, 2.3, 1.15); c.fill(); }
+  if (D.bars){ c.fillStyle = "#AAB2BE"; dRound(c, 46, D.bars - 1, 36, 2, 1); c.fill(); }
+  const mixP = (a, b, q) => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
+  // мягкий объём: тень со стороны спины, светлее спереди (плоско, без 3D)
+  const shade = (P, a, b, w, back) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, px = dy / l, py = -dx / l, m = mixP(a, b, .5);
+    const g = c.createLinearGradient(m[0] + px * w, m[1] + py * w, m[0] - px * w, m[1] - py * w);
+    g.addColorStop(0, "rgba(255,255,255,.07)"); g.addColorStop(.55, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(0,0,0,.18)");
+    c.save(); c.clip(P); c.fillStyle = g; c.fillRect(-40, -40, 200, 200); c.restore(); };
+  const part = (P, fill, a, b, w) => { c.fillStyle = fill; c.fill(P); shade(P, a, b, w); };
+  const legP = (L2) => limbPath([J.H, L2[0], L2[1]], W_LEG), armP = (A2) => limbPath([J.Sh, A2[0], A2[1]], W_ARM);
+  const shoe = (L2, col) => { const a = L2[1], b = L2[2], dx = b[0] - a[0], dy = b[1] - a[1], ang = Math.atan2(dy, dx);
+    c.save(); c.translate(a[0], a[1]); c.rotate(ang); c.fillStyle = col; dRound(c, -2.4, -2.3, 9.6, 4.4, 2.1); c.fill(); c.fillStyle = ATH.sole; dRound(c, -2.4, 1.2, 9.6, 1.3, .65); c.fill(); c.restore(); };
+  const shorts = (L2, col) => { const P = limbPath([J.H, mixP(J.H, L2[0], .32), mixP(J.H, L2[0], .6)], u => 5.7 - u * .9); c.fillStyle = col; c.fill(P); };
+  // дальняя сторона
+  const lF = legP(J.lF), aF = armP(J.aF);
+  part(lF, ATH.skinF, J.H, J.lF[0], 5); shorts(J.lF, ATH.shortsF); shoe(J.lF, ATH.shoeF); part(aF, ATH.skinF, J.Sh, J.aF[0], 3);
+  // корпус
+  const torP = limbPath([J.H, mixP(J.H, J.Sh, .5), J.Sh], W_TOR, 12);
+  part(torP, ATH.shirt, J.H, J.Sh, 7);
+  const neck = limbPath([J.Sh, J.Nk], () => 2.2, 4); c.fillStyle = ATH.skin; c.fill(neck);
+  // голова держится чуть ровнее корпуса
+  const ta = Math.atan2(J.Sh[1] - J.H[1], J.Sh[0] - J.H[0]), up = -Math.PI / 2, ha = ta + Math.atan2(Math.sin(up - ta), Math.cos(up - ta)) * .25;
+  const hc = [J.Nk[0] + Math.cos(ha) * 5.4, J.Nk[1] + Math.sin(ha) * 5.4];
+  c.fillStyle = ATH.skin; c.beginPath(); c.ellipse(hc[0], hc[1], 5.5, 6, ha + Math.PI / 2, 0, Math.PI * 2); c.fill();
+  c.fillStyle = ATH.hair; c.beginPath(); c.ellipse(hc[0], hc[1], 5.9, 6.3, ha + Math.PI / 2, Math.PI * .95, Math.PI * 2.05); c.fill();
+  c.beginPath(); c.ellipse(hc[0] - Math.cos(ha) * .3, hc[1] - Math.sin(ha) * .3, 5.9, 6.3, ha + Math.PI / 2, Math.PI * 1.25, Math.PI * 1.75); c.fill();
+  // ближняя сторона
+  const lN = legP(J.lN), aN = armP(J.aN);
+  part(lN, ATH.skin, J.H, J.lN[0], 5); shorts(J.lN, ATH.shorts); shoe(J.lN, ATH.shoe); part(aN, ATH.skin, J.Sh, J.aN[0], 3);
+  // зоны мышц: строго внутри силуэта, мягкие края, медленная пульсация
+  const PARTS = {tor: [torP, J.H, J.Sh, 7], arm: [aN, J.Sh, J.aN[1], 3.2], leg: [lN, J.H, J.lN[1], 5]};
+  const pulse = .5 + .5 * Math.sin(t / 700);
+  const zone = (z, main) => { const [pt, at, side, len, wid] = z, [P, a, b, w] = PARTS[pt], C = P._c, idx = Math.min(C.length - 2, Math.max(0, Math.round(at * (C.length - 1))));
+    const c0 = C[idx], c1 = C[idx + 1], dx = c1[0] - c0[0], dy = c1[1] - c0[1], l = Math.hypot(dx, dy) || 1, px = dy / l, py = -dx / l, ang = Math.atan2(dy, dx);
+    const segL = Math.hypot(b[0] - a[0], b[1] - a[1]) * (pt === "tor" ? 1 : 1), cx = c0[0] + px * side * w * .45, cy = c0[1] + py * side * w * .45, rx = Math.max(2.4, segL * len), ry = Math.max(1.8, w * wid);
+    const al = (main ? .66 : .32) + (main ? .2 : .1) * k + .06 * pulse;
+    c.save(); c.clip(P); c.translate(cx, cy); c.rotate(ang); c.scale(1, ry / rx);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,59,48,${al})`); g.addColorStop(.6, `rgba(255,59,48,${al * .75})`); g.addColorStop(1, "rgba(255,59,48,0)");
     c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, Math.PI * 2); c.fill(); c.restore(); };
   (ex.g2 || []).forEach(g => (MZ[g] || []).forEach(z => zone(z, false)));
   (ex.g || []).forEach(g => (MZ[g] || []).forEach(z => zone(z, true)));
@@ -5245,22 +5281,22 @@ function demoDraw(cv, t){
   const hand = J.aN[1], weighted = ex.ty === "w" || D.eq;
   if (weighted){
     if ((ex.eq === "gym" || D.eq === "bar") && id !== "goblet"){ const pt = id === "bsq" ? J.Sh : hand;
-      c.fillStyle = "#23282F"; c.beginPath(); c.arc(pt[0], pt[1], 7, 0, Math.PI * 2); c.fill(); c.strokeStyle = "#6E7885"; c.lineWidth = 1; c.beginPath(); c.arc(pt[0], pt[1], 5.6, 0, Math.PI * 2); c.stroke();
-      c.fillStyle = "#C9CFD8"; c.beginPath(); c.arc(pt[0], pt[1], 1.4, 0, Math.PI * 2); c.fill(); }
-    else { c.save(); c.translate(hand[0], hand[1]); c.fillStyle = "#9AA3AF"; c.fillRect(-5.2, -.75, 10.4, 1.5); c.fillStyle = "#2B3038"; dRound(c, -7.4, -3.2, 3.2, 6.4, 1); c.fill(); dRound(c, 4.2, -3.2, 3.2, 6.4, 1); c.fill(); c.restore(); }
+      c.fillStyle = "#22272E"; c.beginPath(); c.arc(pt[0], pt[1], 6.8, 0, Math.PI * 2); c.fill(); c.strokeStyle = "#5E6874"; c.lineWidth = .8; c.beginPath(); c.arc(pt[0], pt[1], 5.4, 0, Math.PI * 2); c.stroke();
+      c.fillStyle = "#C3CAD4"; c.beginPath(); c.arc(pt[0], pt[1], 1.3, 0, Math.PI * 2); c.fill(); }
+    else { c.save(); c.translate(hand[0], hand[1]); c.fillStyle = "#98A1AD"; dRound(c, -5, -.7, 10, 1.4, .7); c.fill(); c.fillStyle = "#2A2F37"; dRound(c, -7.2, -3.1, 3.1, 6.2, 1.2); c.fill(); dRound(c, 4.1, -3.1, 3.1, 6.2, 1.2); c.fill(); c.restore(); }
   }
+  c.fillStyle = ATH.skin; c.beginPath(); c.arc(hand[0], hand[1], 1.9, 0, Math.PI * 2); c.fill();
   c.restore();
   if (k > .97 && S0.lk <= .97) S0.reps++; S0.lk = k;
-  // подсказки: фаза, повторы, темп
   if (big){
-    const labels = DEMO_PH[pat] || ["ВНИЗ", "ВВЕРХ"], lab = n === 2 ? (i === 0 ? labels[0] : labels[1]) : labels[0];
-    const up = /ВВЕРХ|ПОДЪ|ТЯНИ|ЖМИ|ВЫПРЯМ|ПОДНИМИ|РАЗГИБ|СКРУЧ|НОСКИ|СГИБ/.test(lab) && !/ОПУСК|ВНИЗ/.test(lab);
+    const labels = DEMO_PH[pat] || ["ВНИЗ", "ВВЕРХ"], n = D.f.length, lab = n === 2 ? (p._u < .58 && p._u >= .12 ? labels[0] : p._u >= .68 ? labels[1] : (p._u < .12 ? "ПАУЗА" : "ПАУЗА")) : labels[0];
+    const up = /ВВЕРХ|ПОДЪ|ТЯНИ|ЖМИ|ВЫПРЯМ|ПОДНИМИ|РАЗГИБ|СКРУЧ|НОСКИ|СГИБ/.test(lab) && !/ОПУСК|ВНИЗ/.test(lab), pause = lab === "ПАУЗА";
     const fs = Math.max(11, cw * .04); c.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; c.textBaseline = "middle";
-    const txt = (up ? "↑ " : "↓ ") + lab, tw = c.measureText(txt).width;
-    c.fillStyle = "rgba(255,255,255,.07)"; dRound(c, 12, 10, tw + 20, fs + 12, (fs + 12) / 2); c.fill(); c.fillStyle = "#F3F5F8"; c.fillText(txt, 22, 10 + (fs + 12) / 2);
-    const rs = "× " + S0.reps; c.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; const rw = c.measureText(rs).width; c.fillStyle = "rgba(255,255,255,.55)"; c.fillText(rs, cw - rw - 16, 10 + (fs + 12) / 2);
-    const prog = n === 2 ? (ph % 2) / 2 : ph / n, bw = cw - 28; c.fillStyle = "rgba(255,255,255,.07)"; dRound(c, 14, ch - 10, bw, 3, 1.5); c.fill();
-    c.fillStyle = "#FF4A4A"; dRound(c, 14, ch - 10, Math.max(3, bw * prog), 3, 1.5); c.fill();
+    const txt = pause ? "• ПАУЗА" : (up ? "↑ " : "↓ ") + lab, tw = c.measureText(txt).width;
+    c.fillStyle = "rgba(255,255,255,.07)"; dRound(c, 12, 10, tw + 20, fs + 12, (fs + 12) / 2); c.fill(); c.fillStyle = pause ? "rgba(243,245,248,.6)" : "#F3F5F8"; c.fillText(txt, 22, 10 + (fs + 12) / 2);
+    const rs = "× " + S0.reps; const rw = c.measureText(rs).width; c.fillStyle = "rgba(255,255,255,.5)"; c.fillText(rs, cw - rw - 16, 10 + (fs + 12) / 2);
+    const prog = p._u == null ? 0 : p._u, bw = cw - 28; c.fillStyle = "rgba(255,255,255,.07)"; dRound(c, 14, ch - 10, bw, 3, 1.5); c.fill();
+    c.fillStyle = "#FF5A4E"; dRound(c, 14, ch - 10, Math.max(3, bw * prog), 3, 1.5); c.fill();
   }
 }
 

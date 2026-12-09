@@ -933,6 +933,40 @@ html.lite .card,html.lite .chip,html.lite .sheet,html.lite .bcv-bg{backdrop-filt
 @keyframes plFall{to{transform:translateY(110vh) rotate(540deg) scale(var(--s))}}
 .plcelbox{position:relative;text-align:center;max-width:340px;width:100%;animation:bcvIn .7s cubic-bezier(.16,1,.3,1) both}
 .plcelbox h2{font-family:Unbounded;font-size:24px;margin:10px 0 6px;background:linear-gradient(100deg,#FFE27A,#FFA41B);-webkit-background-clip:text;background-clip:text;color:transparent}.plcelbox p{color:var(--muted);font-weight:700;margin-bottom:14px}
+/* ===== бета 3 ===== */
+svg.demo{width:100%;height:auto;display:block}
+svg.demo .floor{stroke:rgba(255,255,255,.12);stroke-width:1;stroke-dasharray:3 3}
+svg.demo line{stroke-linecap:round}
+svg.demo .far line{stroke:#2E3848;stroke-width:6}
+svg.demo .near .lg,svg.demo .near .am{stroke:#64758E;stroke-width:6.5}
+svg.demo .tr{stroke:#64758E;stroke-width:9}
+svg.demo .ftl{stroke:#4A576B;stroke-width:4.5}
+svg.demo .hd{fill:#64758E}
+svg.demo .on{stroke:var(--lime)!important;filter:drop-shadow(0 0 2.5px var(--lime))}
+svg.demo .far .on{stroke:rgba(var(--lr),.45)!important;filter:none}
+svg.demo .eqb{fill:#2A3444}svg.demo .eqbar{stroke:#8892A0;stroke-width:2.4}
+svg.demo .eqd{fill:#C9D2DE}svg.demo .eqp{fill:#2A3444;stroke:#C9D2DE;stroke-width:1.6}
+.w2demo{width:min(78vw,300px);margin:6px auto 0;border-radius:22px;background:radial-gradient(ellipse at 50% 60%,rgba(var(--lr),.1),transparent 70%)}
+.howbox{border-radius:22px;background:radial-gradient(ellipse at 50% 60%,rgba(var(--lr),.12),transparent 70%),var(--card);padding:6px 10px;margin-bottom:12px}
+.howmus{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.howmus i{font-style:normal;font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px;background:rgba(var(--lr),.14);color:var(--lime)}.howmus i.s{background:rgba(255,255,255,.06);color:var(--muted)}
+.howcue div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:var(--card);font-size:13.5px;font-weight:600;line-height:1.4}
+.howcue b{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:var(--lime);color:var(--on);font-size:12px;flex:none}
+.volleg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 12px;font-size:11px;font-weight:800;color:var(--muted);margin-top:6px}.volleg i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c);margin-right:4px;vertical-align:-1px}
+.voltip{font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 6px 2px;line-height:1.45}.voltip b{color:var(--text)}
+.musstat{padding:14px;border-radius:16px;background:var(--card);margin-bottom:6px}.musstat>div:first-child b{font-family:Unbounded;font-size:28px}.musstat>div:first-child small{color:var(--muted);font-weight:700;margin-left:8px}
+.musbar{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.07);margin:10px 0 6px}.musbar i{display:block;height:100%;border-radius:4px}.musbar em{position:absolute;top:-3px;width:2px;height:14px;background:rgba(255,255,255,.4)}
+.musstat>small{color:var(--muted);font-size:11.5px;font-weight:600}
+.musex{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.musex.off{opacity:.45}
+.mxd{width:74px;flex:none;border-radius:12px;background:rgba(255,255,255,.03)}.mxt{flex:1}.mxt b{display:block;font-size:14px;font-weight:800}.mxt small{color:var(--muted);font-size:11.5px;font-weight:600}
+.mxa{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--on);font-size:20px;font-weight:900}.mxa.on{background:rgba(var(--lr),.2);color:var(--lime)}
+.trgear{position:absolute;right:0;top:4px}#s-train>.top{position:relative}
+#tut{position:fixed;inset:0;z-index:600}#tut.out{opacity:0;transition:opacity .3s}
+.tutspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(4,6,10,.78),0 0 0 2px var(--lime),0 0 26px rgba(var(--lr),.5);transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tutcard{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;padding:16px;border-radius:20px;background:var(--card2,#1A2030);border:1px solid rgba(var(--lr),.3);box-shadow:0 16px 40px rgba(0,0,0,.5);opacity:0;transform:translateY(10px)}
+.tutcard.in{opacity:1;transform:none;transition:all .35s cubic-bezier(.2,.8,.2,1)}
+.tutcard b{display:block;font-family:Unbounded;font-size:17px;margin:8px 0 4px}.tutcard p{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45}
+.tutdots{display:flex;gap:5px}.tutdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);transition:width .3s}.tutdots i.on{width:18px;background:var(--lime)}
+.tutbtns{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.tutbtns .btn{width:auto;padding:0 22px;height:44px}
 .dev{text-align:center;padding:18px 4px 8px}
 .dava{width:92px;height:92px;border-radius:30px;margin:0 auto 14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:30px;color:var(--on);
   background:linear-gradient(145deg,#E4FF8A,var(--lime));box-shadow:0 14px 40px var(--lime-glow)}
@@ -2061,7 +2095,7 @@ function renderToday(){
   const d = D(SEL), o = peek(SEL);
   const wnum = Math.floor((monday(d) - monday(D(S.start))) / 864e5 / 7) + 1;
   if (curTheme() === "stoic"){ const q = stoicQuote(); $("q-stoic").innerHTML = `<p>«${q[0]}»</p><small>— ${q[1]}</small>`; }
-  $("t-date").textContent = curTheme() === "rick" ? "Измерение C-137 · " + fmtDate(d) : curTheme() === "bat" ? "Запись в дневнике · ночь " + Math.max(1, Math.floor((TODAY - D(S.start)) / 864e5) + 1) + " · " + fmtDate(d) : (SEL === TK ? "Сегодня · " : "") + fmtDate(d);
+  $("t-date").textContent = curTheme() === "rick" ? "Измерение C-137 · " + fmtDate(d) : curTheme() === "bat" ? "Запись в дневнике · ночь " + Math.max(1, Math.floor((TODAY - D(S.start)) / 864e5) + 1) + " · " + fmtDate(d) : (SEL === TK ? "Сегодня · " : "") + (BETA() ? WD[wd(d)].toLowerCase() + ", " + d.getDate() + " " + MON[d.getMonth()].slice(0, 3) : fmtDate(d));
   $("t-week").innerHTML = "Неделя <b>" + Math.max(1, wnum) + "</b>" + (WEEKS ? " / " + WEEKS : "");
 
   const tasksAll = o.t.length, tasksDone = o.t.filter(t => t.d).length;
@@ -4291,7 +4325,7 @@ const dtS = ts => new Date(ts).toLocaleString("ru-RU", {day: "numeric", month: "
 function renderQuick(){
   let el = $("qadd");
   if (!BETA()){ if (el){ el.remove(); const c = $("qchips"); if (c) c.remove(); const g = document.querySelector('#s-today [data-act="guide"]'); if (g) g.remove(); } return; }
-  if (!el){ const top = document.querySelector("#s-today > .top"); if (!top) return; top.insertAdjacentHTML("afterend", `<div id="qadd" class="qadd"><input id="qa-in" maxlength="200" enterkeyhint="send" placeholder="Напиши, что сделал или потратил…"><button data-act="qasend" aria-label="Записать">➤</button></div><div class="qchips" id="qchips">${QA_EX.map((x, i) => `<button data-act="qafill:${i}">${x}</button>`).join("")}</div>`);
+  if (!el){ const top = document.querySelector("#s-today > .top"); if (!top) return; top.insertAdjacentHTML("afterend", `<div id="qadd" class="qadd"><input id="qa-in" maxlength="200" enterkeyhint="send" placeholder="Напиши, что сделал или потратил…"><button data-act="qasend" aria-label="Записать">➤</button></div>`);
     const g = document.querySelector('#s-today .top [data-act="cfgopen:sec"]'); if (g && !document.querySelector('#s-today [data-act="guide"]')) g.insertAdjacentHTML("beforebegin", `<button class="fgear" data-act="guide" aria-label="Как пользоваться">❔</button>`); }
 }
 async function quickSend(){
@@ -4486,6 +4520,7 @@ function startSteps(){
   ];
 }
 function renderStart(){
+  { const e0 = $("q-start"); if (e0) e0.remove(); return; } // «Первые шаги» заменены обучением
   let el = $("q-start");
   const steps = BETA() && C ? startSteps() : [], done = steps.filter(s => s[4]).length;
   if (!steps.length || LS.get("solve_start_hide") === "1" || done === steps.length){ if (el) el.remove(); if (steps.length && done === steps.length) LS.set("solve_start_hide", "1"); return; }
@@ -4519,6 +4554,7 @@ function sheetGuide(){
     card("⭐", "Опыт и уровни", "За каждую запись даётся опыт — уровень растёт, открываются достижения") +
     card("⚙️", "Настройки", "Шестерёнка сверху: разделы, дела, привычки, уведомления, данные") +
     card("✨", "solve+", "Премиум-темы, «сколько можно потратить», ИИ-разбор и другое — 7 дней бесплатно") +
+    `<button class="btn" data-act="tutstart" style="margin-bottom:8px">🎯 Пройти обучение заново</button>` +
     `<button class="btn main" data-act="closesheet">Понятно</button>`;
 }
 
@@ -4686,6 +4722,7 @@ function w2Plan(){
   else if (avg(["chest", "back", "shoulders", "biceps", "triceps"]) >= avg(["quads", "hams", "glutes"])){ focus = "Верх тела"; slots = [["chest"], ["back"], ["shoulders"], ["back"], ["triceps"], ["biceps"], ["core"]]; }
   else { focus = "Ноги и корпус"; slots = [["quads", "glutes"], ["hams", "glutes"], ["quads"], ["glutes"], ["calves"], ["core"], ["core"]]; }
   const count = Math.max(3, Math.min(8, Math.round(cfg.min / (G[3] * (G[4] + 45) / 60 + 1))));
+  const V7 = w2WeekVol(); slots = slots.map((x, i) => [x, i]).sort((a, b) => (Math.min(...a[0].map(g => V7[g])) - Math.min(...b[0].map(g => V7[g]))) || (a[1] - b[1])).map(x => x[0]);
   const pick = [], used = new Set();
   for (const sl of slots){
     if (pick.length >= count) break;
@@ -4694,6 +4731,7 @@ function w2Plan(){
       .sort((a, b) => (lastE.has(a.id) - lastE.has(b.id)) || (eqs.indexOf(b.eq) - eqs.indexOf(a.eq)) || (b.g.length + b.g2.length - a.g.length - a.g2.length));
     if (cand.length){ used.add(cand[0].id); pick.push(cand[0].id); }
   }
+  w2Adds().forEach(e => { if (EXL[e] && !pick.includes(e) && eqs.includes(EXL[e].eq)) pick.push(e); });
   return {focus, items: pick.map(e => Object.assign({e, sets: G[3] + (cfg.goal === "str" && EXL[e].ty === "w" ? 1 : 0), rest: G[4]}, w2Target(e)))};
 }
 
@@ -4772,7 +4810,7 @@ const w2Fem = () => (w2C().sex || (C && C.sex)) === "f";
 function w2Body(){ // модельные фигуры: девушка миниатюрная, парень атлетичный
   const fem = w2Fem(); return {fem, wf: fem ? .86 : 1, hf: fem ? .93 : 1, belly: 0};
 }
-function w2Map(R, small){
+function w2Map(R, small, colorOf){
   const id = "wm" + (++W2MN), M = "matrix(-1 0 0 1 100 0)", body = w2Body(), fem = body.fem, B = fem ? W2_BASE_F : W2_BASE, hx = fem ? 74.5 : 83;
   const both = (d, attrs) => `<path d="${d}" ${attrs}/><g transform="${M}"><path d="${d}" ${attrs}/></g>`;
   const flat = d => `<path d="${d}"/><path d="${d}" transform="${M}"/>`;
@@ -4786,7 +4824,7 @@ function w2Map(R, small){
   const belly = back => body.belly > 0 && !back ? `<ellipse cx="50" cy="${fem ? 84 : 82}" rx="${(10 + body.belly * 1.3).toFixed(1)}" ry="${(12 + body.belly * .9).toFixed(1)}"/>` : "";
   const silhouette = back => Object.values(B).map(flat).join("") + neck + joints + belly(back);
   let n = 0;
-  const muscles = list => list.map(([g, d]) => { const r = R[g] == null ? 1 : R[g], c = recHsl(r), hot = r < .45 ? " hot" : "";
+  const muscles = list => list.map(([g, d]) => { const cc = colorOf ? colorOf(g) : null, r = R[g] == null ? 1 : R[g], c = cc ? cc.c : recHsl(r), hot = (cc ? cc.hot : r < .45) ? " hot" : "";
     return both(d, `class="m${hot}" style="--c:${c};--i:${n++}" fill="${c}" data-act="w2mus:${g}"`); }).join("");
   const VW = 214, cx1 = 52, cx2 = 162; // масштаб одинаковый для всех — худой выглядит худым, крупный — крупным
   const fig = (cx, list, label, back) => `<g transform="translate(${(cx - 50).toFixed(1)},0)">
@@ -4821,18 +4859,17 @@ function w2Render(){
     const rest = w2Rest(d);
     hero = `<div class="card w2hero ${rest ? "rest" : ""}"><small>${rest ? "По плану отдых — но можно" : "Тренировка на сегодня"} · ${G[0]} ${G[1]}</small>
       <b>${P.focus}</b><span>~${mins} мин · ${P.items.length} упражнений · отдых ${P.rest || G[4]} сек</span>
-      <div class="w2chips">${[...new Set(P.items.flatMap(x => EXL[x.e].g))].map(g => `<i style="--c:${recHsl(R[g])}">${MG[g]}</i>`).join("")}</div>
+      <div class="w2chips">${[...new Set(P.items.flatMap(x => EXL[x.e].g))].map(g => `<i style="--c:${volCol(w2WeekVol()[g]).c}">${MG[g]}</i>`).join("")}</div>
       <button class="btn main w2go" data-act="w2start">${ses ? "▶ Продолжить тренировку" : "▶ Начать тренировку"}</button></div>
       <div class="sec"><h2 class="h">План</h2><span>растёт по твоим результатам</span></div>
       <div class="card w2list">${P.items.map((x, i) => { const ex = EXL[x.e];
-        return `<div class="w2row"><span class="w2n">${i + 1}</span><div class="w2t"><b>${ex.n}</b><small>${ex.tip}</small></div>
+        return `<div class="w2row" data-act="w2how:${x.e}"><span class="w2n">${i + 1}</span><div class="w2t"><b>${ex.n}</b><small>${ex.tip}</small></div>
           <div class="w2g">${x.sets} × ${ex.ty === "t" ? x.r + " с" : (ex.ty === "w" ? (x.w ? x.w + " кг × " : "? кг × ") : "") + x.r}${x.up ? `<em>${x.up}</em>` : ""}</div></div>`; }).join("")}</div>`;
   }
   const rec = w2Records(), top = Object.entries(rec).sort((a, b) => b[1].k < a[1].k ? -1 : 1).slice(0, 4);
   const week = monday(TODAY);
   el.innerHTML = hero +
-    `<div class="sec"><h2 class="h">💪 Восстановление мышц</h2><span>нажми на мышцу</span></div>
-     <div class="card w2mapc">${w2Map(R)}<div class="w2leg"><span>устали</span><i></i><span>готовы</span></div></div>
+    w2BalanceCard() + `
      <div class="sec"><h2 class="h">Неделя</h2><button data-act="cfgopen:train">⚙️ ${G[0]} ${W2_PLACES[cfg.place][0]} · ${cfg.days.length}×/нед</button></div>
      <div class="card w2week">${WD.map((w, i) => { const k = K(add(week, i)), dd = peek(k).wo, plan = cfg.days.includes(i);
         return `<div class="${k === TK ? "cur" : ""} ${dd ? "ok" : ""}"><small>${w}</small><b>${dd ? "✓" : plan ? "🏋️" : "·"}</b></div>`; }).join("")}</div>
@@ -4844,7 +4881,7 @@ function w2TodayCard(){
   const o = peek(TK), cfg = w2C(), rest = w2Rest(TODAY);
   if (o.wo) return `<div class="wico">✅</div><div class="t" data-act="tab:train"><small>Тренировка</small><b>Сделано на сегодня</b><span class="tag">мышцы восстанавливаются</span></div>`;
   const P = w2Plan(), ses = w2Ses();
-  return `<div class="wico">${rest ? "😌" : W2_GOALS[cfg.goal][0]}</div><div class="t" data-act="tab:train"><small>${rest ? "День отдыха · можно легко" : "~" + cfg.min + " мин · " + P.items.length + " упр."}</small><b>${P.focus}</b><span class="tag">собрано под твоё восстановление</span></div>
+  return `<div class="wico">${rest ? "😌" : W2_GOALS[cfg.goal][0]}</div><div class="t" data-act="tab:train"><small>${rest ? "День отдыха · можно легко" : "~" + cfg.min + " мин · " + P.items.length + " упр."}</small><b>${P.focus}</b><span class="tag">собрано под твою неделю</span></div>
     <button class="wbtn" data-act="w2start">${ses ? "▶ Дальше" : "▶ Старт"}</button>`;
 }
 
@@ -4899,7 +4936,7 @@ function w2Draw(){
   }
   const c = s.cur, isW = ex.ty === "w", isT = ex.ty === "t";
   v.innerHTML = top + `<div class="w2ex"><small>Упражнение ${s.i + 1} из ${s.items.length} · подход ${s.j + 1} из ${it.sets}</small>
-    <h2>${ex.n}</h2><p>${ex.tip}</p>
+    <div class="w2demo" data-act="w2how:${it.e}">${demoSvg(it.e, true)}</div><h2>${ex.n}</h2><p>${ex.tip}</p>
     <div class="w2mus">${ex.g.map(g => `<i>${MG[g]}</i>`).join("")}</div>
     <div class="w2tgt">
       ${isW ? `<div class="w2st"><button data-act="w2adj:w:-1">−</button><div><b>${c.w || "—"}</b><small>кг</small></div><button data-act="w2adj:w:1">+</button></div>` : ""}
@@ -4946,7 +4983,7 @@ function w2Act(cmd, p1, p2){
   const s = w2Ses();
   switch (cmd){
     case "w2start": w2Start(); return true;
-    case "w2mus": { const r = w2Recovery()[p1]; toast(`${MG[p1]} — восстановление ${Math.round(r * 100)}%` + (r < .45 ? " · дай отдохнуть" : r < .75 ? " · можно легко" : " · готовы к нагрузке")); hap(); return true; }
+    case "w2mus": if (W2()){ openSheet(() => sheetMuscle(p1)); setTimeout(demoKick, 30); hap(); return true; } { const r = w2Recovery()[p1]; toast(`${MG[p1]} — восстановление ${Math.round(r * 100)}%` + (r < .45 ? " · дай отдохнуть" : r < .75 ? " · можно легко" : " · готовы к нагрузке")); hap(); return true; }
     case "w2r": W2R[p1] = +p2; rerenderSheet(); hap(); return true;
     case "w2go": w2Begin(); return true;
     case "w2set": w2LogSet(); return true;
@@ -5055,6 +5092,174 @@ function plusCelebrate(k){
   document.body.appendChild(v); requestAnimationFrame(() => v.classList.add("on"));
 }
 
+/* ================= БЕТА 3: дашборд, баланс нагрузки, техника упражнений, обучение ================= */
+const dv = (a, b) => a == null ? b : a;
+
+// ---------- анимированная техника: фигура сбоку, позы по суставам, плавная интерполяция ----------
+const PST = {x: 60, y: 55, tor: 180, ua: 4, fa: 4, th: 0, sh: 0, ft: 90};
+const pz = o => Object.assign({}, PST, o);
+const DEMOS = {
+  squat: {f: [pz({ua: 95, fa: 95}), pz({x: 50, y: 70, tor: 155, ua: 95, fa: 95, th: 78, sh: -18})], hl: "legs", cue: ["Пятки на полу, колени по носкам", "Вниз — таз назад, как будто садишься на стул"]},
+  lunge: {f: [pz({}), pz({x: 56, y: 70, tor: 178, th: 70, sh: -15, th2: -35, sh2: -100, ft2: -170})], hl: "legs", cue: ["Шаг вперёд, оба колена под 90°", "Корпус ровный, толкайся передней пяткой"]},
+  pushup: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160}, {x: 50, y: 82, tor: 100, ua: -55, fa: 60, th: -74, sh: -74, ft: -160}], hl: "arms", cue: ["Тело — прямая линия от головы до пяток", "Локти назад под 45°, грудь почти касается пола"]},
+  plank: {f: [{x: 50, y: 78, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: -160}, {x: 50, y: 77, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: -160}], hl: "torso", dur: 1600, cue: ["Пресс и ягодицы напряжены", "Не проваливай поясницу, дыши ровно"]},
+  bridge: {f: [{x: 52, y: 86, tor: -82, ua: 95, fa: 95, th: 135, sh: 20}, {x: 52, y: 76, tor: -65, ua: 95, fa: 95, th: 112, sh: 2}], hl: "legs", cue: ["Пятки близко к тазу", "Наверху сожми ягодицы и задержись на секунду"]},
+  crunch: {f: [{x: 55, y: 86, tor: -88, ua: 110, fa: 105, th: 140, sh: 25}, {x: 55, y: 86, tor: -122, ua: 125, fa: 115, th: 140, sh: 25}], hl: "torso", cue: ["Поясница прижата к полу", "Поднимай лопатки, а не тяни шею"]},
+  legr: {f: [{x: 55, y: 87, tor: -90, ua: 90, fa: 90, th: 92, sh: 92, ft: 175}, {x: 55, y: 87, tor: -90, ua: 90, fa: 90, th: 172, sh: 172, ft: -100}], hl: "torso", cue: ["Ноги прямые, поясница прижата", "Медленно опускай, не касаясь пола"]},
+  calf: {f: [pz({}), pz({y: 51, ft: 55})], hl: "legs", dur: 1100, cue: ["Поднимайся на носки до упора", "Медленно опускайся вниз"]},
+  superman: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: 180}, {x: 58, y: 86, tor: 76, ua: 72, fa: 72, th: -106, sh: -106, ft: 180}], hl: "torso", cue: ["Поднимай руки и ноги одновременно", "Смотри в пол, шея ровная"]},
+  climb: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: 15, sh: -60, ft: -160, th2: -70, sh2: -70}, {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160, th2: 15, sh2: -60}], hl: "torso", dur: 520, cue: ["Таз на уровне плеч", "Колени к груди по очереди в быстром темпе"]},
+  burpee: {f: [pz({}), pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160}, pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), pz({y: 46, ua: 178, fa: 178})], hl: "legs", dur: 700, cue: ["Присед → упор лёжа → присед → прыжок", "Держи свой темп, без рывков в пояснице"]},
+  row: {f: [{x: 58, y: 56, tor: 120, ua: 0, fa: 0, th: 8, sh: -6}, {x: 58, y: 56, tor: 120, ua: -60, fa: 0, th: 8, sh: -6}], hl: "arms", eq: "db", cue: ["Спина ровная, наклон около 45°", "Тяни локоть к поясу, своди лопатки"]},
+  press: {f: [pz({ua: 40, fa: 175}), pz({ua: 175, fa: 178})], hl: "arms", eq: "db", cue: ["Пресс напряжён, не прогибайся", "Выжимай вверх до прямых рук"]},
+  curl: {f: [pz({ua: 4, fa: 4}), pz({ua: 4, fa: 150})], hl: "arms", eq: "db", cue: ["Локти прижаты и неподвижны", "Вверх быстро, вниз медленно"]},
+  french: {f: [pz({ua: 170, fa: -20}), pz({ua: 170, fa: 176})], hl: "arms", eq: "db", cue: ["Локти смотрят вверх и не разъезжаются", "Двигаются только предплечья"]},
+  lat: {f: [pz({ua: 4, fa: 4}), pz({ua: 88, fa: 88})], hl: "arms", eq: "db", cue: ["Руки чуть согнуты в локтях", "Поднимай до уровня плеч, не выше"]},
+  bench: {f: [{x: 40, y: 70, tor: -90, ua: 180, fa: 180, th: 80, sh: 5}, {x: 40, y: 70, tor: -90, ua: 122, fa: 176, th: 80, sh: 5}], hl: "arms", eq: "bar", bench: 1, cue: ["Лопатки сведены, ноги упираются в пол", "Опускай к нижней части груди, выжимай вверх"]},
+  rdl: {f: [pz({ua: 4, fa: 4}), pz({x: 52, y: 57, tor: 100, ua: 0, fa: 0, th: -8, sh: 0})], hl: "legs", eq: "bar", cue: ["Спина прямая всё движение", "Таз назад, гриф скользит по ногам"]},
+  pullup: {f: [{x: 60, y: 62, tor: 180, ua: 180, fa: 180, th: 5, sh: -10}, {x: 60, y: 44, tor: 180, ua: 125, fa: -90, th: 5, sh: -10}], hl: "arms", bar: 4, cue: ["Тянись грудью к перекладине", "Без раскачки, опускайся полностью"]},
+  dips: {f: [{x: 61, y: 62, tor: 178, ua: 0, fa: 0, th: 20, sh: -60}, {x: 58, y: 72, tor: 165, ua: -40, fa: 25, th: 20, sh: -60}], hl: "arms", bars: 59, cue: ["Локти назад, плечи вниз", "Опускайся до 90° в локтях"]},
+  hang: {f: [{x: 60, y: 62, tor: 180, ua: 180, fa: 180, th: 3, sh: 3}, {x: 60, y: 62, tor: 180, ua: 180, fa: 180, th: 95, sh: 95}], hl: "torso", bar: 4, cue: ["Без раскачки", "Поднимай ноги силой пресса"]},
+  latpd: {f: [{x: 55, y: 70, tor: 178, ua: 175, fa: 178, th: 90, sh: 0}, {x: 55, y: 70, tor: 172, ua: 40, fa: 170, th: 90, sh: 0}], hl: "arms", seat: 1, cue: ["Тяни к верху груди", "Своди лопатки, не отклоняйся сильно назад"]},
+  srow: {f: [{x: 52, y: 70, tor: 175, ua: 92, fa: 90, th: 85, sh: 70}, {x: 52, y: 70, tor: 180, ua: -40, fa: 80, th: 85, sh: 70}], hl: "arms", seat: 1, cue: ["Спина ровная", "Тяни локти назад, грудь вперёд"]},
+  lpress: {f: [{x: 50, y: 75, tor: -130, ua: 100, fa: 100, th: 150, sh: 60, ft: 150}, {x: 50, y: 75, tor: -130, ua: 100, fa: 100, th: 118, sh: 118, ft: 170}], hl: "legs", seat: 1, cue: ["Поясница прижата к спинке", "Не выпрямляй колени до щелчка"]},
+  lcurl: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: 180}, {x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: 175, ft: 90}], hl: "legs", cue: ["Таз прижат к скамье", "Медленно опускай вниз"]},
+};
+const EX_DEMO = {pushup: "pushup", dpush: "pushup", pike: "pushup", chdip: "dips", squat: "squat", lunge: "lunge", bulg: "lunge", bridge: "bridge", calf: "calf", superman: "superman", plank: "plank", crunch: "crunch", legr: "legr", burpee: "burpee", climb: "climb",
+  dbpress: "bench", dbrow: "row", dbsh: "press", curl: "curl", french: "french", goblet: "squat", rdl: "rdl", lat: "lat", bench: "bench", bsq: "squat", dead: "rdl", latpd: "latpd", srow: "srow", lpress: "lpress", ohp: "press", lcurl: "lcurl", pullup: "pullup", dips: "dips", hang: "hang"};
+const ease = x => (1 - Math.cos(Math.PI * x)) / 2;
+function poseAt(D, t){
+  const n = D.f.length, dur = D.dur || 1300, seg = n === 2 ? 2 : n, ph = (t / dur) % seg, i = Math.floor(ph), k = ease(Math.min(1, (ph - i) * 1.25));
+  const a = D.f[i % n], b = D.f[(i + 1) % n], out = {};
+  for (const key of new Set([...Object.keys(a), ...Object.keys(b)])){ const va = dv(a[key], dv(a[key.replace("2", "")], 0)), vb = dv(b[key], dv(b[key.replace("2", "")], 0)); out[key] = va + (vb - va) * k; }
+  return out;
+}
+function demoFrame(id, t){
+  const D = DEMOS[EX_DEMO[id]] || DEMOS.squat, p = poseAt(D, t), ex = EXL[id] || {};
+  const v = (a, l) => [Math.sin(a * Math.PI / 180) * l, Math.cos(a * Math.PI / 180) * l];
+  const H = [p.x, p.y], tv = v(p.tor, 30), Sh = [H[0] + tv[0], H[1] + tv[1]], hv = v(p.tor, 9), Hd = [Sh[0] + hv[0], Sh[1] + hv[1]];
+  const arm = (ua, fa) => { const a = v(ua, 14), E = [Sh[0] + a[0], Sh[1] + a[1]], b = v(fa, 13); return [E, [E[0] + b[0], E[1] + b[1]]]; };
+  const leg = (th, sh, ft) => { const a = v(th, 17), Kn = [H[0] + a[0], H[1] + a[1]], b = v(sh, 17), A = [Kn[0] + b[0], Kn[1] + b[1]], c = v(dv(ft, 90), 6); return [Kn, A, [A[0] + c[0], A[1] + c[1]]]; };
+  const aN = arm(p.ua, p.fa), aF = arm(dv(p.ua2, p.ua), dv(p.fa2, p.fa)), lN = leg(p.th, p.sh, p.ft), lF = leg(dv(p.th2, p.th), dv(p.sh2, p.sh), dv(p.ft2, p.ft));
+  const L = (a, b, cls) => `<line class="${cls}" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}"/>`;
+  const hl = D.hl, cA = hl === "arms" ? "on" : "", cL = hl === "legs" ? "on" : "", cT = hl === "torso" ? "on" : "";
+  let eq = "";
+  if (D.bench) eq += `<rect class="eqb" x="6" y="73" width="56" height="5" rx="2.5"/><rect class="eqb" x="30" y="78" width="4" height="12"/>`;
+  if (D.seat) eq += `<rect class="eqb" x="${H[0] - 12}" y="${H[1] + 3}" width="24" height="4" rx="2"/>`;
+  if (D.bar) eq += `<line class="eqbar" x1="30" y1="${D.bar}" x2="90" y2="${D.bar}"/>`;
+  if (D.bars) eq += `<line class="eqbar" x1="50" y1="${D.bars}" x2="78" y2="${D.bars}"/>`;
+  const hand = aN[1], weighted = ex.ty === "w" || D.eq;
+  const kit = !weighted ? "" : (ex.eq === "gym" || D.eq === "bar") && id !== "goblet" ? `<circle class="eqp" cx="${(id === "bsq" ? Sh : hand)[0].toFixed(1)}" cy="${(id === "bsq" ? Sh : hand)[1].toFixed(1)}" r="6"/>`
+    : `<rect class="eqd" x="${(hand[0] - 5).toFixed(1)}" y="${(hand[1] - 2.2).toFixed(1)}" width="10" height="4.4" rx="1.6"/>`;
+  return `<line class="floor" x1="0" y1="${D.bench ? 90 : 90}" x2="120" y2="90"/>${eq}
+    <g class="far">${L(H, lF[0], "lg " + cL)}${L(lF[0], lF[1], "lg " + cL)}${L(lF[1], lF[2], "ftl")}${L(Sh, aF[0], "am " + cA)}${L(aF[0], aF[1], "am " + cA)}</g>
+    ${L(H, Sh, "tr " + cT)}<circle class="hd" cx="${Hd[0].toFixed(1)}" cy="${Hd[1].toFixed(1)}" r="6.2"/>
+    <g class="near">${L(H, lN[0], "lg " + cL)}${L(lN[0], lN[1], "lg " + cL)}${L(lN[1], lN[2], "ftl")}${L(Sh, aN[0], "am " + cA)}${L(aN[0], aN[1], "am " + cA)}</g>${kit}`;
+}
+const demoSvg = (id, big) => `<svg class="demo ${big ? "big" : ""}" data-demo="${id}" viewBox="0 -14 120 108"><g></g></svg>`;
+const DEMO = {raf: 0, t0: 0};
+function demoKick(){ if (!DEMO.raf){ DEMO.t0 = performance.now(); DEMO.raf = requestAnimationFrame(demoLoop); } }
+function demoLoop(ts){
+  const els = document.querySelectorAll("svg.demo"); if (!els.length){ DEMO.raf = 0; return; }
+  const t = ts - DEMO.t0; els.forEach(s => { if (s.getBoundingClientRect().width) s.firstElementChild.innerHTML = demoFrame(s.dataset.demo, t); });
+  DEMO.raf = requestAnimationFrame(demoLoop);
+}
+function sheetHow(id){
+  const ex = EXL[id], D = DEMOS[EX_DEMO[id]] || {cue: []};
+  return sheetHead(ex.n) + `<div class="howbox">${demoSvg(id, true)}</div>
+    <div class="howmus">${ex.g.map(g => `<i>${MG[g]}</i>`).join("")}${ex.g2.map(g => `<i class="s">${MG[g]}</i>`).join("")}</div>
+    <div class="howcue">${[ex.tip].concat(D.cue || []).filter(Boolean).map((c, i) => `<div><b>${i + 1}</b>${esc(c)}</div>`).join("")}</div>
+    <button class="btn main" data-act="closesheet">Понятно</button>`;
+}
+
+// ---------- баланс нагрузки за неделю (вместо «восстановления») ----------
+function w2WeekVol(){
+  const V = {}; Object.keys(MG).forEach(g => V[g] = 0);
+  for (let i = 0; i < 7; i++){ const o = S.days[K(add(TODAY, -i))]; if (!o || !o.wl) continue;
+    o.wl.forEach(x => { const ex = EXL[x.e]; if (!ex) return; const n = (x.s || []).length || 1; ex.g.forEach(g => V[g] += n); ex.g2.forEach(g => V[g] += n * .5); }); }
+  return V;
+}
+const volCol = v => v <= 0 ? {c: "hsl(220,12%,40%)", hot: false} : v < 6 ? {c: "hsl(14,88%,60%)", hot: true} : v < 10 ? {c: "hsl(44,92%,58%)", hot: false} : v <= 22 ? {c: "hsl(146,66%,52%)", hot: false} : {c: "hsl(266,78%,70%)", hot: false};
+function w2BalanceCard(){
+  const V = w2WeekVol(), major = ["chest", "back", "shoulders", "quads", "hams", "glutes", "core"];
+  const lag = major.filter(g => V[g] < 6).sort((a, b) => V[a] - V[b]).map(g => MG[g]), total = Math.round(Object.values(V).reduce((s, x) => s + x, 0));
+  const tip = !total ? "За неделю ещё не было тренировок — начни сегодня, карта начнёт заполняться." : lag.length ? `Отстают: <b>${lag.slice(0, 3).join(", ")}</b> — тренер добавит их в план в первую очередь.` : "Баланс отличный — все крупные мышцы получают достаточно нагрузки 💪";
+  return `<div class="sec"><h2 class="h">💪 Баланс нагрузки за неделю</h2><span>нажми на мышцу</span></div>
+    <div class="card w2mapc">${w2Map({}, false, g => volCol(V[g]))}
+      <div class="volleg"><span><i style="--c:hsl(220,12%,40%)"></i>не было</span><span><i style="--c:hsl(14,88%,60%)"></i>мало</span><span><i style="--c:hsl(44,92%,58%)"></i>почти</span><span><i style="--c:hsl(146,66%,52%)"></i>норма</span><span><i style="--c:hsl(266,78%,70%)"></i>много</span></div>
+      <div class="voltip">${tip}</div></div>`;
+}
+function sheetMuscle(g){
+  const V = w2WeekVol(), v = Math.round(V[g] * 10) / 10, eqs = W2_PLACES[w2C().place][2], c = volCol(V[g]).c;
+  const list = Object.values(EXL).filter(x => x.ty !== "c" && (x.g.includes(g) || x.g2.includes(g))).sort((a, b) => (eqs.includes(b.eq) - eqs.includes(a.eq)) || (b.g.includes(g) - a.g.includes(g)));
+  const added = w2Adds();
+  return sheetHead(MG[g]) + `<div class="musstat"><div><b style="color:${c}">${v}</b><small>подходов за 7 дней</small></div><div class="musbar"><i style="width:${Math.min(100, v / 20 * 100)}%;background:${c}"></i><em style="left:50%"></em></div><small>норма для роста — 10–20 подходов в неделю</small></div>
+    <div class="lbl">Упражнения на эту мышцу</div>
+    ${list.map(x => { const ok = eqs.includes(x.eq);
+      return `<div class="musex ${ok ? "" : "off"}"><button class="mxd" data-act="w2how:${x.id}">${demoSvg(x.id)}</button><div class="mxt"><b>${x.n}</b><small>${ok ? (x.g.includes(g) ? "основная нагрузка" : "помогает") : "нужен другой инвентарь"}</small></div>
+        ${ok ? `<button class="mxa ${added.includes(x.id) ? "on" : ""}" data-act="w2addex:${x.id}">${added.includes(x.id) ? "✓" : "+"}</button>` : ""}</div>`; }).join("")}
+    <div class="plnote">«+» — добавить в сегодняшнюю тренировку · нажми на анимацию — подробная техника</div>`;
+}
+function w2Adds(){ try { const a = JSON.parse(LS.get("solve_w2add") || "null"); return a && a.d === TK ? a.ids : []; } catch(e){ return []; } }
+function w2AddToggle(id){ const ids = w2Adds(); const nx = ids.includes(id) ? ids.filter(x => x !== id) : ids.concat(id); LS.set("solve_w2add", JSON.stringify({d: TK, ids: nx})); }
+
+// ---------- дашборд ----------
+function renderB3(){
+  if (!BETA()) return;
+  const t = document.querySelector('.tabs [data-act="tab:today"]'); if (t && t.lastChild && t.lastChild.nodeType === 3) t.lastChild.textContent = "Дашборд";
+  const q = $("qadd"), f = $("q-finsec"); if (q && f && q.nextElementSibling !== f) q.after(f);
+  const tr = document.querySelector("#s-train > .top"); if (tr && !tr.querySelector('[data-act="cfgopen:train"]') && hasProgram()) tr.insertAdjacentHTML("beforeend", `<button class="fgear trgear" data-act="cfgopen:train" aria-label="Настройки тренировок">⚙️</button>`);
+  // «Прогресс» без лишнего: прячем карту-календарь и плитки, оставляем главное
+  ["seg-p", "tiles", "p-garg"].forEach(id => { const e = $(id); if (e) e.style.display = "none"; });
+  const heat = $("heat"); if (heat){ heat.closest(".card").style.display = "none"; const h2 = heat.closest(".card").previousElementSibling; if (h2 && h2.id === "seg-p"){ const s2 = h2.previousElementSibling; if (s2) s2.style.display = "none"; } }
+  const ins = $("p-ins"); if (ins) ins.classList.remove("ball");
+}
+
+// ---------- обучение при первом входе ----------
+const TUT = {i: 0, steps: []};
+function tutSteps(){
+  const vis = sel => { const e = document.querySelector(sel); return e && e.offsetParent ? sel : null; };
+  return [
+    [vis("#qadd"), "✍️ Пиши как в чат", "«кофе 150», «вес 72», «сделал тренировку» — я сам разложу всё по разделам."],
+    [vis("#q-finsec"), "💳 Деньги за день", "Расход или доход — в один тап. Подробности и бюджеты — во вкладке «Финансы»."],
+    [vis('.tabs [data-act="tab:today"]'), "🏠 Дашборд", "Главный экран: всё важное на сегодня в одном месте."],
+    [vis('.tabs [data-act="tab:work"]'), "💼 Работа", "Ежедневные дела с целью, задачи и график."],
+    [vis('.tabs [data-act="tab:train"]'), "🏋️ Тренировки", "Тренер соберёт тренировку на день и проведёт по подходам с анимацией техники."],
+    [vis('.tabs [data-act="tab:fin"]'), "📊 Финансы", "Счета, бюджеты, цели-копилки и подписки."],
+    [vis('.tabs [data-act="tab:prog"]'), "📈 Прогресс", "Уровень, инсайты и итоги недели."],
+    [vis('#s-today [data-act="cfgopen:sec"]'), "⚙️ Настройки", "Разделы, дела, привычки, уведомления и данные."],
+    [vis('#s-today [data-act="guide"]'), "❔ Помощь", "Забудешь что-то — тут вся справка. А ещё можно просто писать боту в чат."],
+  ].filter(s => s[0]);
+}
+function tutStart(){ if ($("tut")) return; act("tab:today"); window.scrollTo(0, 0); TUT.i = 0; TUT.steps = tutSteps(); if (!TUT.steps.length) return;
+  const v = document.createElement("div"); v.id = "tut"; v.innerHTML = `<div class="tutspot"></div><div class="tutcard"></div>`; document.body.appendChild(v); ev("feat:tutorial"); tutShow(); }
+function tutShow(){
+  const v = $("tut"), st = TUT.steps[TUT.i]; if (!v || !st) return tutEnd();
+  const el = document.querySelector(st[0]); if (!el) { TUT.i++; return tutShow(); }
+  if (!el.closest(".tabs")) el.scrollIntoView({block: "center", behavior: "smooth"});
+  setTimeout(() => {
+    const r = el.getBoundingClientRect(), pad = 8, sp = v.querySelector(".tutspot"), cd = v.querySelector(".tutcard");
+    Object.assign(sp.style, {left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px"});
+    const below = r.bottom + 190 < innerHeight;
+    cd.innerHTML = `<div class="tutdots">${TUT.steps.map((_, i) => `<i class="${i === TUT.i ? "on" : ""}"></i>`).join("")}</div><b>${st[1]}</b><p>${st[2]}</p>
+      <div class="tutbtns"><button class="lnk" data-act="tutend">Пропустить</button><button class="btn main" data-act="tutnext">${TUT.i === TUT.steps.length - 1 ? "Начать 🚀" : "Далее"}</button></div>`;
+    Object.assign(cd.style, below ? {top: r.bottom + 16 + "px", bottom: "auto"} : {top: "auto", bottom: innerHeight - r.top + 16 + "px"});
+    cd.classList.remove("in"); void cd.offsetWidth; cd.classList.add("in"); hap();
+  }, el.closest(".tabs") ? 30 : 380);
+}
+function tutEnd(){ const v = $("tut"); if (v){ v.classList.add("out"); setTimeout(() => v.remove(), 300); } LS.set("solve_tut_done", "1"); }
+function b3Act(cmd, p1){
+  switch (cmd){
+    case "w2how": openSheet(() => sheetHow(p1)); setTimeout(demoKick, 30); hap(); return true;
+    case "w2addex": w2AddToggle(p1); rerenderSheet(); setTimeout(demoKick, 30); toast(w2Adds().includes(p1) ? "➕ Добавлено в сегодняшнюю тренировку" : "Убрано из тренировки"); renderAll(); hap(); return true;
+    case "tutnext": TUT.i++; if (TUT.i >= TUT.steps.length) tutEnd(); else tutShow(); return true;
+    case "tutend": tutEnd(); hap(); return true;
+    case "tutstart": closeSheet(); setTimeout(tutStart, 250); return true;
+  }
+  return false;
+}
+
+const _w2Draw0 = w2Draw; w2Draw = function(){ _w2Draw0(); demoKick(); };
 /* ================= ВИЗИТКИ: CEO и отдел маркетинга ================= */
 let PPN = 0;
 function poopSvg(){
@@ -5825,7 +6030,7 @@ document.addEventListener("input", e => {
 
 // каждый блок рисуется отдельно: ошибка в одном не ломает всё приложение
 function renderAll(){
-  [renderQuick, renderStart, renderSafe, renderFinPlus, renderBetaProg, renderBHero, renderToday, renderWork, renderTrain, renderFin, renderQFin, renderProg, renderExtras, renderEat, pushSnap].forEach(f => {
+  [renderQuick, renderB3, renderStart, renderSafe, renderFinPlus, renderBetaProg, renderBHero, renderToday, renderWork, renderTrain, renderFin, renderQFin, renderProg, renderExtras, renderEat, pushSnap].forEach(f => {
     try { f(); } catch(e){ console.error(e); if (!renderAll.rep) renderAll.rep = {}; if (!renderAll.rep[f.name]){ renderAll.rep[f.name] = 1; bootReport("render " + f.name + ": " + (e && (e.stack || e.message) || e)); } }
   });
 }
@@ -5833,6 +6038,7 @@ function renderAll(){
 /* ================= ДЕЙСТВИЯ ================= */
 function act(a, el){
   const [cmd, p1, p2] = a.split(":");
+  if (b3Act(cmd, p1)) return;
   if (cmd.startsWith("w2") && w2Act(cmd, p1, p2)) return;
   if (cmd === "tab" && p1 === "prog" && LS.get("solve_seenprog") !== "1"){ LS.set("solve_seenprog", "1"); setTimeout(renderStart, 50); }
   if (cmd === "sclose"){ closeSheet(); hap(); return; }
@@ -6310,7 +6516,7 @@ function initHomeScreen(){
   // владелец получает свои зашитые настройки; остальные — проходят онбординг
   if (!C && USER_ID === OWNER_ID){ C = ownerCfg(); saveCfg(); }
   if (C){
-    applyTheme(); applyLite(); applyV2(); applyBeta(); applyConfig(); renderAll(); if (/daycheck/.test(location.hash)) setTimeout(openDayCheck, 700); if (LS.get("solve_thseen") === "1" && $("thdot")) $("thdot").style.display = "none"; initHomeScreen(); serverSync(pre); setStatusBadge(ST);
+    applyTheme(); applyLite(); applyV2(); applyBeta(); applyConfig(); renderAll(); if (/daycheck/.test(location.hash)) setTimeout(openDayCheck, 700); else if (BETA() && LS.get("solve_tut_done") !== "1") setTimeout(tutStart, 1200); if (LS.get("solve_thseen") === "1" && $("thdot")) $("thdot").style.display = "none"; initHomeScreen(); serverSync(pre); setStatusBadge(ST);
     if (isAdmin() && /admin/.test(location.hash)) setTimeout(openAdmin, 300);
   } else {
     C = {owner: false, work: [], habits: [], prog: "none", wmode: "none", kcal: 2000, prot: 120, food: "generic", weeks: 0};

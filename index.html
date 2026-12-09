@@ -946,7 +946,8 @@ svg.demo .on{stroke:var(--lime)!important;filter:drop-shadow(0 0 2.5px var(--lim
 svg.demo .far .on{stroke:rgba(var(--lr),.45)!important;filter:none}
 svg.demo .eqb{fill:#2A3444}svg.demo .eqbar{stroke:#8892A0;stroke-width:2.4}
 svg.demo .eqd{fill:#C9D2DE}svg.demo .eqp{fill:#2A3444;stroke:#C9D2DE;stroke-width:1.6}
-.w2demo{width:min(78vw,300px);margin:6px auto 0;border-radius:22px;background:radial-gradient(ellipse at 50% 60%,rgba(var(--lr),.1),transparent 70%)}
+canvas.demo{width:100%;display:block}
+.w2demo{width:min(86vw,340px);margin:6px auto 0;border-radius:22px;background:radial-gradient(ellipse at 50% 60%,rgba(var(--lr),.1),transparent 70%)}
 .howbox{border-radius:22px;background:radial-gradient(ellipse at 50% 60%,rgba(var(--lr),.12),transparent 70%),var(--card);padding:6px 10px;margin-bottom:12px}
 .howmus{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.howmus i{font-style:normal;font-size:12px;font-weight:800;padding:5px 10px;border-radius:9px;background:rgba(var(--lr),.14);color:var(--lime)}.howmus i.s{background:rgba(255,255,255,.06);color:var(--muted)}
 .howcue div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin-bottom:6px;border-radius:14px;background:var(--card);font-size:13.5px;font-weight:600;line-height:1.4}
@@ -5115,7 +5116,7 @@ const DEMOS = {
   curl: {f: [pz({ua: 4, fa: 4}), pz({ua: 4, fa: 150})], hl: "arms", eq: "db", cue: ["Локти прижаты и неподвижны", "Вверх быстро, вниз медленно"]},
   french: {f: [pz({ua: 170, fa: -20}), pz({ua: 170, fa: 176})], hl: "arms", eq: "db", cue: ["Локти смотрят вверх и не разъезжаются", "Двигаются только предплечья"]},
   lat: {f: [pz({ua: 4, fa: 4}), pz({ua: 88, fa: 88})], hl: "arms", eq: "db", cue: ["Руки чуть согнуты в локтях", "Поднимай до уровня плеч, не выше"]},
-  bench: {f: [{x: 40, y: 70, tor: -90, ua: 180, fa: 180, th: 80, sh: 5}, {x: 40, y: 70, tor: -90, ua: 122, fa: 176, th: 80, sh: 5}], hl: "arms", eq: "bar", bench: 1, cue: ["Лопатки сведены, ноги упираются в пол", "Опускай к нижней части груди, выжимай вверх"]},
+  bench: {f: [{x: 54, y: 70, tor: -90, ua: 180, fa: 180, th: 80, sh: 5}, {x: 54, y: 70, tor: -90, ua: 122, fa: 176, th: 80, sh: 5}], hl: "arms", eq: "bar", bench: 1, cue: ["Лопатки сведены, ноги упираются в пол", "Опускай к нижней части груди, выжимай вверх"]},
   rdl: {f: [pz({ua: 4, fa: 4}), pz({x: 52, y: 57, tor: 100, ua: 0, fa: 0, th: -8, sh: 0})], hl: "legs", eq: "bar", cue: ["Спина прямая всё движение", "Таз назад, гриф скользит по ногам"]},
   pullup: {f: [{x: 60, y: 62, tor: 180, ua: 180, fa: 180, th: 5, sh: -10}, {x: 60, y: 44, tor: 180, ua: 125, fa: -90, th: 5, sh: -10}], hl: "arms", bar: 4, cue: ["Тянись грудью к перекладине", "Без раскачки, опускайся полностью"]},
   dips: {f: [{x: 61, y: 62, tor: 178, ua: 0, fa: 0, th: 20, sh: -60}, {x: 58, y: 72, tor: 165, ua: -40, fa: 25, th: 20, sh: -60}], hl: "arms", bars: 59, cue: ["Локти назад, плечи вниз", "Опускайся до 90° в локтях"]},
@@ -5156,14 +5157,143 @@ function demoFrame(id, t){
     ${L(H, Sh, "tr " + cT)}<circle class="hd" cx="${Hd[0].toFixed(1)}" cy="${Hd[1].toFixed(1)}" r="6.2"/>
     <g class="near">${L(H, lN[0], "lg " + cL)}${L(lN[0], lN[1], "lg " + cL)}${L(lN[1], lN[2], "ftl")}${L(Sh, aN[0], "am " + cA)}${L(aN[0], aN[1], "am " + cA)}</g>${kit}`;
 }
-const demoSvg = (id, big) => `<svg class="demo ${big ? "big" : ""}" data-demo="${id}" viewBox="0 -14 120 108"><g></g></svg>`;
-const DEMO = {raf: 0, t0: 0};
-function demoKick(){ if (!DEMO.raf){ DEMO.t0 = performance.now(); DEMO.raf = requestAnimationFrame(demoLoop); } }
+// ---------- техника упражнений 2.0: canvas-сцена — объёмное тело, свечение мышц, пол с отражением, шлейф, искры, подсказки фаз ----------
+const DEMO_PH = {squat: ["ВНИЗ · вдох", "ВВЕРХ · выдох"], lunge: ["ВНИЗ · вдох", "ВВЕРХ · выдох"], pushup: ["ВНИЗ · вдох", "ВВЕРХ · выдох"], plank: ["ДЕРЖИ", "ДЫШИ РОВНО"], bridge: ["ТАЗ ВВЕРХ · выдох", "ВНИЗ · вдох"],
+  crunch: ["СКРУЧИВАЙСЯ · выдох", "НАЗАД · вдох"], legr: ["НОГИ ВВЕРХ · выдох", "МЕДЛЕННО ВНИЗ · вдох"], calf: ["НА НОСКИ", "МЕДЛЕННО ВНИЗ"], superman: ["ПОДНИМИ · выдох", "ОПУСТИ · вдох"],
+  climb: ["КОЛЕНО К ГРУДИ", "СМЕНА НОГ"], burpee: ["ВЗРЫВНО", "ВЗРЫВНО"], row: ["ТЯНИ · выдох", "ОТПУСКАЙ · вдох"], press: ["ЖМИ ВВЕРХ · выдох", "ОПУСКАЙ · вдох"], curl: ["ПОДЪЁМ · выдох", "ОПУСКАНИЕ · вдох"],
+  french: ["РАЗГИБАЙ · выдох", "ОПУСКАЙ · вдох"], lat: ["ПОДЪЁМ · выдох", "ОПУСКАНИЕ · вдох"], bench: ["ОПУСКАЙ · вдох", "ЖМИ · выдох"], rdl: ["НАКЛОН · вдох", "ВЫПРЯМИСЬ · выдох"],
+  pullup: ["ТЯНИСЬ · выдох", "ОПУСКАЙСЯ · вдох"], dips: ["ВНИЗ · вдох", "ВВЕРХ · выдох"], hang: ["НОГИ ВВЕРХ · выдох", "МЕДЛЕННО ВНИЗ · вдох"], latpd: ["ТЯНИ · выдох", "ОТПУСКАЙ · вдох"],
+  srow: ["ТЯНИ · выдох", "ОТПУСКАЙ · вдох"], lpress: ["ОПУСКАЙ · вдох", "ЖМИ · выдох"], lcurl: ["СГИБАЙ · выдох", "ОПУСКАЙ · вдох"]};
+const demoSvg = (id, big) => `<canvas class="demo ${big ? "big" : ""}" data-demo="${id}"></canvas>`;
+const DEMO = {raf: 0, t0: 0, lime: "#C8F542"};
+function demoKick(){ if (!DEMO.raf){ DEMO.t0 = performance.now(); try { DEMO.lime = getComputedStyle(document.documentElement).getPropertyValue("--lime").trim() || "#C8F542"; } catch(e){} DEMO.raf = requestAnimationFrame(demoLoop); } }
 function demoLoop(ts){
-  const els = document.querySelectorAll("svg.demo"); if (!els.length){ DEMO.raf = 0; return; }
-  const t = ts - DEMO.t0; els.forEach(s => { if (s.getBoundingClientRect().width) s.firstElementChild.innerHTML = demoFrame(s.dataset.demo, t); });
+  const els = document.querySelectorAll("canvas.demo"); if (!els.length){ DEMO.raf = 0; return; }
+  els.forEach(cv => { if (cv.getBoundingClientRect().width) demoDraw(cv, ts - DEMO.t0); });
   DEMO.raf = requestAnimationFrame(demoLoop);
 }
+function demoJoints(p){
+  const v = (a, l) => [Math.sin(a * Math.PI / 180) * l, Math.cos(a * Math.PI / 180) * l];
+  const H = [p.x, p.y], tv = v(p.tor, 30), Sh = [H[0] + tv[0], H[1] + tv[1]], nv = v(p.tor, 4.5), Nk = [Sh[0] + nv[0], Sh[1] + nv[1]], hv = v(p.tor, 10), Hd = [Sh[0] + hv[0], Sh[1] + hv[1]];
+  const arm = (ua, fa) => { const a = v(ua, 14), E = [Sh[0] + a[0], Sh[1] + a[1]], b = v(fa, 13); return [E, [E[0] + b[0], E[1] + b[1]]]; };
+  const leg = (th, sh, ft) => { const a = v(th, 17), Kn = [H[0] + a[0], H[1] + a[1]], b = v(sh, 17), A = [Kn[0] + b[0], Kn[1] + b[1]], c = v(dv(ft, 90), 6.5); return [Kn, A, [A[0] + c[0], A[1] + c[1]]]; };
+  return {H, Sh, Nk, Hd, aN: arm(p.ua, p.fa), aF: arm(dv(p.ua2, p.ua), dv(p.fa2, p.fa)), lN: leg(p.th, p.sh, p.ft), lF: leg(dv(p.th2, p.th), dv(p.sh2, p.sh), dv(p.ft2, p.ft)), tor: p.tor};
+}
+// сужающаяся «капсула» сегмента с объёмной заливкой
+function dCaps(c, a, b, r1, r2, base, light, dark){
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, ang = Math.atan2(dy, dx);
+  c.beginPath(); c.moveTo(a[0] + nx * r1, a[1] + ny * r1); c.lineTo(b[0] + nx * r2, b[1] + ny * r2);
+  c.arc(b[0], b[1], r2, ang + Math.PI / 2, ang - Math.PI / 2, true); c.lineTo(a[0] - nx * r1, a[1] - ny * r1); c.arc(a[0], a[1], r1, ang - Math.PI / 2, ang + Math.PI / 2, true); c.closePath();
+  const s = ny < 0 || (ny === 0 && nx < 0) ? 1 : -1, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], R = Math.max(r1, r2);
+  const g = c.createLinearGradient(m[0] + nx * R * s, m[1] + ny * R * s, m[0] - nx * R * s, m[1] - ny * R * s);
+  g.addColorStop(0, light); g.addColorStop(.45, base); g.addColorStop(1, dark); c.fillStyle = g; c.fill();
+  return {dx, dy, L, ang, m};
+}
+// светящаяся мышца поверх сегмента
+function dMuscle(c, a, b, r, k, lime, pos){
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ang = Math.atan2(dy, dx), cx = a[0] + dx * (pos || .45), cy = a[1] + dy * (pos || .45);
+  c.save(); c.translate(cx, cy); c.rotate(ang);
+  const g = c.createRadialGradient(0, -r * .3, 0, 0, 0, L * .5); g.addColorStop(0, "#FFFFFF"); g.addColorStop(.25, lime); g.addColorStop(1, "rgba(0,0,0,0)");
+  c.shadowColor = lime; c.shadowBlur = 6 + 14 * k; c.globalAlpha = .55 + .45 * k; c.fillStyle = g;
+  c.beginPath(); c.ellipse(0, 0, L * .44, r * (.78 + .22 * k), 0, 0, Math.PI * 2); c.fill(); c.restore();
+}
+function demoDraw(cv, t){
+  const big = cv.classList.contains("big"), dpr = Math.min(2.5, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = Math.round(cw * 108 / 120);
+  if (cv.width !== Math.round(cw * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.height = ch + "px"; }
+  const id = cv.dataset.demo, pat = EX_DEMO[id] || "squat", D = DEMOS[pat] || DEMOS.squat, ex = EXL[id] || {}, lime = DEMO.lime;
+  const S0 = cv._s || (cv._s = {trail: [], parts: [], lk: 0, reps: 0, dir: 1, flash: 0});
+  const p = poseAt(D, t), dur = D.dur || 1300, n = D.f.length, ph = (t / dur) % (n === 2 ? 2 : n), i = Math.floor(ph);
+  const kRaw = ease(Math.min(1, (ph - i) * 1.25)), k = n === 2 ? (i === 0 ? kRaw : 1 - kRaw) : .5 + .5 * Math.sin(t / dur * Math.PI);
+  if (id === "goblet"){ p.ua = 28; p.fa = 168; p.ua2 = 28; p.fa2 = 168; } // гантель у груди
+  const J = demoJoints(p), c = cv.getContext("2d"), sc = cw / 120;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
+  // фон: прожектор и виньетка
+  const bg = c.createRadialGradient(cw * .5, ch * .38, 0, cw * .5, ch * .45, cw * .75);
+  bg.addColorStop(0, "rgba(120,150,200,.16)"); bg.addColorStop(.55, "rgba(30,40,60,.08)"); bg.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = bg; c.fillRect(0, 0, cw, ch);
+  // мир → экран (+ лёгкое «дыхание» камеры)
+  const zoom = 1 + .025 * k, FY = 90;
+  c.save(); c.translate(cw / 2, ch * .5); c.scale(sc * zoom, sc * zoom); c.translate(-60, -40);
+  // пол: перспективная сетка и светящаяся линия
+  c.save(); c.strokeStyle = "rgba(140,170,220,.08)"; c.lineWidth = .35;
+  for (let x = -60; x <= 180; x += 12){ c.beginPath(); c.moveTo(60 + (x - 60) * .35, FY); c.lineTo(x, FY + 22); c.stroke(); }
+  for (let j = 1; j <= 4; j++){ const y = FY + j * j * 1.35; c.beginPath(); c.moveTo(-40, y); c.lineTo(160, y); c.stroke(); }
+  const fl = c.createLinearGradient(-10, 0, 130, 0); fl.addColorStop(0, "rgba(0,0,0,0)"); fl.addColorStop(.5, lime); fl.addColorStop(1, "rgba(0,0,0,0)");
+  c.globalAlpha = .55; c.strokeStyle = fl; c.lineWidth = .7; c.beginPath(); c.moveTo(-10, FY); c.lineTo(130, FY); c.stroke(); c.restore();
+  // тень под телом
+  const shx = (J.H[0] + J.Sh[0]) / 2, sh = c.createRadialGradient(shx, FY + .5, 0, shx, FY + .5, 26); sh.addColorStop(0, "rgba(0,0,0,.55)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+  c.fillStyle = sh; c.beginPath(); c.ellipse(shx, FY + .5, 28, 3.2, 0, 0, Math.PI * 2); c.fill();
+  // фигура (рисуем дважды: отражение на полу и сама фигура)
+  const hl = D.hl, act = s => hl === s;
+  const drawFigure = (refl) => {
+    const far = ["#2A3343", "#3C4A60", "#151B25"], near = ["#4B5B74", "#8DA4C7", "#1F2735"];
+    // снаряды за фигурой
+    if (D.bench){ const g = c.createLinearGradient(0, 72, 0, 79); g.addColorStop(0, "#5A4636"); g.addColorStop(1, "#2C2119"); c.fillStyle = g; dRound(c, J.H[0] - 38, 73, 58, 6, 3); c.fill(); c.fillStyle = "#3A4250"; c.fillRect(J.H[0] - 28, 79, 3, 11); c.fillRect(J.H[0] + 8, 79, 3, 11); }
+    if (D.seat){ c.fillStyle = "#33404F"; dRound(c, J.H[0] - 13, J.H[1] + 3.5, 26, 5, 2.5); c.fill(); c.fillRect(J.H[0] - 2, J.H[1] + 8, 4, FY - J.H[1] - 8); }
+    if (D.bar){ const g = c.createLinearGradient(0, D.bar - 1.4, 0, D.bar + 1.4); g.addColorStop(0, "#F4F8FF"); g.addColorStop(.5, "#8A97AA"); g.addColorStop(1, "#3A4352"); c.fillStyle = g; c.fillRect(24, D.bar - 1.3, 72, 2.6); }
+    if (D.bars){ c.fillStyle = "#8A97AA"; c.fillRect(46, D.bars - 1, 36, 2); }
+    const limbSet = (L2, A2, pal, s) => {
+      dCaps(c, J.H, L2[0], 5.2 * s, 3.9 * s, pal[0], pal[1], pal[2]); dCaps(c, L2[0], L2[1], 3.9 * s, 2.6 * s, pal[0], pal[1], pal[2]); dCaps(c, L2[1], L2[2], 2.4 * s, 1.6 * s, pal[0], pal[1], pal[2]);
+      dCaps(c, J.Sh, A2[0], 3.6 * s, 2.9 * s, pal[0], pal[1], pal[2]); dCaps(c, A2[0], A2[1], 2.8 * s, 2.1 * s, pal[0], pal[1], pal[2]);
+    };
+    limbSet(J.lF, J.aF, far, .92);
+    if (!refl){ if (act("legs")){ dMuscle(c, J.H, J.lF[0], 4.2, k * .7, lime); dMuscle(c, J.lF[0], J.lF[1], 2.8, k * .6, lime, .35); } if (act("arms")){ dMuscle(c, J.Sh, J.aF[0], 2.8, k * .7, lime); } }
+    // корпус: грудная клетка шире таза, шея, голова
+    dCaps(c, J.H, J.Sh, 6, 7.2, near[0], near[1], near[2]);
+    dCaps(c, J.Sh, J.Nk, 2.6, 2.4, near[0], near[1], near[2]);
+    const hg = c.createRadialGradient(J.Hd[0] - 2, J.Hd[1] - 2.2, .5, J.Hd[0], J.Hd[1], 6.4); hg.addColorStop(0, "#B5C7E2"); hg.addColorStop(.5, near[0]); hg.addColorStop(1, near[2]);
+    c.fillStyle = hg; c.beginPath(); c.arc(J.Hd[0], J.Hd[1], 6.1, 0, Math.PI * 2); c.fill();
+    if (!refl && act("torso")){ dMuscle(c, J.H, J.Sh, 5.4, k, lime, .4); }
+    limbSet(J.lN, J.aN, near, 1);
+    if (!refl){
+      if (act("legs")){ dMuscle(c, J.H, J.lN[0], 4.6, k, lime); dMuscle(c, J.lN[0], J.lN[1], 3, k * .85, lime, .32); if (["bridge", "rdl", "squat", "lunge"].includes(pat)) dMuscle(c, [J.H[0] - 1, J.H[1]], [J.H[0] - 3, J.H[1] + 6], 4, k, lime, .3); }
+      if (act("arms")){ dMuscle(c, J.Sh, J.aN[0], 3.2, k, lime); dMuscle(c, J.aN[0], J.aN[1], 2.3, k * .8, lime, .3); if (["pushup", "bench", "dips"].includes(pat)) dMuscle(c, J.Sh, [J.Sh[0] + (J.H[0] - J.Sh[0]) * .35, J.Sh[1] + (J.H[1] - J.Sh[1]) * .35], 5.5, k, lime, .5); }
+    }
+    // снаряд в руке
+    const hand = J.aN[1], weighted = ex.ty === "w" || D.eq;
+    if (weighted){
+      const plateAt = pt => { const g = c.createRadialGradient(pt[0] - 2, pt[1] - 2, .5, pt[0], pt[1], 7.5); g.addColorStop(0, "#9AA6B8"); g.addColorStop(.6, "#2B3340"); g.addColorStop(1, "#11161E");
+        c.fillStyle = g; c.beginPath(); c.arc(pt[0], pt[1], 7.2, 0, Math.PI * 2); c.fill(); c.strokeStyle = "rgba(220,230,245,.55)"; c.lineWidth = .5; c.stroke();
+        c.fillStyle = "#C9D2DE"; c.beginPath(); c.arc(pt[0], pt[1], 1.3, 0, Math.PI * 2); c.fill(); };
+      if ((ex.eq === "gym" || D.eq === "bar") && id !== "goblet") plateAt(id === "bsq" ? J.Sh : hand);
+      else { c.save(); c.translate(hand[0], hand[1]); const mg = c.createLinearGradient(0, -3.4, 0, 3.4); mg.addColorStop(0, "#F1F5FB"); mg.addColorStop(.5, "#7D8A9D"); mg.addColorStop(1, "#2D3542");
+        c.fillStyle = "#A9B4C4"; c.fillRect(-5.5, -.8, 11, 1.6); c.fillStyle = mg; dRound(c, -7.5, -3.4, 3.4, 6.8, 1.2); c.fill(); dRound(c, 4.1, -3.4, 3.4, 6.8, 1.2); c.fill(); c.restore(); }
+    }
+  };
+  if (big){ c.save(); c.translate(0, 2 * FY); c.scale(1, -1); c.globalAlpha = .13; drawFigure(true); c.restore();
+    const fade = c.createLinearGradient(0, FY, 0, FY + 22); fade.addColorStop(0, "rgba(11,15,22,0)"); fade.addColorStop(1, "rgba(11,15,22,.9)"); c.fillStyle = fade; c.fillRect(-60, FY, 240, 24); }
+  // шлейф траектории
+  const key = hl === "arms" ? J.aN[1] : hl === "legs" ? (["calf", "bridge", "lcurl"].includes(pat) ? J.lN[1] : J.H) : J.Sh;
+  if (big){ S0.trail.push([key[0], key[1]]); if (S0.trail.length > 26) S0.trail.shift();
+    c.save(); c.lineCap = "round"; for (let q = 1; q < S0.trail.length; q++){ const a = S0.trail[q - 1], b = S0.trail[q]; c.globalAlpha = q / S0.trail.length * .55; c.strokeStyle = lime; c.lineWidth = .4 + q / S0.trail.length * 1.6; c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke(); } c.restore(); }
+  drawFigure(false);
+  // искры на пике
+  if (big){
+    if (k > .97 && S0.lk <= .97){ S0.reps++; S0.flash = 1; for (let q = 0; q < 16; q++){ const a = Math.random() * Math.PI * 2, s = .4 + Math.random() * 1.2; S0.parts.push({x: key[0], y: key[1], vx: Math.cos(a) * s, vy: Math.sin(a) * s - .4, l: 1}); } hapLight(); }
+    S0.lk = k; S0.flash *= .9;
+    c.save(); c.globalCompositeOperation = "lighter";
+    S0.parts = S0.parts.filter(q => (q.l -= .025) > 0);
+    S0.parts.forEach(q => { q.x += q.vx; q.y += q.vy; q.vy += .03; c.globalAlpha = q.l; c.fillStyle = lime; c.beginPath(); c.arc(q.x, q.y, .5 + q.l * .9, 0, Math.PI * 2); c.fill(); });
+    if (S0.flash > .05){ const fg = c.createRadialGradient(key[0], key[1], 0, key[0], key[1], 16); fg.addColorStop(0, lime); fg.addColorStop(1, "rgba(0,0,0,0)"); c.globalAlpha = S0.flash * .5; c.fillStyle = fg; c.beginPath(); c.arc(key[0], key[1], 16, 0, Math.PI * 2); c.fill(); }
+    c.restore();
+  }
+  c.restore();
+  // HUD: фаза со стрелкой, счётчик повторов, полоса темпа
+  if (big){
+    const labels = DEMO_PH[pat] || ["ВНИЗ", "ВВЕРХ"], toB = n === 2 ? i === 0 : true, lab = n === 2 ? (toB ? labels[0] : labels[1]) : labels[0];
+    const fs = Math.max(11, cw * .042); c.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; c.textBaseline = "top";
+    const tw = c.measureText(lab).width, bx = 14, by = 12, arrowUp = /ВВЕРХ|ПОДЪ|ТЯНИ|ЖМИ|ВЫПРЯМ|ПОДНИМИ|РАЗГИБ|СКРУЧ|НОСКИ|СГИБ/.test(lab) && !/ОПУСК|ВНИЗ/.test(lab);
+    c.fillStyle = "rgba(10,14,20,.6)"; dRound(c, bx - 6, by - 5, tw + fs * 1.6 + 12, fs + 10, 9); c.fill();
+    c.fillStyle = lime; c.fillText((arrowUp ? "↑ " : "↓ ") + lab, bx, by);
+    const rs = `× ${S0.reps}`; c.font = `800 ${fs * 1.15}px Unbounded, system-ui, sans-serif`; const rw = c.measureText(rs).width;
+    c.fillStyle = "rgba(255,255,255," + (.55 + S0.flash * .45) + ")"; c.fillText(rs, cw - rw - 14, by - 2);
+    const prog = n === 2 ? ((ph % 2) / 2) : (ph / n), bw = cw - 28;
+    c.fillStyle = "rgba(255,255,255,.08)"; dRound(c, 14, ch - 12, bw, 4, 2); c.fill();
+    const pg = c.createLinearGradient(14, 0, 14 + bw, 0); pg.addColorStop(0, lime); pg.addColorStop(1, "#FFFFFF"); c.fillStyle = pg; dRound(c, 14, ch - 12, Math.max(4, bw * prog), 4, 2); c.fill();
+  }
+}
+function dRound(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+let HAPL = 0; function hapLight(){ const n = Date.now(); if (n - HAPL > 900 && document.getElementById("w2p") && $("w2p").classList.contains("on")){ HAPL = n; try { tg.HapticFeedback.impactOccurred("soft"); } catch(e){} } }
+
 function sheetHow(id){
   const ex = EXL[id], D = DEMOS[EX_DEMO[id]] || {cue: []};
   return sheetHead(ex.n) + `<div class="howbox">${demoSvg(id, true)}</div>

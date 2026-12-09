@@ -968,6 +968,13 @@ canvas.demo{width:100%;display:block}
 .tutcard b{display:block;font-family:Unbounded;font-size:17px;margin:8px 0 4px}.tutcard p{color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.45}
 .tutdots{display:flex;gap:5px}.tutdots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.18);transition:width .3s}.tutdots i.on{width:18px;background:var(--lime)}
 .tutbtns{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.tutbtns .btn{width:auto;padding:0 22px;height:44px}
+#w2p .w2stage{position:absolute;left:0;right:0;top:0;height:68vh;z-index:0;-webkit-mask-image:linear-gradient(#000 0%,#000 66%,rgba(0,0,0,.55) 84%,transparent 100%);mask-image:linear-gradient(#000 0%,#000 66%,rgba(0,0,0,.55) 84%,transparent 100%)}
+#w2p .w2stage canvas.demo{width:100%;height:100%}
+#w2p .w2top{position:relative;z-index:2}
+#w2p .w2ex{position:static;justify-content:flex-start}
+#w2p .w2ex>*:not(.w2stage){position:relative;z-index:1}
+#w2p .w2spacer{height:calc(68vh - 175px);flex:none}
+#w2p .w2ex h2{text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .dev{text-align:center;padding:18px 4px 8px}
 .dava{width:92px;height:92px;border-radius:30px;margin:0 auto 14px;display:grid;place-items:center;font-family:Unbounded;font-weight:700;font-size:30px;color:var(--on);
   background:linear-gradient(145deg,#E4FF8A,var(--lime));box-shadow:0 14px 40px var(--lime-glow)}
@@ -4937,7 +4944,7 @@ function w2Draw(){
   }
   const c = s.cur, isW = ex.ty === "w", isT = ex.ty === "t";
   v.innerHTML = top + `<div class="w2ex"><small>Упражнение ${s.i + 1} из ${s.items.length} · подход ${s.j + 1} из ${it.sets}</small>
-    <div class="w2demo" data-act="w2how:${it.e}">${demoSvg(it.e, true)}</div><h2>${ex.n}</h2><p>${ex.tip}</p>
+    <div class="w2stage" data-act="w2how:${it.e}"><canvas class="demo big full" data-demo="${it.e}"></canvas></div><div class="w2spacer"></div><h2>${ex.n}</h2><p>${ex.tip}</p>
     <div class="w2mus">${ex.g.map(g => `<i>${MG[g]}</i>`).join("")}</div>
     <div class="w2tgt">
       ${isW ? `<div class="w2st"><button data-act="w2adj:w:-1">−</button><div><b>${c.w || "—"}</b><small>кг</small></div><button data-act="w2adj:w:1">+</button></div>` : ""}
@@ -5102,15 +5109,15 @@ const pz = o => Object.assign({}, PST, o);
 const DEMOS = {
   squat: {f: [pz({ua: 95, fa: 95}), pz({x: 50, y: 70, tor: 155, ua: 95, fa: 95, th: 78, sh: -18})], hl: "legs", cue: ["Пятки на полу, колени по носкам", "Вниз — таз назад, как будто садишься на стул"]},
   lunge: {f: [pz({}), pz({x: 56, y: 70, tor: 178, th: 70, sh: -15, th2: -35, sh2: -100, ft2: -170})], hl: "legs", cue: ["Шаг вперёд, оба колена под 90°", "Корпус ровный, толкайся передней пяткой"]},
-  pushup: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160}, {x: 50, y: 82, tor: 100, ua: -55, fa: 60, th: -74, sh: -74, ft: -160}], hl: "arms", cue: ["Тело — прямая линия от головы до пяток", "Локти назад под 45°, грудь почти касается пола"]},
-  plank: {f: [{x: 50, y: 78, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: -160}, {x: 50, y: 77, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: -160}], hl: "torso", dur: 1600, cue: ["Пресс и ягодицы напряжены", "Не проваливай поясницу, дыши ровно"]},
+  pushup: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: 12}, {x: 50, y: 82, tor: 100, ua: -55, fa: 60, th: -74, sh: -74, ft: 12}], hl: "arms", cue: ["Тело — прямая линия от головы до пяток", "Локти назад под 45°, грудь почти касается пола"]},
+  plank: {f: [{x: 50, y: 78, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: 12}, {x: 50, y: 77, tor: 100, ua: 0, fa: 90, th: -73, sh: -73, ft: 12}], hl: "torso", dur: 1600, cue: ["Пресс и ягодицы напряжены", "Не проваливай поясницу, дыши ровно"]},
   bridge: {f: [{x: 52, y: 86, tor: -82, ua: 95, fa: 95, th: 135, sh: 20}, {x: 52, y: 76, tor: -65, ua: 95, fa: 95, th: 112, sh: 2}], hl: "legs", cue: ["Пятки близко к тазу", "Наверху сожми ягодицы и задержись на секунду"]},
   crunch: {f: [{x: 55, y: 86, tor: -88, ua: 110, fa: 105, th: 140, sh: 25}, {x: 55, y: 86, tor: -122, ua: 125, fa: 115, th: 140, sh: 25}], hl: "torso", cue: ["Поясница прижата к полу", "Поднимай лопатки, а не тяни шею"]},
   legr: {f: [{x: 55, y: 87, tor: -90, ua: 90, fa: 90, th: 92, sh: 92, ft: 175}, {x: 55, y: 87, tor: -90, ua: 90, fa: 90, th: 172, sh: 172, ft: -100}], hl: "torso", cue: ["Ноги прямые, поясница прижата", "Медленно опускай, не касаясь пола"]},
   calf: {f: [pz({}), pz({y: 51, ft: 55})], hl: "legs", dur: 1100, cue: ["Поднимайся на носки до упора", "Медленно опускайся вниз"]},
-  superman: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: 180}, {x: 58, y: 86, tor: 76, ua: 72, fa: 72, th: -106, sh: -106, ft: 180}], hl: "torso", cue: ["Поднимай руки и ноги одновременно", "Смотри в пол, шея ровная"]},
-  climb: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: 15, sh: -60, ft: -160, th2: -70, sh2: -70}, {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160, th2: 15, sh2: -60}], hl: "torso", dur: 520, cue: ["Таз на уровне плеч", "Колени к груди по очереди в быстром темпе"]},
-  burpee: {f: [pz({}), pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: -160}, pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), pz({y: 46, ua: 178, fa: 178})], hl: "legs", dur: 700, cue: ["Присед → упор лёжа → присед → прыжок", "Держи свой темп, без рывков в пояснице"]},
+  superman: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: -95}, {x: 58, y: 86, tor: 76, ua: 72, fa: 72, th: -106, sh: -106, ft: -95}], hl: "torso", cue: ["Поднимай руки и ноги одновременно", "Смотри в пол, шея ровная"]},
+  climb: {f: [{x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: 15, sh: -60, ft: 12, th2: -70, sh2: -70}, {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: 12, th2: 15, sh2: -60}], hl: "torso", dur: 520, cue: ["Таз на уровне плеч", "Колени к груди по очереди в быстром темпе"]},
+  burpee: {f: [pz({}), pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), {x: 50, y: 76, tor: 110, ua: 0, fa: 0, th: -70, sh: -70, ft: 12}, pz({x: 52, y: 72, tor: 150, ua: 5, fa: 5, th: 80, sh: -18}), pz({y: 46, ua: 178, fa: 178})], hl: "legs", dur: 700, cue: ["Присед → упор лёжа → присед → прыжок", "Держи свой темп, без рывков в пояснице"]},
   row: {f: [{x: 58, y: 56, tor: 120, ua: 0, fa: 0, th: 8, sh: -6}, {x: 58, y: 56, tor: 120, ua: -60, fa: 0, th: 8, sh: -6}], hl: "arms", eq: "db", cue: ["Спина ровная, наклон около 45°", "Тяни локоть к поясу, своди лопатки"]},
   press: {f: [pz({ua: 40, fa: 175}), pz({ua: 175, fa: 178})], hl: "arms", eq: "db", cue: ["Пресс напряжён, не прогибайся", "Выжимай вверх до прямых рук"]},
   curl: {f: [pz({ua: 4, fa: 4}), pz({ua: 4, fa: 150})], hl: "arms", eq: "db", cue: ["Локти прижаты и неподвижны", "Вверх быстро, вниз медленно"]},
@@ -5124,7 +5131,7 @@ const DEMOS = {
   latpd: {f: [{x: 55, y: 70, tor: 178, ua: 175, fa: 178, th: 90, sh: 0}, {x: 55, y: 70, tor: 172, ua: 40, fa: 170, th: 90, sh: 0}], hl: "arms", seat: 1, cue: ["Тяни к верху груди", "Своди лопатки, не отклоняйся сильно назад"]},
   srow: {f: [{x: 52, y: 70, tor: 175, ua: 92, fa: 90, th: 85, sh: 70}, {x: 52, y: 70, tor: 180, ua: -40, fa: 80, th: 85, sh: 70}], hl: "arms", seat: 1, cue: ["Спина ровная", "Тяни локти назад, грудь вперёд"]},
   lpress: {f: [{x: 50, y: 75, tor: -130, ua: 100, fa: 100, th: 150, sh: 60, ft: 150}, {x: 50, y: 75, tor: -130, ua: 100, fa: 100, th: 118, sh: 118, ft: 170}], hl: "legs", seat: 1, cue: ["Поясница прижата к спинке", "Не выпрямляй колени до щелчка"]},
-  lcurl: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: 180}, {x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: 175, ft: 90}], hl: "legs", cue: ["Таз прижат к скамье", "Медленно опускай вниз"]},
+  lcurl: {f: [{x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: -92, ft: -95}, {x: 58, y: 86, tor: 92, ua: 92, fa: 92, th: -92, sh: 175, ft: 100}], hl: "legs", cue: ["Таз прижат к скамье", "Медленно опускай вниз"]},
 };
 const EX_DEMO = {pushup: "pushup", dpush: "pushup", pike: "pushup", chdip: "dips", squat: "squat", lunge: "lunge", bulg: "lunge", bridge: "bridge", calf: "calf", superman: "superman", plank: "plank", crunch: "crunch", legr: "legr", burpee: "burpee", climb: "climb",
   dbpress: "bench", dbrow: "row", dbsh: "press", curl: "curl", french: "french", goblet: "squat", rdl: "rdl", lat: "lat", bench: "bench", bsq: "squat", dead: "rdl", latpd: "latpd", srow: "srow", lpress: "lpress", ohp: "press", lcurl: "lcurl", pullup: "pullup", dips: "dips", hang: "hang"};
@@ -5235,17 +5242,17 @@ function shadowBg(c, cw, ch, t, gy){
     c.fillStyle = `rgba(255,190,130,${a})`; c.beginPath(); c.arc(x, y, .8 + (q % 3) * .35, 0, Math.PI * 2); c.fill(); }
 }
 function demoDraw(cv, t){
-  const big = cv.classList.contains("big"), dpr = Math.min(2.5, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = Math.round(cw * 108 / 120);
-  if (cv.width !== Math.round(cw * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); cv.style.height = ch + "px"; }
+  const big = cv.classList.contains("big"), full = cv.classList.contains("full"), dpr = Math.min(2.5, window.devicePixelRatio || 1), cw = cv.clientWidth, ch = full ? cv.clientHeight : Math.round(cw * 108 / 120);
+  if (cv.width !== Math.round(cw * dpr) || cv.height !== Math.round(ch * dpr)){ cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); if (!full) cv.style.height = ch + "px"; }
   const id = cv.dataset.demo, pat = EX_DEMO[id] || "squat", D = DEMOS[pat] || DEMOS.squat, ex = EXL[id] || {};
   const S0 = cv._s || (cv._s = {lk: 0, reps: 0});
   const p = poseAt2(D, t), k = p._k == null ? .5 + .5 * Math.sin(t / (D.dur || 1300) * Math.PI) : p._k;
   if (id === "goblet"){ p.ua = 28; p.fa = 168; p.ua2 = 28; p.fa2 = 168; }
   if (p.tor > 150 || p.tor < -150) p.tor += Math.sin(t / 900) * .9;
-  const J = demoJoints(p), c = cv.getContext("2d"), sc = cw / 120, FY = 90;
+  const J = demoJoints(p), c = cv.getContext("2d"), sc = full ? Math.min(cw / 106, ch / 122) : cw / 120, FY = 90, cy = full ? ch * .42 : ch * .5;
   c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cw, ch);
-  c.save(); dRound(c, 0, 0, cw, ch, Math.min(18, cw * .05)); c.clip(); shadowBg(c, cw, ch, t, (FY - 40) * sc + ch * .5);
-  c.save(); c.translate(cw / 2, ch * .5); c.scale(sc, sc); c.translate(-60, -40);
+  c.save(); if (!full){ dRound(c, 0, 0, cw, ch, Math.min(18, cw * .05)); c.clip(); } shadowBg(c, cw, ch, t, (FY - 40) * sc + cy);
+  c.save(); c.translate(cw / 2, cy); c.scale(sc, sc); c.translate(-60, -40);
   const mixP = (a, b, q) => [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q];
   const INK = "#050407", RIM = "rgba(255,170,110,.85)";
   // силуэт: каждая часть — заливка «тенью» с тонкой контровой подсветкой со стороны солнца
@@ -5272,18 +5279,21 @@ function demoDraw(cv, t){
   [glutes(), torP, neck, head].forEach(ink);
   const lN = legP(J.lN), aN = armP(J.aN);
   [lN, foot(J.lN), aN, circle(J.aN[1][0], J.aN[1][1], 2.4)].forEach(ink);
-  // рабочие мышцы тлеют красным внутри силуэта
-  const PARTS = {tor: [torP, J.H, J.Sh, 7], arm: [aN, J.Sh, J.aN[1], 3.2], leg: [lN, J.H, J.lN[1], 5.2]};
-  const pulse = .5 + .5 * Math.sin(t / 700);
-  const zone = (z, main) => { const [pt, at, side, len, wid] = z, [P, a, b, w] = PARTS[pt], C = P._c, idx = Math.min(C.length - 2, Math.max(0, Math.round(at * (C.length - 1))));
-    const c0 = C[idx], c1 = C[idx + 1], dx = c1[0] - c0[0], dy = c1[1] - c0[1], l = Math.hypot(dx, dy) || 1, px = dy / l, py = -dx / l, ang = Math.atan2(dy, dx);
-    const segL = Math.hypot(b[0] - a[0], b[1] - a[1]), cx = c0[0] + px * side * w * .42, cy = c0[1] + py * side * w * .42, rx = Math.max(2.4, segL * len), ry = Math.max(1.8, w * wid);
-    const al = (main ? .7 : .35) + (main ? .25 : .1) * k + .05 * pulse;
-    c.save(); c.clip(P); c.translate(cx, cy); c.rotate(ang); c.scale(1, ry / rx);
-    const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, `rgba(255,70,45,${al})`); g.addColorStop(.5, `rgba(220,30,25,${al * .7})`); g.addColorStop(1, "rgba(160,10,10,0)");
-    c.fillStyle = g; c.beginPath(); c.arc(0, 0, rx, 0, Math.PI * 2); c.fill(); c.restore(); };
-  (ex.g2 || []).forEach(g => (MZ[g] || []).forEach(z => zone(z, false)));
-  (ex.g || []).forEach(g => (MZ[g] || []).forEach(z => zone(z, true)));
+  // рабочие мышцы: подсвечивается вся часть тела — заливка внутри силуэта и светящийся контур, плавная пульсация
+  const PART_OF = {chest: "tor", back: "tor", core: "tor", shoulders: "arm", biceps: "arm", triceps: "arm", quads: "leg", hams: "leg", glutes: "leg", calves: "leg"}, lvl = {};
+  (ex.g2 || []).forEach(g => { const q = PART_OF[g]; if (q) lvl[q] = Math.max(lvl[q] || 0, .55); });
+  (ex.g || []).forEach(g => { const q = PART_OF[g]; if (q) lvl[q] = 1; });
+  const pul = .5 + .5 * Math.sin(t / 420);
+  // всё подсвеченное собираем в одну фигуру — без внутренних швов; свечение мягко выходит за край
+  const glowFill = (parts, lv) => { if (!parts.length) return; const U = new Path2D(); parts.forEach(P => U.addPath(P)); const a = (.34 + .3 * pul + .12 * k) * lv;
+    c.save(); c.shadowColor = `rgba(255,40,30,${.9 * lv})`; c.shadowBlur = (5 + 9 * pul) * lv * sc / 3; const gg = c.createLinearGradient(0, -14, 0, 94);
+    gg.addColorStop(0, `rgba(255,80,55,${a})`); gg.addColorStop(1, `rgba(210,25,25,${a * .9})`); c.fillStyle = gg; c.fill(U, "nonzero"); c.restore(); };
+  const sec = [], main = [];
+  if (lvl.arm) (lvl.arm === 1 ? main : sec).push(aN), sec.push(aF);
+  if (lvl.leg) (lvl.leg === 1 ? main : sec).push(lN), sec.push(lF);
+  if (lvl.leg === 1 && (ex.g || []).includes("glutes")) main.push(glutes());
+  if (lvl.tor) (lvl.tor === 1 ? main : sec).push(torP);
+  glowFill(sec, .55); glowFill(main, 1);
   // снаряд в руке — тоже тень
   const hand = J.aN[1], weighted = ex.ty === "w" || D.eq;
   if (weighted){
@@ -5295,12 +5305,12 @@ function demoDraw(cv, t){
   if (big){
     const labels = DEMO_PH[pat] || ["ВНИЗ", "ВВЕРХ"], n = D.f.length, lab = n === 2 ? (p._u < .58 && p._u >= .12 ? labels[0] : p._u >= .68 ? labels[1] : "ПАУЗА") : labels[0];
     const up = /ВВЕРХ|ПОДЪ|ТЯНИ|ЖМИ|ВЫПРЯМ|ПОДНИМИ|РАЗГИБ|СКРУЧ|НОСКИ|СГИБ/.test(lab) && !/ОПУСК|ВНИЗ/.test(lab), pause = lab === "ПАУЗА";
-    const fs = Math.max(11, cw * .04); c.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; c.textBaseline = "middle";
+    const fs = Math.max(11, Math.min(15, cw * .04)), TY = full ? 96 : 10; c.font = `800 ${fs}px Unbounded, system-ui, sans-serif`; c.textBaseline = "middle";
     const txt = pause ? "• ПАУЗА" : (up ? "↑ " : "↓ ") + lab, tw = c.measureText(txt).width;
-    c.fillStyle = "rgba(5,4,7,.55)"; dRound(c, 12, 10, tw + 20, fs + 12, (fs + 12) / 2); c.fill(); c.fillStyle = pause ? "rgba(255,226,200,.65)" : "#FFE2C8"; c.fillText(txt, 22, 10 + (fs + 12) / 2);
-    const rs = "× " + S0.reps, rw = c.measureText(rs).width; c.fillStyle = "rgba(255,226,200,.75)"; c.fillText(rs, cw - rw - 16, 10 + (fs + 12) / 2);
-    const prog = p._u == null ? 0 : p._u, bw = cw - 28; c.fillStyle = "rgba(255,255,255,.1)"; dRound(c, 14, ch - 10, bw, 3, 1.5); c.fill();
-    c.fillStyle = "#FF6A3D"; dRound(c, 14, ch - 10, Math.max(3, bw * prog), 3, 1.5); c.fill();
+    c.fillStyle = "rgba(5,4,7,.55)"; dRound(c, full ? 16 : 12, TY, tw + 20, fs + 12, (fs + 12) / 2); c.fill(); c.fillStyle = pause ? "rgba(255,226,200,.65)" : "#FFE2C8"; c.fillText(txt, (full ? 16 : 12) + 10, TY + (fs + 12) / 2);
+    const rs = "× " + S0.reps, rw = c.measureText(rs).width; c.fillStyle = "rgba(255,226,200,.75)"; c.fillText(rs, cw - rw - (full ? 20 : 16), TY + (fs + 12) / 2);
+    if (!full){ const prog = p._u == null ? 0 : p._u, bw = cw - 28; c.fillStyle = "rgba(255,255,255,.1)"; dRound(c, 14, ch - 10, bw, 3, 1.5); c.fill();
+    c.fillStyle = "#FF6A3D"; dRound(c, 14, ch - 10, Math.max(3, bw * prog), 3, 1.5); c.fill(); }
   }
 }
 function roundP(x, y, w, h, r){ const P = new Path2D(); P.moveTo(x + r, y); P.arcTo(x + w, y, x + w, y + h, r); P.arcTo(x + w, y + h, x, y + h, r); P.arcTo(x, y + h, x, y, r); P.arcTo(x, y, x + w, y, r); P.closePath(); return P; }

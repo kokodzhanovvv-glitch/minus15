@@ -4680,7 +4680,7 @@ function w2Records(){
 let W2MN = 0;
 const recHsl = r => `hsl(${Math.round(4 + r * 140)}, ${Math.round(78 - r * 10)}%, ${Math.round(57 + r * 3)}%)`;
 const W2_BASE = { // силуэт (правая половина, отражается)
-  torso: "M50 32 C57 32 63 34 69 37 C74 39 76 44 75 52 C74 62 70 74 69 86 C69 94 66 100 60 102 L50 103 Z",
+  torso: "M50 32 C57 32 64 34 70 37 C76 39 77 44 76 52 C74 62 69 72 67 82 C66 90 66 97 62 102 L50 103 Z",
   arm: "M71 39 C80 38 86 45 86 55 C87 66 86 76 84 80 C82 82 78 82 77 78 C75 70 74 58 72 48Z",
   fore: "M78 80 C84 80 88 88 87 99 C86 106 83 108 80 105 C78 98 77 88 78 80Z",
   thigh: "M51 99 C60 97 69 99 70 110 C71 126 68 142 63 150 C58 152 54 148 53 140 C52 126 51 112 51 99Z",
@@ -4711,10 +4711,10 @@ const W2_BACK = [
 ];
 // женская фигура: мягкие изгибы, тонкая талия, без «кубиков», длинные волосы
 const W2_BASE_F = {
-  torso: "M50 32 C55 32 60 34 64 37 C68 40 68 46 67 52 C66 60 62 70 61 78 C61 86 66 92 70 100 C71 105 67 108 60 108 L50 108Z",
+  torso: "M50 32 C55 32 60 34 64 37 C68 40 68.5 46 67 52 C65.5 60 60.5 69 59.5 78 C59.5 86 66 93 71.5 101 C72.5 106 67 109.5 60 109.5 L50 109.5Z",
   arm: "M65 39 C72 39 76 45 76 54 C77 65 76 75 75 79 C73 81 71 81 70 77 C68 69 67 58 66 47Z",
   fore: "M70.5 80 C74.5 80 77.5 88 76.8 99 C76 105 73.5 107 72 104 C70.5 97 70 88 70.5 80Z",
-  thigh: "M51 104 C61 102 71 104 72 115 C72 130 67 144 62 151 C58 153 54 149 53 141 C52 127 51 115 51 104Z",
+  thigh: "M51 104 C62 102 72.5 105 73 116 C72.5 131 67 144 62 151 C58 153 54 149 53 141 C52 127 51 115 51 104Z",
   shin: "M55.5 156 C60.5 154 63.5 161 62.8 174 C62 186 60.5 194 58.8 196 C56.5 196 55.6 190 55.6 182 C55 172 55 162 55.5 156Z",
 };
 const W2_FRONT_F = [
@@ -4738,12 +4738,8 @@ const W2_BACK_F = [
 ];
 const w2Fem = () => (w2C().sex || (C && C.sex)) === "f";
 // телосложение по весу и росту: ширина — от индекса массы тела, высота — от роста
-function w2Body(){
-  const fem = w2Fem(), ws = weights(), kg = +(ws.length ? ws[ws.length - 1][1] : 0) || +String((C && C.cw) || "").replace(",", ".") || 0;
-  const hcm = +((C && C.h) || 0), baseH = fem ? 164 : 176;
-  const h = hcm >= 120 && hcm <= 230 ? hcm : baseH, bmi = kg >= 30 && kg <= 300 ? kg / Math.pow(h / 100, 2) : (fem ? 21 : 23);
-  const wf = Math.max(.82, Math.min(1.5, 1 + (bmi - (fem ? 21 : 23)) * .045)), hf = Math.max(.88, Math.min(1.1, h / baseH));
-  return {fem, kg, h: hcm >= 120 ? hcm : 0, bmi, wf, hf, belly: Math.max(0, bmi - 26)};
+function w2Body(){ // модельные фигуры: девушка миниатюрная, парень атлетичный
+  const fem = w2Fem(); return {fem, wf: fem ? .9 : 1, hf: fem ? .94 : 1, belly: 0};
 }
 function w2Map(R, small){
   const id = "wm" + (++W2MN), M = "matrix(-1 0 0 1 100 0)", body = w2Body(), fem = body.fem, B = fem ? W2_BASE_F : W2_BASE, hx = fem ? 74.5 : 83;
@@ -4775,10 +4771,6 @@ function w2Map(R, small){
     <ellipse cx="${(VW / 2).toFixed(0)}" cy="110" rx="${(VW / 2).toFixed(0)}" ry="110" fill="url(#${id}g)"/>
     ${fig(cx1, fem ? W2_FRONT_F : W2_FRONT, "спереди", false)}${fig(cx2, fem ? W2_BACK_F : W2_BACK, "сзади", true)}</svg>`;
 }
-function w2BodyNote(){
-  const b = w2Body();
-  return b.kg && b.h ? `Фигура по твоим данным: ${String(b.kg).replace(".", ",")} кг · ${b.h} см` : `<button class="lnk" data-act="cfgopen:train">Укажи вес и рост — фигура станет как у тебя ›</button>`;
-}
 
 // ---------- экран тренировок ----------
 function w2Box(){ let el = $("t-w2"); if (!el){ $("t-workout").insertAdjacentHTML("afterend", `<div id="t-w2"></div>`); el = $("t-w2"); } return el; }
@@ -4809,7 +4801,7 @@ function w2Render(){
   const week = monday(TODAY);
   el.innerHTML = hero +
     `<div class="sec"><h2 class="h">💪 Восстановление мышц</h2><span>нажми на мышцу</span></div>
-     <div class="card w2mapc">${w2Map(R)}<div class="w2leg"><span>устали</span><i></i><span>готовы</span></div><div class="w2body">${w2BodyNote()}</div></div>
+     <div class="card w2mapc">${w2Map(R)}<div class="w2leg"><span>устали</span><i></i><span>готовы</span></div></div>
      <div class="sec"><h2 class="h">Неделя</h2><button data-act="cfgopen:train">⚙️ ${G[0]} ${W2_PLACES[cfg.place][0]} · ${cfg.days.length}×/нед</button></div>
      <div class="card w2week">${WD.map((w, i) => { const k = K(add(week, i)), dd = peek(k).wo, plan = cfg.days.includes(i);
         return `<div class="${k === TK ? "cur" : ""} ${dd ? "ok" : ""}"><small>${w}</small><b>${dd ? "✓" : plan ? "🏋️" : "·"}</b></div>`; }).join("")}</div>
@@ -4962,7 +4954,6 @@ function w2SetupBody(d){
     <div class="lbl">Где занимаешься</div><div class="sgrid">${Object.entries(W2_PLACES).map(([k, p]) => chip("obw2:place:" + k, w.place === k, p[0] + " " + p[1])).join("")}</div>
     <div class="lbl">Дни тренировок</div><div class="hchips">${WD.map((x, i) => chip("obw2:day:" + i, w.days.includes(i), x)).join("")}</div>
     <div class="lbl">Фигура на карте мышц</div><div class="hchips">${chip("obw2:sex:m", (w.sex || d.sex) !== "f", "🙋‍♂️ Мужская")}${chip("obw2:sex:f", (w.sex || d.sex) === "f", "🙋‍♀️ Женская")}</div>
-    <div class="lbl">Рост и вес — фигура на карте будет как у тебя</div><div class="wrow" style="gap:8px"><input class="field" data-ob="h" inputmode="numeric" placeholder="Рост, см" value="${esc(d.h || "")}"><input class="field" data-ob="cw" inputmode="decimal" placeholder="Вес, кг" value="${esc(d.cw || "")}"></div>
     <div class="lbl">Сколько времени на тренировку</div><div class="hchips">${[20, 30, 40, 60].map(m => chip("obw2:min:" + m, w.min === m, m + " мин")).join("")}</div>`;
 }
 function w2SetupAct(d, f, v){

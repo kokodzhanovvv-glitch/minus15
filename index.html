@@ -856,7 +856,7 @@ html.lite .card,html.lite .chip,html.lite .sheet,html.lite .bcv-bg{backdrop-filt
 .w2g{text-align:right;font-weight:900;font-size:13.5px;white-space:nowrap}.w2g em{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:#4FD69C}
 .w2done{margin-top:12px}.w2done div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12.5px}.w2done span{font-weight:700}.w2done b{font-weight:800;color:var(--muted)}
 .w2mapc{padding:14px 10px 12px;text-align:center;background:radial-gradient(ellipse at 50% 30%,rgba(var(--lr),.08),transparent 70%),var(--card)}
-.w2map{width:100%;max-width:340px;height:auto;overflow:visible}.w2map.sm{max-width:240px;margin:6px auto 0;display:block}
+.w2map{width:100%;max-width:460px;height:auto;overflow:visible}.w2map.sm{max-width:240px;margin:6px auto 0;display:block}
 .w2map .base{fill:#1A2230;stroke:rgba(255,255,255,.07);stroke-width:.6}
 .w2map .m{stroke:rgba(0,0,0,.35);stroke-width:.5;cursor:pointer;transform-box:fill-box;transform-origin:center;transition:fill .8s,filter .3s;animation:w2In .6s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i) * 45ms);filter:drop-shadow(0 0 1.6px var(--c))}
 .w2map .m:active{filter:brightness(1.4) drop-shadow(0 0 4px var(--c))}
@@ -4757,14 +4757,14 @@ function w2Map(R, small){
   let n = 0;
   const muscles = list => list.map(([g, d]) => { const r = R[g] == null ? 1 : R[g], c = recHsl(r), hot = r < .45 ? " hot" : "";
     return both(d, `class="m${hot}" style="--c:${c};--i:${n++}" fill="${c}" data-act="w2mus:${g}"`); }).join("");
-  const VW = 320, cx1 = VW / 4, cx2 = VW * 3 / 4; // масштаб одинаковый для всех — худой выглядит худым, крупный — крупным
+  const VW = 214, cx1 = 52, cx2 = 162; // масштаб одинаковый для всех — худой выглядит худым, крупный — крупным
   const fig = (cx, list, label, back) => `<g transform="translate(${(cx - 50).toFixed(1)},0)">
       <g transform="translate(50 212) scale(${body.wf.toFixed(3)} ${body.hf.toFixed(3)}) translate(-50 -212)"><g class="fig">
         <g class="base">${silhouette(back)}${head(back)}</g>${muscles(list)}
         <g clip-path="url(#${id}c${back ? "b" : "f"})"><rect class="scan" x="-20" y="-60" width="140" height="40" fill="url(#${id}s)"/></g></g></g>
       <text x="50" y="230" text-anchor="middle" class="lb">${label}</text></g>`;
   const clip = back => `<clipPath id="${id}c${back ? "b" : "f"}">${silhouette(back)}<ellipse cx="50" cy="16" rx="10" ry="12"/></clipPath>`;
-  return `<svg class="w2map ${small ? "sm" : ""} ${fem ? "fem" : ""}" viewBox="0 -24 ${VW.toFixed(0)} 262">
+  return `<svg class="w2map ${small ? "sm" : ""} ${fem ? "fem" : ""}" viewBox="0 0 ${VW.toFixed(0)} 236">
     <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#bff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
       <radialGradient id="${id}g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       ${clip(false)}${clip(true)}</defs>

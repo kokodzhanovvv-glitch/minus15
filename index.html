@@ -863,8 +863,11 @@ html.lite .card,html.lite .chip,html.lite .sheet,html.lite .bcv-bg{backdrop-filt
 .w2map .m.hot{animation:w2In .6s cubic-bezier(.2,.8,.3,1.2) both,w2Hot 1.7s ease-in-out .8s infinite;animation-delay:calc(var(--i) * 45ms),calc(.8s + var(--i) * 45ms)}
 @keyframes w2In{from{opacity:0;transform:scale(.6)}}
 @keyframes w2Hot{50%{filter:brightness(1.35) drop-shadow(0 0 4.5px var(--c))}}
-.w2map .fig{transform-box:fill-box;transform-origin:50% 100%;animation:w2Br 4.5s ease-in-out infinite}
-@keyframes w2Br{50%{transform:scale(1.012,1.006)}}
+.w2map .fig{transform-box:fill-box;transform-origin:50% 100%;animation:w2Br 3.6s ease-in-out infinite}
+@keyframes w2Br{0%,100%{transform:scale(1,1)}45%{transform:scale(1.035,1.018)}}
+.w2map .base{animation:w2Glow 3.6s ease-in-out infinite}
+@keyframes w2Glow{45%{fill:#212B3B}}
+.w2map .hair{fill:#2C3646}
 .w2map .scan{animation:w2Scan 4.2s cubic-bezier(.45,0,.55,1) infinite;mix-blend-mode:screen}
 @keyframes w2Scan{0%{transform:translateY(0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translateY(250px);opacity:0}}
 .w2map .lb{fill:#8892A0;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
@@ -4702,25 +4705,62 @@ const W2_BACK = [
   ["hams", "M52 124 C58 122 65 125 66 133 C66 143 62 150 58 151 C55 150 53 145 53 138Z"],
   ["calves", "M55 157 C61 155 65 162 64 172 C63 181 60 186 57 183 C54 177 54 166 55 157Z"],
 ];
+// женская фигура: уже плечи, тоньше талия, шире бёдра, причёска
+const W2_BASE_F = {
+  torso: "M50 32 C56 32 61 34 66 37 C70 39 72 44 71 51 C70 60 66 70 65 80 C65 88 69 94 70 100 C70 104 66 106 60 106 L50 106 Z",
+  arm: "M68 39 C76 38 81 45 81 55 C82 66 81 76 79 80 C77 82 74 82 73 78 C71 70 70 58 69 48Z",
+  fore: "M74 80 C79 80 83 88 82 99 C81 106 78 108 76 105 C74 98 73 88 74 80Z",
+  thigh: "M51 102 C61 100 71 102 72 113 C72 128 68 143 63 150 C58 152 54 148 53 140 C52 126 51 114 51 102Z",
+  shin: "M55 155 C61 153 65 160 64 174 C63 186 61 194 59 196 C56 196 55 190 55 182 C54 172 54 162 55 155Z",
+};
+const W2_FRONT_F = [
+  ["chest", "M51 41 C57 39 63 40 67 44 C68 49 65 54 59 55 C55 55 52 53 51 50Z"],
+  ["shoulders", "M68 38 C74 37 80 42 80 49 C78 52 75 52 72 49 C69 46 68 42 68 38Z"],
+  ["biceps", "M72 54 C77 54 79 59 79 67 C78 74 75 76 74 73 C72 67 71 60 72 54Z"],
+  ["core", "M52 60 h5 a1.6 1.6 0 0 1 1.6 1.6 v4.2 a1.6 1.6 0 0 1 -1.6 1.6 h-5 a1.6 1.6 0 0 1 -1.6 -1.6 v-4.2 a1.6 1.6 0 0 1 1.6 -1.6Z"],
+  ["core", "M52 69.5 h5 a1.6 1.6 0 0 1 1.6 1.6 v4.2 a1.6 1.6 0 0 1 -1.6 1.6 h-5 a1.6 1.6 0 0 1 -1.6 -1.6 v-4.2 a1.6 1.6 0 0 1 1.6 -1.6Z"],
+  ["core", "M52 79 h5 a1.6 1.6 0 0 1 1.6 1.6 v4.2 a1.6 1.6 0 0 1 -1.6 1.6 h-5 a1.6 1.6 0 0 1 -1.6 -1.6 v-4.2 a1.6 1.6 0 0 1 1.6 -1.6Z"],
+  ["core", "M51.2 88.5 L58 88.5 L56.4 97 C55 100 52.4 100.4 51.2 98Z"],
+  ["core", "M59.6 60 C62.6 63 64.4 70 63.9 80 C63.4 87 61 92 59.6 90 C59.3 80 59.3 70 59.6 60Z"],
+  ["quads", "M52 106 C59 104 66 106 68 113 C69 125 65 137 59 144 C56 145 54 141 53 134 C52 124 52 114 52 106Z"],
+  ["quads", "M68.5 111 C72 118 71 132 64.5 142 C67 131 69 120 68.5 111Z"],
+  ["calves", "M56 158 C60 157 63 162 63 172 C62 182 60 188 58 186 C56 180 55 168 56 158Z"],
+];
+const W2_BACK_F = [
+  ["back", "M50 30 C55 31 59 34 64 38 C59 41 54 45 51 50Z"],
+  ["back", "M52 52 C57 48 64 46 68 49 C67 60 63 72 57 82 C54 79 53 68 52 52Z"],
+  ["back", "M51 85 C54 84 57 86 57 90 C56 95 54 97 51 97Z"],
+  ["shoulders", "M68 38 C74 37 80 42 80 49 C78 52 75 52 72 49 C69 46 68 42 68 38Z"],
+  ["triceps", "M72 52 C77 52 80 58 79 68 C78 75 75 77 73 73 C71 66 71 58 72 52Z"],
+  ["glutes", "M51 100 C58 95 69 97 71 107 C72 118 65 125 57 124 C52 123 51 117 51 110Z"],
+  ["hams", "M52 127 C59 125 66 128 67 136 C67 145 62 151 58 152 C55 151 53 146 53 139Z"],
+  ["calves", "M55 157 C61 155 65 162 64 172 C63 181 60 186 57 183 C54 177 54 166 55 157Z"],
+];
+const w2Fem = () => (w2C().sex || (C && C.sex)) === "f";
 function w2Map(R, small){
-  const id = "wm" + (++W2MN), M = "matrix(-1 0 0 1 100 0)";
+  const id = "wm" + (++W2MN), M = "matrix(-1 0 0 1 100 0)", fem = w2Fem(), B = fem ? W2_BASE_F : W2_BASE, hx = fem ? 78.5 : 83;
+  // мышцы с анимацией: отражённая копия в <g> (иначе CSS-анимация сбивает отражение)
   const both = (d, attrs) => `<path d="${d}" ${attrs}/><g transform="${M}"><path d="${d}" ${attrs}/></g>`;
-  const base = Object.values(W2_BASE).map(d => both(d, "")).join("") +
-    `<ellipse cx="50" cy="16" rx="10" ry="12"/><rect x="45.5" y="26" width="9" height="8" rx="3"/><ellipse cx="83" cy="112" rx="4" ry="6"/><ellipse cx="17" cy="112" rx="4" ry="6"/>` +
+  // для обрезки «сканера» — только фигуры без <g> (внутри clipPath группы не работают)
+  const flat = d => `<path d="${d}"/><path d="${d}" transform="${M}"/>`;
+  const extras = `<ellipse cx="50" cy="16" rx="10" ry="12"/><rect x="45.5" y="26" width="9" height="8" rx="3"/><ellipse cx="${hx}" cy="112" rx="4" ry="6"/><ellipse cx="${100 - hx}" cy="112" rx="4" ry="6"/>` +
     `<ellipse cx="59" cy="152" rx="5" ry="3.6"/><ellipse cx="41" cy="152" rx="5" ry="3.6"/><ellipse cx="59" cy="199" rx="5.5" ry="3"/><ellipse cx="41" cy="199" rx="5.5" ry="3"/>`;
+  const hair = back => !fem ? "" : back ? `<path class="hair" d="M50 3 C62 3 64 13 63 26 C62 35 58 40 50 40 C42 40 38 35 37 26 C36 13 38 3 50 3Z"/>`
+    : `<path class="hair" d="M50 3 C62 3 64 14 63 27 C62 34 58 38 56 38 L56 31 C60 25 60 12 50 9 C40 12 40 25 44 31 L44 38 C42 38 38 34 37 27 C36 14 38 3 50 3Z"/>`;
+  const clipInner = Object.values(B).map(flat).join("") + extras;
   let n = 0;
   const muscles = list => list.map(([g, d]) => { const r = R[g] == null ? 1 : R[g], c = recHsl(r), hot = r < .45 ? " hot" : "";
     return both(d, `class="m${hot}" style="--c:${c};--i:${n++}" fill="${c}" data-act="w2mus:${g}"`); }).join("");
-  const fig = (x, list, label) => `<g transform="translate(${x},4)"><g class="fig">
-      <g class="base">${base}</g>${muscles(list)}
+  const fig = (x, list, label, back) => `<g transform="translate(${x},4)"><g class="fig">
+      <g class="base">${Object.values(B).map(flat).join("")}${extras}${hair(back)}</g>${muscles(list)}
       <g clip-path="url(#${id}c)"><rect class="scan" x="0" y="-40" width="100" height="40" fill="url(#${id}s)"/></g></g>
       <text x="50" y="216" text-anchor="middle" class="lb">${label}</text></g>`;
   return `<svg class="w2map ${small ? "sm" : ""}" viewBox="0 0 226 224">
-    <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#bff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
+    <defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#bff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".6"/></linearGradient>
       <radialGradient id="${id}g" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-      <clipPath id="${id}c">${Object.values(W2_BASE).map(d => both(d, "")).join("")}<ellipse cx="50" cy="16" rx="10" ry="12"/></clipPath></defs>
+      <clipPath id="${id}c">${clipInner}</clipPath></defs>
     <ellipse cx="113" cy="110" rx="110" ry="100" fill="url(#${id}g)"/>
-    ${fig(6, W2_FRONT, "спереди")}${fig(120, W2_BACK, "сзади")}</svg>`;
+    ${fig(6, fem ? W2_FRONT_F : W2_FRONT, "спереди", false)}${fig(120, fem ? W2_BACK_F : W2_BACK, "сзади", true)}</svg>`;
 }
 
 // ---------- экран тренировок ----------
@@ -4904,6 +4944,7 @@ function w2SetupBody(d){
     <div class="lbl">Цель</div><div class="sgrid">${Object.entries(W2_GOALS).map(([k, g]) => chip("obw2:goal:" + k, w.goal === k, g[0] + " " + g[1])).join("")}</div>
     <div class="lbl">Где занимаешься</div><div class="sgrid">${Object.entries(W2_PLACES).map(([k, p]) => chip("obw2:place:" + k, w.place === k, p[0] + " " + p[1])).join("")}</div>
     <div class="lbl">Дни тренировок</div><div class="hchips">${WD.map((x, i) => chip("obw2:day:" + i, w.days.includes(i), x)).join("")}</div>
+    <div class="lbl">Фигура на карте мышц</div><div class="hchips">${chip("obw2:sex:m", (w.sex || d.sex) !== "f", "🙋‍♂️ Мужская")}${chip("obw2:sex:f", (w.sex || d.sex) === "f", "🙋‍♀️ Женская")}</div>
     <div class="lbl">Сколько времени на тренировку</div><div class="hchips">${[20, 30, 40, 60].map(m => chip("obw2:min:" + m, w.min === m, m + " мин")).join("")}</div>`;
 }
 function w2SetupAct(d, f, v){

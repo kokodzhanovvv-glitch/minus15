@@ -4228,7 +4228,7 @@ function themeCards(){
    резервная копия, аналитика, быстрая запись, лимиты бюджета, выгрузка, solve+ за Stars, ИИ-разбор, приглашения */
 const BETA = () => isTester();
 let PLUS = (() => { try { return JSON.parse(localStorage.getItem("solve_plus") || "null") || {on: false}; } catch(e){ return {on: false}; } })();
-const plusOn = () => PLUS.on || isAdmin() || ST === "vip";
+const plusOn = () => PLUS.on || (!NOPERKS && (isAdmin() || ST === "vip"));
 const plusLocked = () => BETA() && !plusOn();
 const PREM_THEMES = ["gold", "crown", "space", "sakura", "garg", "pixel"];
 const FREE_JARS = 2;
@@ -5277,12 +5277,13 @@ function closeBizCard(now){
 }
 /* ================= СТАТУСЫ: ТЕСТЕР (Лаборатория) и VIP (привилегии) ================= */
 const isTester = () => isAdmin() || ST === "tester" || window.__dev;
-const isVip = () => isAdmin() || ST === "vip" || window.__dev || (BETA() && PLUS.on);
+let NOPERKS = (() => { try { return localStorage.getItem("solve_noperks") === "1"; } catch(e){ return false; } })(); // привилегии статуса выключены владельцем
+const isVip = () => (!NOPERKS && (isAdmin() || ST === "vip")) || window.__dev || (BETA() && PLUS.on);
 function setStatusBadge(st){
   ST = st || ""; LS.set("solve_st", ST);
   const el = $("t-st"); if (el)
     el.innerHTML = isOwner() ? `<button class="stb adm" data-act="adm">🛡 Админ</button>` : ST === "creator" ? `<button class="stb creator" data-act="adm">👑 Создатель</button>` : ST === "vip" ? `<button class="stb vip" data-act="vipinfo">👑 VIP</button>` : ST === "tester" ? `<button class="stb tester" data-act="lab">🧪 Тестер</button>` : "";
-  document.documentElement.classList.toggle("is-vip", ST === "vip" || isAdmin());
+  document.documentElement.classList.toggle("is-vip", isVip());
   if (window.applyV2){ applyV2(); }
 }
 // --- Лаборатория тестировщика ---
@@ -6058,6 +6059,7 @@ async function serverSync(pre){
     const r = (pre && await pre) || await apiPost("/api/sync", {});
     const seen = Array.isArray(S.imp) ? S.imp : [];
     if (r.st !== undefined && r.st !== ST) setStatusBadge(r.st);
+    if (r.perks !== undefined && NOPERKS !== !r.perks){ NOPERKS = !r.perks; LS.set("solve_noperks", NOPERKS ? "1" : "0"); setStatusBadge(ST); renderAll(); }
     if (r.plus) setPlus(r.plus);
     if (r.nt && C && !notifPending){ const n = notifOf(), m = Object.assign({}, n, r.nt); if (["on", "am", "pm", "subs"].some(k => !!m[k] !== !!n[k])){ C.notif = m; saveCfg(); } }
     const items = r.items || [], ack = [], fresh = [];
